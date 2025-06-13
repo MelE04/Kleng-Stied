@@ -1,0 +1,58 @@
+# The Docker image that will be used to build the app
+image: docker.gitlab.gwdg.de/app/cip-pool-image:latest
+
+# Pipeline stages
+stages:
+  - build
+  - prod
+  - deploy
+
+# Compile source
+build-code:
+  stage: build
+  script:
+    - ant build
+  artifacts:
+    paths:
+      - "./build/"
+
+# Generate documentation
+build-doc:
+  stage: build
+  script:
+    - ant doc
+  artifacts:
+    paths:
+      - "./doc/"
+
+# Build jar file for development
+build-jar:
+  stage: build
+  script:
+    - ant jar
+  artifacts:
+    paths:
+      - "./export/"
+
+# Build jar file for production
+prod-jar:
+  stage: prod
+  script:
+    - ant prod
+  artifacts:
+    paths:
+      - "./export/"
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+
+# Deploy documentation to gitlab-pages
+pages:
+  stage: deploy
+  script:
+    - ant deploy
+  artifacts:
+    paths:
+      - public
+    expire_in: never
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
