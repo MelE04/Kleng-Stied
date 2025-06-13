@@ -1,0 +1,112 @@
+<project name="Kleng Stied" basedir="." default="build">
+
+    <!-- global properties -->
+    <property name="src.dir"     value="src"/>
+    <property name="build.dir"   value="build"/>
+    <property name="docs.dir"    value="doc"/>
+    <property name="lib.dir"     value="lib"/>
+    <property name="dest.dir"    value="export"/>
+    <property name="deploy.dir"  value="public"/>
+    <property name="img.dir"     value="img"/>
+
+    <!-- libraries classpath -->
+    <path id="classpath">
+        <fileset dir="${lib.dir}">
+            <include name="KleineStaedte-Preset-v1.0.0.jar"/>
+            <include name="Simple-APP-Graphics-v2.5.0.jar"/>
+            <include name="commons-cli-1.5.0.jar"/>
+        </fileset>
+    </path>
+
+    <!-- init targets -->
+    <target name="init-build">
+        <mkdir dir="${build.dir}"/>
+    </target>
+
+    <target name="init-docs">
+        <mkdir dir="${docs.dir}"/>
+    </target>
+
+    <target name="init-export">
+        <mkdir dir="${dest.dir}"/>
+    </target>
+
+    <target name="init-deploy">
+        <mkdir dir="${deploy.dir}"/>
+    </target>
+
+    <!-- cleaning targets -->
+    <target name="clean-build">
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <target name="clean-doc">
+        <delete dir="${docs.dir}"/>
+    </target>
+
+    <target name="clean-export">
+        <delete dir="${dest.dir}"/>
+    </target>
+
+    <target name="clean-deploy">
+        <delete dir="${deploy.dir}"/>
+    </target>
+
+    <!-- generate documentation, excludes Tests -->
+    <target name="doc" depends="init-docs">
+        <javadoc destdir ="${docs.dir}"
+            author ="true"
+            version ="true"
+            private ="true">
+
+            <classpath refid="classpath"/>
+
+            <fileset dir="${src.dir}" defaultexcludes="yes">
+                <include name="**/*.java"/>
+                <exclude name="**/Tests/"/>
+            </fileset>
+        </javadoc>
+    </target>
+
+    <!-- compile source code, includes Tests, excludes package-info -->
+    <target name="build" depends="init-build">
+        <javac srcdir="${src.dir}" destdir="${build.dir}" includeantruntime="false">
+            <exclude name="**/package-info.java"/>
+            <classpath refid="classpath"/>
+        </javac>
+    </target>
+
+    <!-- create dev jar archive from compiled source, includes Tests -->
+    <target name="jar" depends="init-export,build">
+        <jar destfile="${dest.dir}/klengstied-dev.jar" basedir="${build.dir}">
+            <zipgroupfileset dir="${lib.dir}" includes="**/*.jar"/>
+            <manifest>
+                <attribute name="klengstied-dev" value="main"/>
+                <attribute name="Main-Class" value="klengstied.Main"/>
+            </manifest>
+        </jar>
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <!-- create prod jar archive from compiled source, excludes Tests, includes icon -->
+    <target name="prod" depends="init-export,build">
+        <jar destfile="${dest.dir}/klengstied.jar" basedir="${build.dir}" excludes="**/Tests/">
+            <zipgroupfileset dir="${lib.dir}" includes="**/*.jar"/>
+            <fileset dir="." includes="${img.dir}/icons/*"/>
+            <manifest>
+                <attribute name="klengstied" value="main"/>
+                <attribute name="Main-Class" value="klengstied.Main"/>
+            </manifest>
+        </jar>
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <!-- deploy generated documentation to public folder used for gitlab-pages, only used internal via pipeline -->
+    <target name="deploy" depends="init-deploy,doc">
+        <copy todir="${deploy.dir}">
+            <fileset dir="${docs.dir}"/>
+        </copy>
+        <delete dir="${docs.dir}"/>
+    </target>
+
+</project>
