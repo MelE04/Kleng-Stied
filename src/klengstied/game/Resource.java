@@ -1,0 +1,66 @@
+package klengstied.game;
+
+import java.awt.Color;
+
+import sag.elements.GEmoji;
+
+/**
+ * Represents a resource in the game.
+ */
+public class Resource {
+    
+    /**
+     * The name of the resource.
+     */
+    private String name;
+    
+    /**
+     * The emoji displaying the resource.
+     */
+    private GEmoji emoji;
+    
+    /**
+     * The color of the resource.
+     */
+    private Color color;
+
+    /**
+     * Constructs a new Resource object with the given name, emoji, and color.
+     * 
+     * @param name the name of the resource
+     * @param emoji the emoji associated with the resource
+     * @param color the color of the resource
+     */
+    public Resource(String name, GEmoji emoji, Color color) {
+        this.name = name;
+        this.emoji = emoji;
+        this.color = color;
+    }
+
+    /**
+     * Returns the name of the resource.
+     * 
+     * @return the name of the resource
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Returns the emoji associated with the resource.
+     * 
+     * @return the emoji associated with the resource
+     */
+    public GEmoji getEmoji() {
+        return emoji;
+    }
+
+    /**
+     * Returns the color of the resource.
+     * 
+     * @return the color of the resource
+     */
+    public Color getColor() {
+        return color;
+    }
+}
