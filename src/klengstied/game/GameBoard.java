@@ -2,6 +2,8 @@ package klengstied.game;
 
 import java.util.ArrayList;
 import java.util.List;
+// TODO: Einfügen wo die ResourceAt,BuildingAt und Blueprints herkommen
+// import klengstied.;
 
 /**
  * The game board for the game "Kleine Städte".
@@ -131,5 +133,82 @@ public class GameBoard {
      */
     private boolean isInside(int x, int y) {
         return x >= 0 && y >= 0 && x < width && y < height;
+    }
+
+
+
+
+
+    /**
+     * Determines all possible placement moves for phase 1:
+     * placing a new resource on an empty field.
+     * 
+     * @return A list of points (x, y) representing empty fields.
+     */
+    public List<Point> validMoves1() {
+        List<Point> moves = new ArrayList<>();
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                if (grid[x][y].isEmpty()) {
+                    moves.add(new Point(x, y)); // Point is your class for (x, y)
+                }
+            }
+        }
+        return moves;
+    }
+
+    /**
+     * Determines all possible building moves for phase 2:
+     * placing a new building by matching blueprints against the board.
+     * 
+     * @param blueprints List of available blueprints.
+     * @return List of possible building moves. Each move includes a Blueprint and its anchor point.
+     */
+    // TODO: Sehr viele Annahmen again...
+    public List<PlacementOption> validMoves2(List<Blueprint> blueprints) {
+        List<PlacementOption> moves = new ArrayList<>();
+        for (Blueprint bp : blueprints) {
+            List<Point> matching = patternMatcher.findPatterns(this, bp);
+            for (Point p : matching) {
+                moves.add(new PlacementOption(bp, p)); // PlacementOption holds a Blueprint and a Point
+            }
+        }
+        return moves;
+    }
+
+
+
+
+    /**
+     * Verifies if placing the given resource at the specified position is valid
+     * and executes the move if valid.
+     * 
+     * @param resource The resource to place.
+     * @param pos The position where the resource should be placed.
+     * @throws IllegalArgumentException if the move is invalid.
+     */
+    public void verifyMove1(String resource, Point pos) {
+        if (validMoves1().contains(pos)) {
+            placeResource(pos.getX(), pos.getY(), resource);
+        } else {
+            throw new IllegalArgumentException("Invalid move: position is not empty or out of range.");
+        }
+    }
+
+    /**
+     * Verifies if placing the given building at the specified placement option is valid
+     * and executes the move if valid.
+     * 
+     * @param building The building to place.
+     * @param pos The placement option (blueprint + anchor point).
+     * @param blueprints List of blueprints to validate the move.
+     * @throws IllegalArgumentException if the move is invalid.
+     */
+    public void verifyMove2(String building, PlacementOption pos, List<Blueprint> blueprints) {
+        if (validMoves2(blueprints).contains(pos)) {
+            placeBuilding(pos.getAnchor().getX(), pos.getAnchor().getY(), building, pos.getBlueprint());
+        } else {
+            throw new IllegalArgumentException("Invalid move: building placement not allowed at this position.");
+        }
     }
 }
