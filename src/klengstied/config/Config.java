@@ -30,88 +30,115 @@ import klengstied.game.ResourceAt;
 import sag.EmojiNotFoundException;
 import sag.elements.GEmoji;
 
+/**
+ * Config class responsible for parsing and validating a game configuration XML file.
+ * It initializes resources, buildings, and board setup based on the file content.
+ */
 public class Config {
 
+    // Description of the game configuration
     private String description;
+    // Maps to store resources and buildings indexed by their names
     private HashMap<String, Resource> resources;
     private HashMap<String, Building> buildings;
+    // Represents the setup of the game board
     private BoardSetup boardSetup;
 
+    /**
+     * Constructs a Config object by parsing the provided game configuration XML file.
+     *
+     * @param gameConfigurationFile the file containing the game configuration
+     * @throws InvalidConfigException if the configuration is invalid
+     */
     public Config(File gameConfigurationFile) {
         this.resources = new HashMap<>();
         this.buildings = new HashMap<>();
 
+        // Create a document builder for XML parsing
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         DocumentBuilder builder = null;
         Document document = null;
 
         try {
+            // Ensure secure processing flag is set
             factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
             builder = factory.newDocumentBuilder();
             document = builder.parse(gameConfigurationFile);
         } catch (Exception e) {
             Logger.error(e);
-            System.exit(1);
+            System.exit(1); // Terminate if parsing fails
         }
 
         Element root = document.getDocumentElement();
         root.normalize();
 
-        if ( !root.getNodeName().equals("KleineStaedteGameConfiguration") ) {
+        // Validate root element name and version
+        if (!root.getNodeName().equals("KleineStaedteGameConfiguration")) {
             throw new InvalidConfigException();
         }
-        if ( !root.getAttribute("version").equals("1") ) {
+        if (!root.getAttribute("version").equals("1")) {
             throw new InvalidConfigException("Version not supported.");
         }
 
+        // Iterate over XML elements to load configuration data
         ElementIterator it = new ElementIterator(root.getChildNodes());
         Element element = it.next();
 
-        // Description
-        if ( !element.getNodeName().equals("Description") ) {
+        // Load description
+        if (!element.getNodeName().equals("Description")) {
             throw new InvalidConfigException("Description not found.");
         }
         this.description = element.getTextContent();
 
-        // Resources
+        // Load resources
         element = it.next();
-        if ( element.getNodeName().equals("Description") ) {
-            throw new InvalidConfigException("More than one description provided");
-        } else if ( !element.getNodeName().equals("Resource") ) {
+        if (element.getNodeName().equals("Description")) {
+            throw new InvalidConfigException("More than one description provided.");
+        } else if (!element.getNodeName().equals("Resource")) {
             throw new InvalidConfigException("Resources not found.");
         }
         do {
             loadResource(element);
             element = it.next();
-        } while ( element.getNodeName().equals("Resource") );
+        } while (element != null && element.getNodeName().equals("Resource"));
 
-        // Buildings
-        if ( !element.getNodeName().equals("Building") ) {
+        // Load buildings
+        if (!element.getNodeName().equals("Building")) {
             throw new InvalidConfigException("Buildings not found.");
         }
         do {
             loadBuilding(element);
             element = it.next();
-        } while ( element.getNodeName().equals("Building") );
+        } while (element != null && element.getNodeName().equals("Building"));
 
-        // Board
-        if ( !element.getNodeName().equals("Board") ) {
+        // Load board setup
+        if (!element.getNodeName().equals("Board")) {
             throw new InvalidConfigException("Board not found.");
         }
         loadBoard(element);
 
-        if ( it.hasNext() ) {
+        // Check for unexpected additional configuration settings
+        if (it.hasNext()) {
             throw new InvalidConfigException("More configuration settings provided than expected.");
         }
 
+        // Validate resources and buildings for unique emojis and colors
         validateResourceEmojis();
         validateBuildingEmojis();
 
+        // Validate effect targets for valid buildings
         validateEffectTargets();
 
+        // Validate board setup for valid placements and at least one placement left
         validateBoard();
     }
 
+    /**
+     * Loads a resource from the provided XML element into the configuration.
+     *
+     * @param element the XML element representing the resource
+     * @throws InvalidConfigException if the resource is invalid
+     */
     private void loadResource(Element element) {
         GEmoji emoji;
         Color color;
@@ -123,22 +150,28 @@ public class Config {
         }
 
         Resource r = new Resource(
-            getAttribute(element, "name"), 
+            getAttribute(element, "name"),
             emoji,
             color
         );
 
-        if ( this.resources.containsKey(r.getName()) ) {
+        if (this.resources.containsKey(r.getName())) {
             throw new InvalidConfigException("Resource " + r.getName() + " defined multiple times.");
         }
 
         this.resources.put(r.getName(), r);
     }
 
+    /**
+     * Loads a building from the provided XML element into the configuration.
+     *
+     * @param element the XML element representing the building
+     * @throws InvalidConfigException if the building is invalid
+     */
     private void loadBuilding(Element element) {
         String name = getAttribute(element, "name");
 
-        if ( this.resources.get(name) != null ) {
+        if (this.resources.get(name) != null) {
             throw new InvalidConfigException("Building " + name + " has the same name as a resource.");
         }
 
@@ -154,18 +187,18 @@ public class Config {
         ElementIterator it = new ElementIterator(element.getChildNodes());
 
         Element e = it.next();
-        if ( !e.getNodeName().equals("Blueprint") ) {
+        if (!e.getNodeName().equals("Blueprint")) {
             throw new InvalidConfigException("Blueprint for building " + name + " not found.");
         }
         Blueprint blueprint = getBlueprintFromConfig(e);
 
         e = it.next();
-        if ( !e.getNodeName().equals("Effects") ) {
+        if (!e.getNodeName().equals("Effects")) {
             throw new InvalidConfigException("Effects for building " + name + " not found.");
         }
         List<Effect> effects = loadEffectFromConfig(e);
 
-        if ( it.hasNext() ) {
+        if (it.hasNext()) {
             throw new InvalidConfigException("More configuration settings provided than expected for building " + name + ".");
         }
 
@@ -177,26 +210,33 @@ public class Config {
             effects
         );
 
-        if ( this.buildings.containsKey(b.getName()) ) {
+        if (this.buildings.containsKey(b.getName())) {
             throw new InvalidConfigException("Building " + b.getName() + " defined multiple times.");
         }
 
         this.buildings.put(b.getName(), b);
     }
 
+    /**
+     * Extracts a blueprint configuration from the provided XML element.
+     *
+     * @param element the XML element containing blueprint data
+     * @return a Blueprint object populated with the specified required resources
+     * @throws InvalidConfigException if the blueprint is invalid
+     */
     private Blueprint getBlueprintFromConfig(Element element) {
         ElementIterator it = new ElementIterator(element.getChildNodes());
         Element e;
 
-        if ( !it.hasNext() ) {
+        if (!it.hasNext()) {
             throw new InvalidConfigException("Blueprint is empty.");
         }
 
         Blueprint blueprint = new Blueprint();
-        while ( it.hasNext() ) {
+        while (it.hasNext()) {
             e = it.next();
 
-            if ( !e.getNodeName().equals("ResourceAt") ) {
+            if (!e.getNodeName().equals("ResourceAt")) {
                 throw new InvalidConfigException("Expected ResourceAt, but found " + e.getNodeName());
             }
 
@@ -222,12 +262,19 @@ public class Config {
         return blueprint;
     }
 
+    /**
+     * Extracts a list of effects from the provided XML element.
+     *
+     * @param element the XML element containing effects data
+     * @return a list of effects specified in the configuration
+     * @throws InvalidConfigException if the effects are invalid
+     */
     private List<Effect> loadEffectFromConfig(Element element) {
         ElementIterator it = new ElementIterator(element.getChildNodes());
         Element e;
         List<Effect> effects = new ArrayList<>();
 
-        while ( it.hasNext() ) {
+        while (it.hasNext()) {
             e = it.next();
 
             int points;
@@ -267,6 +314,13 @@ public class Config {
         return effects;
     }
 
+    /**
+     * Retrieves an area specification from the provided XML element.
+     *
+     * @param element the XML element specifying an area
+     * @return an Area enumeration value
+     * @throws InvalidConfigException if the area is invalid
+     */
     private Area getArea(Element element) {
         String area = getAttribute(element, "area");
         try {
@@ -276,12 +330,25 @@ public class Config {
         }
     }
 
+    /**
+     * Parses a comma-separated list of target building names from an XML element.
+     *
+     * @param element the XML element containing the target buildings attribute
+     * @return a list of target building names
+     */
     private List<String> getTargetBuildingNames(Element element) {
         String targetBuildings = getAttribute(element, "targetBuildings");
         return Arrays.asList(targetBuildings.split(","));
     }
 
+    /**
+     * Loads the initial board setup from the provided XML element.
+     *
+     * @param element the XML element specifying the board setup
+     * @throws InvalidConfigException if the board setup is invalid
+     */
     private void loadBoard(Element element) {
+        // Parse board dimensions
         int width, height;
         try {
             width = Integer.parseInt(getAttribute(element, "width"));
@@ -290,28 +357,31 @@ public class Config {
             throw new InvalidConfigException("Invalid width or height for initial board.");
         }
 
-        if ( width < 2 || height < 2 ) {
+        // Ensure board dimensions are valid
+        if (width < 2 || height < 2) {
             throw new InvalidConfigException("Width or height for initial board must be at least 2.");
         }
 
+        // Lists to hold resources and buildings on the board
         List<ResourceAt> resources = new ArrayList<>();
         List<BuildingAt> buildings = new ArrayList<>();
 
         ElementIterator it = new ElementIterator(element.getChildNodes());
         Element e;
 
-        while ( it.hasNext() ) {
+        while (it.hasNext()) {
             e = it.next();
 
-            if ( !e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt") ) {
+            if (!e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt")) {
                 throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found " + e.getNodeName());
             }
 
+            // Parse placement coordinates
             int x, y;
             try {
                 x = Integer.parseInt(getAttribute(e, "x"));
                 y = Integer.parseInt(getAttribute(e, "y"));
-                if ( x < 0 || x >= width || y < 0 || y >= height ) {
+                if (x < 0 || x >= width || y < 0 || y >= height) {
                     throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
                 }
             } catch (NumberFormatException nfe) {
@@ -319,7 +389,8 @@ public class Config {
             }
             Point position = new Point(x, y);
 
-            if ( e.getNodeName().equals("ResourceAt") ) {
+            if (e.getNodeName().equals("ResourceAt")) {
+                // Add resources to setup
                 String resourceName = getAttribute(e, "resource");
                 Resource resource = this.resources.get(resourceName);
                 if (resource == null) {
@@ -327,6 +398,7 @@ public class Config {
                 }
                 resources.add(new ResourceAt(resource, position));
             } else {
+                // Add buildings to setup
                 String buildingName = getAttribute(e, "building");
                 Building building = this.buildings.get(buildingName);
                 if (building == null) {
@@ -339,16 +411,29 @@ public class Config {
         this.boardSetup = new BoardSetup(width, height, buildings, resources);
     }
 
+    /**
+     * Retrieves an attribute value from an XML element, validated to be present.
+     *
+     * @param e the XML element
+     * @param attributeName the name of the attribute to retrieve
+     * @return the attribute value
+     * @throws InvalidConfigException if the attribute is not set
+     */
     private String getAttribute(Element e, String attributeName) {
         String value = e.getAttribute(attributeName);
 
-        if ( value == "" ) {
+        if (value == "") {
             throw new InvalidConfigException("Attribute " + attributeName + " not set for element " + e.getNodeName() + ".");
         }
 
         return value;
     }
 
+    /**
+     * Validates that each resource has a unique emoji and color combination.
+     *
+     * @throws InvalidConfigException if any resources have duplicate emojis or colors
+     */
     private void validateResourceEmojis() {
         for (Resource resource : this.resources.values()) {
             for (Resource otherResource : this.resources.values()) {
@@ -356,15 +441,20 @@ public class Config {
                     continue;
                 }
 
-                if ( resource.getEmoji().getEmoji().equals(otherResource.getEmoji().getEmoji()) 
-                    && resource.getColor().equals(otherResource.getColor())
-                ) {
+                // Check if the emoji and color are unique across resources
+                if (resource.getEmoji().getEmoji().equals(otherResource.getEmoji().getEmoji())
+                    && resource.getColor().equals(otherResource.getColor())) {
                     throw new InvalidConfigException("Emoji " + resource.getEmoji().getEmoji() + " and color " + resource.getColor() + " used multiple times for resource " + resource.getName() + " and " + otherResource.getName() + ".");
                 }
             }
         }
     }
 
+    /**
+     * Validates that each building has a unique emoji and color combination and its emoji doesn't match any resource emoji.
+     *
+     * @throws InvalidConfigException if any buildings have duplicate emojis or colors or if any building has an emoji that matches a resource emoji
+     */
     private void validateBuildingEmojis() {
         for (Building building : this.buildings.values()) {
             for (Building otherBuilding : this.buildings.values()) {
@@ -372,41 +462,47 @@ public class Config {
                     continue;
                 }
 
-                if ( building.getEmoji().getEmoji().equals(otherBuilding.getEmoji().getEmoji()) 
-                    && building.getColor().equals(otherBuilding.getColor())
-                ) {
+                // Check if the emoji and color are unique among buildings
+                if (building.getEmoji().getEmoji().equals(otherBuilding.getEmoji().getEmoji())
+                    && building.getColor().equals(otherBuilding.getColor())) {
                     throw new InvalidConfigException("Emoji " + building.getEmoji().getEmoji() + " and color " + building.getColor() + " used multiple times for building " + building.getName() + " and " + otherBuilding.getName() + ".");
                 }
             }
 
+            // Ensure building emojis do not duplicate resource emojis
             for (Resource resource : this.resources.values()) {
-                if ( building.getEmoji().getEmoji().equals(resource.getEmoji().getEmoji()) ) {
+                if (building.getEmoji().getEmoji().equals(resource.getEmoji().getEmoji())) {
                     throw new InvalidConfigException("Emoji " + building.getEmoji().getEmoji() + " used multiple times for building " + building.getName() + " and resource " + resource.getName() + ".");
                 }
             }
         }
     }
 
+    /**
+     * Validates effect target buildings exist in configuration.
+     *
+     * @throws InvalidConfigException if any effect target building does not exist
+     */
     private void validateEffectTargets() {
         for (Building building : this.buildings.values()) {
             for (Effect effect : building.getEffects()) {
-                if ( effect instanceof PointsForEachEffect ) {
+                if (effect instanceof PointsForEachEffect) {
                     PointsForEachEffect pointsForEachEffect = (PointsForEachEffect) effect;
                     for (String targetBuildingName : pointsForEachEffect.targetBuildings) {
-                        if ( !this.buildings.containsKey(targetBuildingName) ) {
+                        if (!this.buildings.containsKey(targetBuildingName)) {
                             throw new InvalidConfigException("Unknown building as target for PointsForEachEffect for building " + building.getName() + ": " + targetBuildingName);
                         }
                     }
-                } else if ( effect instanceof PointsIfAnyEffect ) {
+                } else if (effect instanceof PointsIfAnyEffect) {
                     PointsIfAnyEffect pointsIfAnyEffect = (PointsIfAnyEffect) effect;
                     for (String targetBuildingName : pointsIfAnyEffect.targetBuildings) {
-                        if ( !this.buildings.containsKey(targetBuildingName) ) {
+                        if (!this.buildings.containsKey(targetBuildingName)) {
                             throw new InvalidConfigException("Unknown building as target for PointsIfAnyEffect for building " + building.getName() + ": " + targetBuildingName);
                         }
                     }
-                } else if ( effect instanceof PointsIfInRangeEffect ) {
+                } else if (effect instanceof PointsIfInRangeEffect) {
                     PointsIfInRangeEffect pointsIfInRangeEffect = (PointsIfInRangeEffect) effect;
-                    if ( !this.buildings.containsKey(pointsIfInRangeEffect.targetBuilding) ) {
+                    if (!this.buildings.containsKey(pointsIfInRangeEffect.targetBuilding)) {
                         throw new InvalidConfigException("Unknown building as target for PointsIfInRangeEffect for building " + building.getName() + ": " + pointsIfInRangeEffect.targetBuilding);
                     }
                 }
@@ -414,6 +510,11 @@ public class Config {
         }
     }
 
+    /**
+     * Ensures no overlapping placements exist on the board and validates board capacity.
+     *
+     * @throws InvalidConfigException if invalid placements occur or if the board capacity is exceeded
+     */
     private void validateBoard() {
         for (Placement placement : this.boardSetup.getPlacements()) {
             Point position = placement.getPosition();
@@ -429,23 +530,44 @@ public class Config {
             }
         }
 
-        if ( this.boardSetup.getPlacements().size() >= this.boardSetup.getWidth() * this.boardSetup.getHeight() ) {
+        // Ensure placements do not exceed board capacity
+        if (this.boardSetup.getPlacements().size() >= this.boardSetup.getWidth() * this.boardSetup.getHeight()) {
             throw new InvalidConfigException("Too many placements for board setup.");
         }
     }
 
+    /**
+     * Returns the description of the game configuration.
+     *
+     * @return the description of the configuration
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Returns the map of resources defined in the configuration.
+     *
+     * @return a map of resource names to Resource objects
+     */
     public HashMap<String, Resource> getResources() {
         return resources;
     }
 
+    /**
+     * Returns the map of buildings defined in the configuration.
+     *
+     * @return a map of building names to Building objects
+     */
     public HashMap<String, Building> getBuildings() {
         return buildings;
     }
 
+    /**
+     * Returns the setup of the game board as defined in the configuration.
+     *
+     * @return the board setup object
+     */
     public BoardSetup getBoardSetup() {
         return boardSetup;
     }
