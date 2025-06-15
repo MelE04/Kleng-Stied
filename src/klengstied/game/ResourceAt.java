@@ -1,19 +1,20 @@
 package klengstied.game;
 
-import java.awt.Color;
+public class ResourceAt implements Placement {
 
-import sag.elements.GEmoji;
-
-public class ResourceAt extends Resource {
-
+    private Resource resource;
     private Point position;
 
-    public ResourceAt(String name, GEmoji emoji, Color color, Point position) {
-        super(name, emoji, color);
-
+    public ResourceAt(Resource resource, Point position) {
+        this.resource = resource;
         this.position = position;
     }
 
+    public Resource getResource() {
+        return resource;
+    }
+
+    @Override
     public Point getPosition() {
         return position;
     }
