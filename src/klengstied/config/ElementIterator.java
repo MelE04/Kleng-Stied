@@ -1,0 +1,84 @@
+package klengstied.config;
+
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+/**
+ * An iterator that iterates over elements of type {@link Element} in an XML {@link NodeList}.
+ * It skips non-element nodes such as text or comment nodes.
+ */
+public class ElementIterator implements Iterator<Element> {
+
+    private Element next;
+    private NodeList list;
+    private int i;
+
+    /**
+     * Constructs an ElementIterator for the provided {@link NodeList}.
+     *
+     * @param list the NodeList to iterate over
+     */
+    public ElementIterator(NodeList list) {
+        this.list = list;
+        this.i = 0;
+        nextElement();
+    }
+
+    /**
+     * Returns the next {@link Element} in the iteration.
+     *
+     * @return the next Element
+     * @throws NoSuchElementException if there are no more elements to return
+     */
+    public Element next() {
+        if (!hasNext()) {
+            throw new NoSuchElementException();
+        }
+
+        Element e = this.next;
+        nextElement();
+        return e;
+    }
+
+    /**
+     * Advances the iterator to the next {@link Element} in the {@link NodeList}.
+     * Sets the next Element to null if no more elements are available.
+     */
+    private void nextElement() {
+        Node node;
+
+        do {
+            node = this.list.item(i);
+            i++;
+
+            if (node.getNodeType() == Node.ELEMENT_NODE) {
+                this.next = (Element) node;
+                return;
+            }
+        } while (i < this.list.getLength());
+
+        this.next = null;
+    }
+
+    /**
+     * Returns {@code true} if the iterator has more elements, otherwise {@code false}.
+     *
+     * @return {@code true} if the iterator has more elements; {@code false} otherwise
+     */
+    public boolean hasNext() {
+        return this.next != null;
+    }
+
+    /**
+     * This operation is not supported and will always throw {@link UnsupportedOperationException}.
+     *
+     * @throws UnsupportedOperationException whenever called
+     */
+    public void remove() {
+        throw new UnsupportedOperationException();
+    }
+}
