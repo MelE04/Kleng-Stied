@@ -41,6 +41,11 @@ import sag.elements.GEmoji;
  */
 public class Config {
 
+    /**
+     * The version of the game configuration XML supported by this class.
+     */
+    private static final String VERSION = "1";
+
     // Description of the game configuration
     private String description;
     // Maps to store resources and buildings indexed by their names
@@ -131,7 +136,7 @@ public class Config {
         if (!root.getNodeName().equals("KleineStaedteGameConfiguration")) {
             throw new InvalidConfigException("Root element not found.");
         }
-        if (!root.getAttribute("version").equals("1")) {
+        if (!root.getAttribute("version").equals(VERSION)) {
             throw new InvalidConfigException("Version not supported.");
         }
     }
