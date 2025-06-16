@@ -15,7 +15,7 @@ public class ElementIterator implements Iterator<Element> {
 
     private Element next;
     private NodeList list;
-    private int i;
+    private int currentIndex;
 
     /**
      * Constructs an ElementIterator for the provided {@link NodeList}.
@@ -23,8 +23,11 @@ public class ElementIterator implements Iterator<Element> {
      * @param list the NodeList to iterate over
      */
     public ElementIterator(NodeList list) {
+        if (list == null) {
+            throw new IllegalArgumentException("NodeList cannot be null. Please provide a valid NodeList containing XML elements to iterate over.");
+        }
         this.list = list;
-        this.i = 0;
+        this.currentIndex = 0;
         nextElement();
     }
 
@@ -52,14 +55,14 @@ public class ElementIterator implements Iterator<Element> {
         Node node;
 
         do {
-            node = this.list.item(i);
-            i++;
+            node = this.list.item(this.currentIndex);
+            this.currentIndex++;
 
             if (node.getNodeType() == Node.ELEMENT_NODE) {
                 this.next = (Element) node;
                 return;
             }
-        } while (i < this.list.getLength());
+        } while (this.currentIndex < this.list.getLength());
 
         this.next = null;
     }
