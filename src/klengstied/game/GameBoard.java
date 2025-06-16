@@ -1,6 +1,217 @@
-package klengstied.game;
+import java.util.ArrayList;
+import java.util.List;
 
+import klengstied.game.Point;
+import klengstied.game.PlacementOption;
+import klengstied.game.Blueprint;
+import klengstied.game.Field;
+import klengstied.game.ResourceAt;
+import klengstied.game.BuildingAt;
+
+/**
+ * The game board for the game "Kleine Städte".
+ */
 public class GameBoard {
-    
-    // Dummy
+
+    private Field[][] grid;
+
+    private int width;
+
+    private int height;
+
+    /**
+     * Initializes the game board with the specified dimensions.
+     * All fields are initially empty.
+     * 
+     * @param width The width of the board
+     * @param height The height of the board
+     */
+    public GameBoard(int width, int height) {
+        this.width = width;
+        this.height = height;
+
+        grid = new Field[width][height];
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                grid[x][y] = new Field();
+            }
+        }
+    }
+
+    /**
+     * Initializes the board with resources and buildings.
+     * 
+     * @param resources List of resources with their positions
+     * @param buildings List of buildings with their positions
+     */
+    // TODO: List oder Array? Wie werden die implementiert sein?
+    public void initBoard(List<ResourceAt> resources, List<BuildingAt> buildings) {
+        for (ResourceAt res : resources) {
+            if (isInside(res.x, res.y) && grid[res.x][res.y].isEmpty()) {
+                grid[res.x][res.y].setResource(res.resource);
+            }
+        }
+        for (BuildingAt bld : buildings) {
+            if (isInside(bld.x, bld.y) && grid[bld.x][bld.y].isEmpty()) {
+                grid[bld.x][bld.y].setBuilding(bld.building);
+            }
+        }
+    }
+
+    /**
+     * Places a resource at a specified location.
+     * 
+     * @param x The x-coordinate
+     * @param y The y-coordinate
+     * @param resource The resource to place
+     */
+    public void placeResource(int x, int y, String resource) {
+        if (isInside(x, y) && grid[x][y].isEmpty()) {
+            grid[x][y].setResource(resource);
+        }
+    }
+
+    /**
+     * Places a building at a specified location after removing matching resources.
+     * 
+     * @param x The x-coordinate (anchor)
+     * @param y The y-coordinate (anchor)
+     * @param building The building to place
+     * @param pattern The pattern to match and consume
+     * 
+     * @throws IllegalStateException if pattern cannot be placed here
+     */
+    // TODO: Sehr wonky, viele Annahmen über Datentypen
+    public void placeBuilding(int x, int y, String building, Blueprint pattern) {
+        if (!isInside(x, y)) {
+            throw new IllegalArgumentException("Position is outside the board.");
+        }
+        if (!grid[x][y].isEmpty()) {
+            throw new IllegalStateException("Target cell is not empty.");
+        }
+
+        // Check if pattern matching finds a match starting at (x, y).
+        List<Point> matching = patternMatcher.findPatterns(this, pattern);
+        boolean match = false;
+
+        List<Point> matchToRemove = new ArrayList<>();
+        for (Point p : matching) {
+            if (p.x == x && p.y == y) {
+                match = true;
+                matchToRemove = pattern.getResourcesAt(this, p);
+                break;
+            }
+        }
+
+        if (!match) {
+            throw new IllegalStateException("Pattern does not match at this location.");
+        }
+
+        // Remove matching resources
+        for (Point p : matchToRemove) {
+            grid[p.x][p.y].setResource(null);
+        }
+
+        // Finally, place the building
+        grid[x][y].setBuilding(building);
+    }
+
+    /**
+     * Checks if the specified field is empty.
+     * 
+     * @param x The x-coordinate
+     * @param y The y-coordinate
+     * @return true if empty
+     */
+    public boolean isEmpty(int x, int y) {
+        return isInside(x, y) && grid[x][y].isEmpty();
+    }
+
+    /**
+     * Check if the specified coordinates are within the board.
+     * 
+     * @param x The x-coordinate
+     * @param y The y-coordinate
+     * @return true if within bounds
+     */
+    private boolean isInside(int x, int y) {
+        return x >= 0 && y >= 0 && x < width && y < height;
+    }
+
+
+
+
+
+    /**
+     * Determines all possible placement moves for phase 1:
+     * placing a new resource on an empty field.
+     * 
+     * @return A list of points (x, y) representing empty fields.
+     */
+    public List<Point> validMoves1() {
+        List<Point> moves = new ArrayList<>();
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                if (grid[x][y].isEmpty()) {
+                    moves.add(new Point(x, y)); // Point is your class for (x, y)
+                }
+            }
+        }
+        return moves;
+    }
+
+    /**
+     * Determines all possible building moves for phase 2:
+     * placing a new building by matching blueprints against the board.
+     * 
+     * @param blueprints List of available blueprints.
+     * @return List of possible building moves. Each move includes a Blueprint and its anchor point.
+     */
+    // TODO: Sehr viele Annahmen again...
+    public List<PlacementOption> validMoves2(List<Blueprint> blueprints) {
+        List<PlacementOption> moves = new ArrayList<>();
+        for (Blueprint bp : blueprints) {
+            List<Point> matching = patternMatcher.findPatterns(this, bp);
+            for (Point p : matching) {
+                moves.add(new PlacementOption(bp, p)); // PlacementOption holds a Blueprint and a Point
+            }
+        }
+        return moves;
+    }
+
+
+
+
+    /**
+     * Verifies if placing the given resource at the specified position is valid
+     * and executes the move if valid.
+     * 
+     * @param resource The resource to place.
+     * @param pos The position where the resource should be placed.
+     * @throws IllegalArgumentException if the move is invalid.
+     */
+    public void verifyMove1(String resource, Point pos) {
+        if (validMoves1().contains(pos)) {
+            placeResource(pos.getX(), pos.getY(), resource);
+        } else {
+            throw new IllegalArgumentException("Invalid move: position is not empty or out of range.");
+        }
+    }
+
+    /**
+     * Verifies if placing the given building at the specified placement option is valid
+     * and executes the move if valid.
+     * 
+     * @param building The building to place.
+     * @param pos The placement option (blueprint + anchor point).
+     * @param blueprints List of blueprints to validate the move.
+     * @throws IllegalArgumentException if the move is invalid.
+     */
+    public void verifyMove2(String building, PlacementOption pos, List<Blueprint> blueprints) {
+        if (validMoves2(blueprints).contains(pos)) {
+            placeBuilding(pos.getAnchor().getX(), pos.getAnchor().getY(), building, pos.getBlueprint());
+        } else {
+            throw new IllegalArgumentException("Invalid move: building placement not allowed at this position.");
+        }
+    }
 }
