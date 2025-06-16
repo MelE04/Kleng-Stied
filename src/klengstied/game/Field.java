@@ -6,8 +6,8 @@ package klengstied.game;
  */
 public class Field {
 
-    private String resource;
-    private String building;
+    private Resource resource;
+    private Building building;
 
     /**
      * Initializes a field with no resource or building.
@@ -20,18 +20,18 @@ public class Field {
     /**
      * Sets a resource on this field.
      * 
-     * @param resource Name of the resource
+     * @param resource The resource object
      */
-    public void setResource(String resource) {
+    public void setResource(Resource resource) {
         this.resource = resource;
     }
 
     /**
      * Sets a building on this field.
      * 
-     * @param building Name of the building
+     * @param building The building object
      */
-    public void setBuilding(String building) {
+    public void setBuilding(Building building) {
         this.building = building;
     }
 
@@ -49,7 +49,7 @@ public class Field {
      * 
      * @return The resource, or null if none
      */
-    public String getResource() {
+    public Resource getResource() {
         return resource;
     }
 
@@ -58,7 +58,7 @@ public class Field {
      * 
      * @return The building, or null if none
      */
-    public String getBuilding() {
+    public Building getBuilding() {
         return building;
     }
 }

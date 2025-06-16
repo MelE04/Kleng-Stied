@@ -1,12 +1,9 @@
+package klengstied.game;
+
 import java.util.ArrayList;
 import java.util.List;
 
-import klengstied.game.Point;
-import klengstied.game.PlacementOption;
-import klengstied.game.Blueprint;
-import klengstied.game.Field;
-import klengstied.game.ResourceAt;
-import klengstied.game.BuildingAt;
+import klengstied.util.PatternMatching;
 
 /**
  * The game board for the game "Kleine Städte".
@@ -44,16 +41,21 @@ public class GameBoard {
      * @param resources List of resources with their positions
      * @param buildings List of buildings with their positions
      */
-    // TODO: List oder Array? Wie werden die implementiert sein?
     public void initBoard(List<ResourceAt> resources, List<BuildingAt> buildings) {
         for (ResourceAt res : resources) {
-            if (isInside(res.x, res.y) && grid[res.x][res.y].isEmpty()) {
-                grid[res.x][res.y].setResource(res.resource);
+            Point pos = res.getPosition();
+            int x = pos.getX();
+            int y = pos.getY();
+            if (isInside(x, y) && grid[x][y].isEmpty()) {
+                grid[x][y].setResource(res.getResource());
             }
         }
         for (BuildingAt bld : buildings) {
-            if (isInside(bld.x, bld.y) && grid[bld.x][bld.y].isEmpty()) {
-                grid[bld.x][bld.y].setBuilding(bld.building);
+            Point pos = bld.getPosition();
+            int x = pos.getX();
+            int y = pos.getY();
+            if (isInside(x, y) && grid[x][y].isEmpty()) {
+                grid[x][y].setBuilding(bld.getBuilding());
             }
         }
     }
@@ -65,7 +67,7 @@ public class GameBoard {
      * @param y The y-coordinate
      * @param resource The resource to place
      */
-    public void placeResource(int x, int y, String resource) {
+    public void placeResource(int x, int y, Resource resource) {
         if (isInside(x, y) && grid[x][y].isEmpty()) {
             grid[x][y].setResource(resource);
         }
@@ -82,7 +84,7 @@ public class GameBoard {
      * @throws IllegalStateException if pattern cannot be placed here
      */
     // TODO: Sehr wonky, viele Annahmen über Datentypen
-    public void placeBuilding(int x, int y, String building, Blueprint pattern) {
+    public void placeBuilding(int x, int y, Building building, Blueprint pattern) {
         if (!isInside(x, y)) {
             throw new IllegalArgumentException("Position is outside the board.");
         }
@@ -91,14 +93,15 @@ public class GameBoard {
         }
 
         // Check if pattern matching finds a match starting at (x, y).
-        List<Point> matching = patternMatcher.findPatterns(this, pattern);
+        List<Point> matching = PatternMatching.findPatterns(this, pattern);
         boolean match = false;
 
-        List<Point> matchToRemove = new ArrayList<>();
+        List<ResourceAt> matchToRemove = new ArrayList<>();
+
         for (Point p : matching) {
-            if (p.x == x && p.y == y) {
+            if (p.getX() == x && p.getY() == y) {
                 match = true;
-                matchToRemove = pattern.getResourcesAt(this, p);
+                matchToRemove = pattern.getRequiredResources();
                 break;
             }
         }
@@ -108,8 +111,8 @@ public class GameBoard {
         }
 
         // Remove matching resources
-        for (Point p : matchToRemove) {
-            grid[p.x][p.y].setResource(null);
+        for (ResourceAt r : matchToRemove) {
+            grid[r.getPosition().getX()][r.getPosition().getY()].setResource(null);
         }
 
         // Finally, place the building
@@ -171,7 +174,7 @@ public class GameBoard {
     public List<PlacementOption> validMoves2(List<Blueprint> blueprints) {
         List<PlacementOption> moves = new ArrayList<>();
         for (Blueprint bp : blueprints) {
-            List<Point> matching = patternMatcher.findPatterns(this, bp);
+            List<Point> matching = PatternMatching.findPatterns(this, bp);
             for (Point p : matching) {
                 moves.add(new PlacementOption(bp, p)); // PlacementOption holds a Blueprint and a Point
             }
@@ -190,7 +193,7 @@ public class GameBoard {
      * @param pos The position where the resource should be placed.
      * @throws IllegalArgumentException if the move is invalid.
      */
-    public void verifyMove1(String resource, Point pos) {
+    public void verifyMove1(Resource resource, Point pos) {
         if (validMoves1().contains(pos)) {
             placeResource(pos.getX(), pos.getY(), resource);
         } else {
@@ -207,7 +210,7 @@ public class GameBoard {
      * @param blueprints List of blueprints to validate the move.
      * @throws IllegalArgumentException if the move is invalid.
      */
-    public void verifyMove2(String building, PlacementOption pos, List<Blueprint> blueprints) {
+    public void verifyMove2(Building building, PlacementOption pos, List<Blueprint> blueprints) {
         if (validMoves2(blueprints).contains(pos)) {
             placeBuilding(pos.getAnchor().getX(), pos.getAnchor().getY(), building, pos.getBlueprint());
         } else {

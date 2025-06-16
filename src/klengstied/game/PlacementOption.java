@@ -1,8 +1,5 @@
 package klengstied.game;
 
-// TODO: Einfügen wo die Blueprints herkommen
-// import klengstied.;
-
 /**
  * Encapsulates a possible placement move for a building.
  */
