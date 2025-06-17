@@ -126,7 +126,16 @@ public class Config {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
         DocumentBuilder builder = factory.newDocumentBuilder();
-        return builder.parse(file);
+        Document document = builder.parse(file);
+        String encoding = document.getInputEncoding();
+        if (encoding == null || !encoding.equals("UTF-8")) {
+            throw new InvalidConfigException("Encoding must be UTF-8. Found: " + encoding);
+        }
+        String xmlVersion = document.getXmlVersion();
+        if (xmlVersion == null || !xmlVersion.equals("1.0")) {
+            throw new InvalidConfigException("XML version must be 1.0. Found: " + xmlVersion);
+        }
+        return document;
     }
 
     /**
