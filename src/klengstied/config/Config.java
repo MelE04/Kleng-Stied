@@ -88,11 +88,14 @@ public class Config {
 
         // Load and validate each configuration section in order
         Element element = it.next();
-        this.description = loadDescription(element);
+        loadDescription(element);
+
         element = it.next();
         loadResources(it, element);
+
         element = it.next();
         loadBuildings(it, element);
+
         element = it.next();
         loadBoardSection(element);
 
@@ -108,6 +111,8 @@ public class Config {
 
         // Validate board setup for valid placements and at least one placement left
         validateBoard();
+
+        Logger.info("Game configuration loaded and validated successfully");
     }
 
     /**
@@ -145,14 +150,14 @@ public class Config {
      * Loads the description section from the configuration XML.
      *
      * @param element the XML element expected to be the Description
-     * @return the description text
      * @throws InvalidConfigException if the element is not a Description
      */
-    private String loadDescription(Element element) {
+    private void loadDescription(Element element) {
         if (!element.getNodeName().equals("Description")) {
             throw new InvalidConfigException("Description not found.");
         }
-        return element.getTextContent();
+        this.description = element.getTextContent();
+        Logger.info("Description loaded: \"" + this.description + "\"");
     }
 
     /**
@@ -172,6 +177,7 @@ public class Config {
             loadResource(element);
             element = it.next();
         } while (element != null && element.getNodeName().equals("Resource"));
+        Logger.info("Loaded " + this.resources.size() + " resources");
     }
 
     /**
@@ -214,6 +220,7 @@ public class Config {
             loadBuilding(element);
             element = it.next();
         } while (element != null && element.getNodeName().equals("Building"));
+        Logger.info("Loaded " + this.buildings.size() + " buildings");
     }
 
     /**
@@ -282,6 +289,8 @@ public class Config {
             throw new InvalidConfigException("Board not found.");
         }
         loadBoard(element);
+        Logger.info("Board loaded: " + boardSetup.getWidth() + "x" + boardSetup.getHeight() + ", " +
+            boardSetup.getBuildings().size() + " buildings, " + boardSetup.getResources().size() + " resources placed");
     }
 
     /**
@@ -333,7 +342,7 @@ public class Config {
             Point position = new Point(x, y);
 
             if (e.getNodeName().equals("ResourceAt")) {
-                // Add resources to setup
+                // Add resource to setup
                 String resourceName = getAttribute(e, "resource");
                 Resource resource = this.resources.get(resourceName);
                 if (resource == null) {
@@ -341,7 +350,7 @@ public class Config {
                 }
                 resources.add(new ResourceAt(resource, position));
             } else {
-                // Add buildings to setup
+                // Add building to setup
                 String buildingName = getAttribute(e, "building");
                 Building building = this.buildings.get(buildingName);
                 if (building == null) {
