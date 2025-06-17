@@ -18,12 +18,28 @@ public class PatternMatching {
      * @return List of top-left points where the pattern matches
      */
     public static List<Point> findPatterns(GameBoard board, Blueprint blueprint) {
+        List<Point> matches = new ArrayList<>();
         Field[][] blueprintArray = convertBlueprintToFieldArray(blueprint);
+
+        for (int i = 0; i < 4; i++) {
+            matches.addAll(findPatterns(board, blueprintArray));
+            blueprintArray = rotateBlueprintArray(blueprintArray);
+        }
+
+        return matches;
+    }
+
+    private static List<Point> findPatterns(GameBoard board, Field[][] blueprintArray) {
         List<Point> matches = new ArrayList<>();
 
         return matches;
     }
 
+    /**
+     * Converts a blueprint to a 2D array of fields.
+     * @param blueprint The blueprint to convert
+     * @return The 2D array of fields
+     */
     private static Field[][] convertBlueprintToFieldArray(Blueprint blueprint) {
         Field[][] fields = new Field[blueprint.getWidth()][blueprint.getHeight()];
 
@@ -38,5 +54,20 @@ public class PatternMatching {
         }
 
         return fields;
+    }
+
+    /**
+     * Rotates the blueprint array by 90 degrees clockwise.
+     * @param array The blueprint array to rotate
+     * @return The rotated blueprint array
+     */
+    private static Field[][] rotateBlueprintArray(Field[][] array) {
+        Field[][] rotated = new Field[array[0].length][array.length];
+        for (int i = 0; i < array.length; i++) {
+            for (int j = 0; j < array[i].length; j++) {
+                rotated[j][array.length - 1 - i] = array[i][j];
+            }
+        }
+        return rotated;
     }
 }
