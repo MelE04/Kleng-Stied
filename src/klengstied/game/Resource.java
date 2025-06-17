@@ -26,7 +26,7 @@ public class Resource {
 
     /**
      * Constructs a new Resource object with the given name, emoji, and color.
-     * 
+     *
      * @param name the name of the resource
      * @param emoji the emoji associated with the resource
      * @param color the color of the resource
@@ -39,7 +39,7 @@ public class Resource {
 
     /**
      * Returns the name of the resource.
-     * 
+     *
      * @return the name of the resource
      */
     public String getName() {
@@ -48,7 +48,7 @@ public class Resource {
 
     /**
      * Returns the emoji associated with the resource.
-     * 
+     *
      * @return the emoji associated with the resource
      */
     public GEmoji getEmoji() {
@@ -57,7 +57,7 @@ public class Resource {
 
     /**
      * Returns the color of the resource.
-     * 
+     *
      * @return the color of the resource
      */
     public Color getColor() {
