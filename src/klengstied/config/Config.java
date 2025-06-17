@@ -88,16 +88,10 @@ public class Config {
 
         // Load and validate each configuration section in order
         Element element = it.next();
-        loadDescription(element);
-
-        element = it.next();
-        loadResources(it, element);
-
-        element = it.next();
-        loadBuildings(it, element);
-
-        element = it.next();
-        loadBoardSection(element);
+        element = loadDescription(it, element);
+        element = loadResources(it, element);
+        element = loadBuildings(it, element);
+        element = loadBoardSection(element);
 
         // Ensure no unexpected additional configuration sections
         checkForExtraConfig(it);
@@ -149,15 +143,18 @@ public class Config {
     /**
      * Loads the description section from the configuration XML.
      *
-     * @param element the XML element expected to be the Description
+     * @param it the iterator positioned at the first element
+     * @param element the first element
+     * @return the next element in the iterator after Description
      * @throws InvalidConfigException if the element is not a Description
      */
-    private void loadDescription(Element element) {
+    private Element loadDescription(ElementIterator it, Element element) throws InvalidConfigException {
         if (!element.getNodeName().equals("Description")) {
             throw new InvalidConfigException("Description not found.");
         }
         this.description = element.getTextContent();
         Logger.info("Description loaded: \"" + this.description + "\"");
+        return it.next();
     }
 
     /**
@@ -165,9 +162,10 @@ public class Config {
      *
      * @param it the iterator positioned at the first Resource element
      * @param element the first Resource element
+     * @return the next element in the iterator after all resources
      * @throws InvalidConfigException if the section is malformed
      */
-    private void loadResources(ElementIterator it, Element element) {
+    private Element loadResources(ElementIterator it, Element element) throws InvalidConfigException {
         if (element.getNodeName().equals("Description")) {
             throw new InvalidConfigException("More than one description provided.");
         } else if (!element.getNodeName().equals("Resource")) {
@@ -178,6 +176,7 @@ public class Config {
             element = it.next();
         } while (element != null && element.getNodeName().equals("Resource"));
         Logger.info("Loaded " + this.resources.size() + " resources");
+        return element;
     }
 
     /**
@@ -210,9 +209,10 @@ public class Config {
      *
      * @param it the iterator positioned at the first Building element
      * @param element the first Building element
+     * @return the next element in the iterator after all buildings
      * @throws InvalidConfigException if the section is malformed
      */
-    private void loadBuildings(ElementIterator it, Element element) {
+    private Element loadBuildings(ElementIterator it, Element element) throws InvalidConfigException {
         if (!element.getNodeName().equals("Building")) {
             throw new InvalidConfigException("Buildings not found.");
         }
@@ -221,6 +221,7 @@ public class Config {
             element = it.next();
         } while (element != null && element.getNodeName().equals("Building"));
         Logger.info("Loaded " + this.buildings.size() + " buildings");
+        return element;
     }
 
     /**
@@ -263,13 +264,7 @@ public class Config {
             throw new InvalidConfigException("More configuration settings provided than expected for building " + name + ".");
         }
 
-        Building b = new Building(
-            name,
-            emoji,
-            color,
-            blueprint,
-            effects
-        );
+        Building b = new Building(name, emoji, color, blueprint, effects);
 
         if (this.buildings.containsKey(b.getName())) {
             throw new InvalidConfigException("Building " + b.getName() + " defined multiple times.");
@@ -282,15 +277,17 @@ public class Config {
      * Loads the board setup section from the configuration XML.
      *
      * @param element the Board element
+     * @return the next element in the iterator after Board (always null since Board is last)
      * @throws InvalidConfigException if the element is not a Board
      */
-    private void loadBoardSection(Element element) {
+    private Element loadBoardSection(Element element) {
         if (!element.getNodeName().equals("Board")) {
             throw new InvalidConfigException("Board not found.");
         }
         loadBoard(element);
         Logger.info("Board loaded: " + boardSetup.getWidth() + "x" + boardSetup.getHeight() + ", " +
             boardSetup.getBuildings().size() + " buildings, " + boardSetup.getResources().size() + " resources placed");
+        return null;
     }
 
     /**
