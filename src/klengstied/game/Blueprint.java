@@ -41,4 +41,68 @@ public class Blueprint {
     public List<ResourceAt> getRequiredResources() {
         return this.requiredResources;
     }
+
+    /**
+     * Gets the minimum coordinates of the blueprint.
+     *
+     * @return Point representing the minimum coordinates
+     */
+    public Point getMinCoordinates() {
+        int minX = Integer.MAX_VALUE;
+        int minY = Integer.MAX_VALUE;
+        for (ResourceAt resourceAt : requiredResources) {
+            int x = resourceAt.getPosition().getX();
+            int y = resourceAt.getPosition().getY();
+            if (x < minX) {
+                minX = x;
+            }
+            if (y < minY) {
+                minY = y;
+            }
+        }
+        return new Point(minX, minY);
+    }
+
+    /**
+     * Gets the maximum coordinates of the blueprint.
+     *
+     * @return Point representing the maximum coordinates
+     */
+    public Point getMaxCoordinates() {
+        int maxX = Integer.MIN_VALUE;
+        int maxY = Integer.MIN_VALUE;
+        for (ResourceAt resourceAt : requiredResources) {
+            int x = resourceAt.getPosition().getX();
+            int y = resourceAt.getPosition().getY();
+            if (x > maxX) {
+                maxX = x;
+            }
+            if (y > maxY) {
+                maxY = y;
+            }
+        }
+        return new Point(maxX, maxY);
+    }
+
+    /**
+     * Gets the width of the blueprint.
+     *
+     * @return int representing the width
+     */
+    public int getWidth() {
+        Point min = getMinCoordinates();
+        Point max = getMaxCoordinates();
+        return max.getX() - min.getX() + 1;
+    }
+
+    /**
+     * Gets the height of the blueprint.
+     *
+     * @return int representing the height
+     */
+    public int getHeight() {
+        Point min = getMinCoordinates();
+        Point max = getMaxCoordinates();
+        return max.getY() - min.getY() + 1;
+    }
 }
