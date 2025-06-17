@@ -87,7 +87,11 @@ public class Config {
         ElementIterator it = new ElementIterator(root.getChildNodes());
 
         // Load and validate each configuration section in order
-        Element element = it.next();
+        Element element = it.hasNext() ? it.next() : null;
+        if (element == null) {
+            throw new InvalidConfigException("No configuration sections found.");
+        }
+
         element = loadDescription(it, element);
         element = loadResources(it, element);
         element = loadBuildings(it, element);
@@ -149,12 +153,12 @@ public class Config {
      * @throws InvalidConfigException if the element is not a Description
      */
     private Element loadDescription(ElementIterator it, Element element) throws InvalidConfigException {
-        if (!element.getNodeName().equals("Description")) {
+        if (element == null || !element.getNodeName().equals("Description")) {
             throw new InvalidConfigException("Description not found.");
         }
         this.description = element.getTextContent();
         Logger.info("Description loaded: \"" + this.description + "\"");
-        return it.next();
+        return it.hasNext() ? it.next() : null;
     }
 
     /**
@@ -166,14 +170,15 @@ public class Config {
      * @throws InvalidConfigException if the section is malformed
      */
     private Element loadResources(ElementIterator it, Element element) throws InvalidConfigException {
-        if (element.getNodeName().equals("Description")) {
-            throw new InvalidConfigException("More than one description provided.");
-        } else if (!element.getNodeName().equals("Resource")) {
+        if (element == null || !element.getNodeName().equals("Resource")) {
+            if (element.getNodeName().equals("Description")) {
+                throw new InvalidConfigException("More than one description provided.");
+            }
             throw new InvalidConfigException("Resources not found.");
         }
         do {
             loadResource(element);
-            element = it.next();
+            element = it.hasNext() ? it.next() : null;
         } while (element != null && element.getNodeName().equals("Resource"));
         Logger.info("Loaded " + this.resources.size() + " resources");
         return element;
@@ -213,12 +218,12 @@ public class Config {
      * @throws InvalidConfigException if the section is malformed
      */
     private Element loadBuildings(ElementIterator it, Element element) throws InvalidConfigException {
-        if (!element.getNodeName().equals("Building")) {
+        if (element == null || !element.getNodeName().equals("Building")) {
             throw new InvalidConfigException("Buildings not found.");
         }
         do {
             loadBuilding(element);
-            element = it.next();
+            element = it.hasNext() ? it.next() : null;
         } while (element != null && element.getNodeName().equals("Building"));
         Logger.info("Loaded " + this.buildings.size() + " buildings");
         return element;
@@ -281,7 +286,7 @@ public class Config {
      * @throws InvalidConfigException if the element is not a Board
      */
     private Element loadBoardSection(Element element) {
-        if (!element.getNodeName().equals("Board")) {
+        if (element == null || !element.getNodeName().equals("Board")) {
             throw new InvalidConfigException("Board not found.");
         }
         loadBoard(element);
@@ -656,5 +661,4 @@ public class Config {
     public BoardSetup getBoardSetup() {
         return boardSetup;
     }
-
 }
