@@ -1,5 +1,13 @@
 package klengstied.game;
 
+/**
+ * Interface representing an object that are placed at a specific position in the game.
+ */
 public interface Placement {
+    /**
+     * Gets the position where this object is placed in the game.
+     *
+     * @return The position point
+     */
     Point getPosition();
 }

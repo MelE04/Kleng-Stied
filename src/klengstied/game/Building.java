@@ -6,15 +6,44 @@ import java.util.List;
 import kleinestaedte.preset.effects.Effect;
 import sag.elements.GEmoji;
 
+/**
+ * Represents a building in the game that can be constructed and provides various effects.
+ * Each building has a unique name, visual representation (emoji), color, a blueprint for construction,
+ * and a list of effects that it provides when built.
+ */
 public class Building {
 
+    /**
+     * The name of the building, used for identification and display purposes.
+     */
     private String name;
+    /**
+     * The emoji representation of the building, used for visual display in the game.
+     */
     private GEmoji emoji;
+    /**
+     * The color of the building, used for visual representation in the game.
+     */
     private Color color;
     
+    /**
+     * The blueprint required to construct this building, containing construction requirements.
+     */
     private Blueprint blueprint;
+    /**
+     * List of effects that this building provides when constructed.
+     */
     private List<Effect> effects;
 
+    /**
+     * Creates a new Building object with the specified properties.
+     *
+     * @param name The name of the building
+     * @param emoji The emoji representation of the building
+     * @param color The color of the building
+     * @param blueprint The blueprint required for construction
+     * @param effects List of effects provided by this building
+     */
     public Building(String name, GEmoji emoji, Color color, Blueprint blueprint, List<Effect> effects) {
         this.name = name;
         this.emoji = emoji;
@@ -23,22 +52,47 @@ public class Building {
         this.effects = effects;
     }
 
+    /**
+     * Gets the name of the building.
+     *
+     * @return The name of the building
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Gets the emoji representation of the building.
+     *
+     * @return The emoji representation
+     */
     public GEmoji getEmoji() {
         return emoji;
     }
 
+    /**
+     * Gets the color of the building.
+     *
+     * @return The color of the building
+     */
     public Color getColor() {
         return color;
     }
 
+    /**
+     * Gets the blueprint required to construct this building.
+     *
+     * @return The blueprint object
+     */
     public Blueprint getBlueprint() {
         return blueprint;
     }
 
+    /**
+     * Gets the list of effects provided by this building.
+     *
+     * @return List of effects
+     */
     public List<Effect> getEffects() {
         return effects;
     }
