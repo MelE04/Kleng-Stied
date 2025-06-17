@@ -2,6 +2,7 @@ package klengstied.config;
 
 import java.awt.Color;
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,8 +11,12 @@ import java.util.HashMap;
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
+import org.xml.sax.SAXException;
+
 import kleinestaedte.preset.Logger;
 import kleinestaedte.preset.effects.Area;
 import kleinestaedte.preset.effects.Effect;
@@ -36,6 +41,11 @@ import sag.elements.GEmoji;
  */
 public class Config {
 
+    /**
+     * The version of the game configuration XML supported by this class.
+     */
+    private static final String VERSION = "1";
+
     // Description of the game configuration
     private String description;
     // Maps to store resources and buildings indexed by their names
@@ -46,81 +56,45 @@ public class Config {
 
     /**
      * Constructs a Config object by parsing the provided game configuration XML file.
+     * This constructor loads and validates all configuration sections (description, resources,
+     * buildings, board setup) and ensures the configuration is consistent and correct.
      *
      * @param gameConfigurationFile the file containing the game configuration
      * @throws InvalidConfigException if the configuration is invalid
+     * @throws ParserConfigurationException if the XML parser configuration is invalid
+     * @throws IOException if an I/O error occurs
+     * @throws SAXException if a parsing error occurs
      */
-    public Config(File gameConfigurationFile) {
+    public Config(File gameConfigurationFile) throws InvalidConfigException, ParserConfigurationException, SAXException, IOException {
+        if (gameConfigurationFile == null) {
+            throw new InvalidConfigException("Game configuration file not provided.");
+        }
+
+        Logger.info("Loading game configuration from " + gameConfigurationFile);
+
         this.resources = new HashMap<>();
         this.buildings = new HashMap<>();
 
-        // Create a document builder for XML parsing
-        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-        DocumentBuilder builder = null;
-        Document document = null;
-
-        try {
-            // Ensure secure processing flag is set
-            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-            builder = factory.newDocumentBuilder();
-            document = builder.parse(gameConfigurationFile);
-        } catch (Exception e) {
-            Logger.error(e);
-            System.exit(1); // Terminate if parsing fails
-        }
-
+        // Parse and normalize the XML document
+        Document document = parseDocument(gameConfigurationFile);
         Element root = document.getDocumentElement();
         root.normalize();
 
-        // Validate root element name and version
-        if (!root.getNodeName().equals("KleineStaedteGameConfiguration")) {
-            throw new InvalidConfigException();
-        }
-        if (!root.getAttribute("version").equals("1")) {
-            throw new InvalidConfigException("Version not supported.");
-        }
+        // Validate the root element and version
+        validateRootElement(root);
 
-        // Iterate over XML elements to load configuration data
+        // Create an iterator over the main configuration sections
         ElementIterator it = new ElementIterator(root.getChildNodes());
+
+        // Load and validate each configuration section in order
         Element element = it.next();
+        element = loadDescription(it, element);
+        element = loadResources(it, element);
+        element = loadBuildings(it, element);
+        element = loadBoardSection(element);
 
-        // Load description
-        if (!element.getNodeName().equals("Description")) {
-            throw new InvalidConfigException("Description not found.");
-        }
-        this.description = element.getTextContent();
-
-        // Load resources
-        element = it.next();
-        if (element.getNodeName().equals("Description")) {
-            throw new InvalidConfigException("More than one description provided.");
-        } else if (!element.getNodeName().equals("Resource")) {
-            throw new InvalidConfigException("Resources not found.");
-        }
-        do {
-            loadResource(element);
-            element = it.next();
-        } while (element != null && element.getNodeName().equals("Resource"));
-
-        // Load buildings
-        if (!element.getNodeName().equals("Building")) {
-            throw new InvalidConfigException("Buildings not found.");
-        }
-        do {
-            loadBuilding(element);
-            element = it.next();
-        } while (element != null && element.getNodeName().equals("Building"));
-
-        // Load board setup
-        if (!element.getNodeName().equals("Board")) {
-            throw new InvalidConfigException("Board not found.");
-        }
-        loadBoard(element);
-
-        // Check for unexpected additional configuration settings
-        if (it.hasNext()) {
-            throw new InvalidConfigException("More configuration settings provided than expected.");
-        }
+        // Ensure no unexpected additional configuration sections
+        checkForExtraConfig(it);
 
         // Validate resources and buildings for unique emojis and colors
         validateResourceEmojis();
@@ -131,6 +105,78 @@ public class Config {
 
         // Validate board setup for valid placements and at least one placement left
         validateBoard();
+
+        Logger.info("Game configuration loaded and validated successfully");
+    }
+
+    /**
+     * Parses the XML configuration file into a Document object.
+     *
+     * @param file the XML file to parse
+     * @return the parsed Document
+     * @throws ParserConfigurationException if the parser is misconfigured
+     * @throws SAXException if parsing fails
+     * @throws IOException if an I/O error occurs
+     */
+    private Document parseDocument(File file) throws ParserConfigurationException, SAXException, IOException {
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        return builder.parse(file);
+    }
+
+    /**
+     * Validates the root element and version of the configuration XML.
+     *
+     * @param root the root XML element
+     * @throws InvalidConfigException if the root element or version is invalid
+     */
+    private void validateRootElement(Element root) {
+        if (!root.getNodeName().equals("KleineStaedteGameConfiguration")) {
+            throw new InvalidConfigException("Root element not found.");
+        }
+        if (!root.getAttribute("version").equals(VERSION)) {
+            throw new InvalidConfigException("Version not supported.");
+        }
+    }
+
+    /**
+     * Loads the description section from the configuration XML.
+     *
+     * @param it the iterator positioned at the first element
+     * @param element the first element
+     * @return the next element in the iterator after Description
+     * @throws InvalidConfigException if the element is not a Description
+     */
+    private Element loadDescription(ElementIterator it, Element element) throws InvalidConfigException {
+        if (!element.getNodeName().equals("Description")) {
+            throw new InvalidConfigException("Description not found.");
+        }
+        this.description = element.getTextContent();
+        Logger.info("Description loaded: \"" + this.description + "\"");
+        return it.next();
+    }
+
+    /**
+     * Loads all resource definitions from the configuration XML.
+     *
+     * @param it the iterator positioned at the first Resource element
+     * @param element the first Resource element
+     * @return the next element in the iterator after all resources
+     * @throws InvalidConfigException if the section is malformed
+     */
+    private Element loadResources(ElementIterator it, Element element) throws InvalidConfigException {
+        if (element.getNodeName().equals("Description")) {
+            throw new InvalidConfigException("More than one description provided.");
+        } else if (!element.getNodeName().equals("Resource")) {
+            throw new InvalidConfigException("Resources not found.");
+        }
+        do {
+            loadResource(element);
+            element = it.next();
+        } while (element != null && element.getNodeName().equals("Resource"));
+        Logger.info("Loaded " + this.resources.size() + " resources");
+        return element;
     }
 
     /**
@@ -149,17 +195,33 @@ public class Config {
             throw new InvalidConfigException(e.getMessage());
         }
 
-        Resource r = new Resource(
-            getAttribute(element, "name"),
-            emoji,
-            color
-        );
+        Resource r = new Resource(getAttribute(element, "name"), emoji, color);
 
         if (this.resources.containsKey(r.getName())) {
             throw new InvalidConfigException("Resource " + r.getName() + " defined multiple times.");
         }
 
         this.resources.put(r.getName(), r);
+    }
+
+    /**
+     * Loads all building definitions from the configuration XML.
+     *
+     * @param it the iterator positioned at the first Building element
+     * @param element the first Building element
+     * @return the next element in the iterator after all buildings
+     * @throws InvalidConfigException if the section is malformed
+     */
+    private Element loadBuildings(ElementIterator it, Element element) throws InvalidConfigException {
+        if (!element.getNodeName().equals("Building")) {
+            throw new InvalidConfigException("Buildings not found.");
+        }
+        do {
+            loadBuilding(element);
+            element = it.next();
+        } while (element != null && element.getNodeName().equals("Building"));
+        Logger.info("Loaded " + this.buildings.size() + " buildings");
+        return element;
     }
 
     /**
@@ -202,19 +264,100 @@ public class Config {
             throw new InvalidConfigException("More configuration settings provided than expected for building " + name + ".");
         }
 
-        Building b = new Building(
-            name,
-            emoji,
-            color,
-            blueprint,
-            effects
-        );
+        Building b = new Building(name, emoji, color, blueprint, effects);
 
         if (this.buildings.containsKey(b.getName())) {
             throw new InvalidConfigException("Building " + b.getName() + " defined multiple times.");
         }
 
         this.buildings.put(b.getName(), b);
+    }
+
+    /**
+     * Loads the board setup section from the configuration XML.
+     *
+     * @param element the Board element
+     * @return the next element in the iterator after Board (always null since Board is last)
+     * @throws InvalidConfigException if the element is not a Board
+     */
+    private Element loadBoardSection(Element element) {
+        if (!element.getNodeName().equals("Board")) {
+            throw new InvalidConfigException("Board not found.");
+        }
+        loadBoard(element);
+        Logger.info("Board loaded: " + boardSetup.getWidth() + "x" + boardSetup.getHeight() + ", " +
+            boardSetup.getBuildings().size() + " buildings, " + boardSetup.getResources().size() + " resources placed");
+        return null;
+    }
+
+    /**
+     * Loads the initial board setup from the provided XML element.
+     *
+     * @param element the XML element specifying the board setup
+     * @throws InvalidConfigException if the board setup is invalid
+     */
+    private void loadBoard(Element element) {
+        // Parse board dimensions
+        int width, height;
+        try {
+            width = Integer.parseInt(getAttribute(element, "width"));
+            height = Integer.parseInt(getAttribute(element, "height"));
+        } catch (NumberFormatException nfe) {
+            throw new InvalidConfigException("Invalid width or height for initial board.");
+        }
+
+        // Ensure board dimensions are valid
+        if (width < 2 || height < 2) {
+            throw new InvalidConfigException("Width or height for initial board must be at least 2.");
+        }
+
+        // Lists to hold resources and buildings on the board
+        List<ResourceAt> resources = new ArrayList<>();
+        List<BuildingAt> buildings = new ArrayList<>();
+
+        ElementIterator it = new ElementIterator(element.getChildNodes());
+        Element e;
+
+        while (it.hasNext()) {
+            e = it.next();
+
+            if (!e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt")) {
+                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found " + e.getNodeName());
+            }
+
+            // Parse placement coordinates
+            int x, y;
+            try {
+                x = Integer.parseInt(getAttribute(e, "x"));
+                y = Integer.parseInt(getAttribute(e, "y"));
+                if (x < 0 || x >= width || y < 0 || y >= height) {
+                    throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
+                }
+            } catch (NumberFormatException nfe) {
+                throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
+            }
+            Point position = new Point(x, y);
+
+            if (e.getNodeName().equals("ResourceAt")) {
+                // Add resource to setup
+                String resourceName = getAttribute(e, "resource");
+                Resource resource = this.resources.get(resourceName);
+                if (resource == null) {
+                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName);
+                }
+                resources.add(new ResourceAt(resource, position));
+            } else {
+                // Add building to setup
+                String buildingName = getAttribute(e, "building");
+                Building building = this.buildings.get(buildingName);
+                if (building == null) {
+                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName);
+                }
+                buildings.add(new BuildingAt(building, position));
+            }
+        }
+
+        this.boardSetup = new BoardSetup(width, height, buildings, resources);
     }
 
     /**
@@ -342,73 +485,15 @@ public class Config {
     }
 
     /**
-     * Loads the initial board setup from the provided XML element.
+     * Checks for unexpected extra configuration sections after parsing.
      *
-     * @param element the XML element specifying the board setup
-     * @throws InvalidConfigException if the board setup is invalid
+     * @param it the iterator positioned after the last expected section
+     * @throws InvalidConfigException if extra configuration is found
      */
-    private void loadBoard(Element element) {
-        // Parse board dimensions
-        int width, height;
-        try {
-            width = Integer.parseInt(getAttribute(element, "width"));
-            height = Integer.parseInt(getAttribute(element, "height"));
-        } catch (NumberFormatException nfe) {
-            throw new InvalidConfigException("Invalid width or height for initial board.");
+    private void checkForExtraConfig(ElementIterator it) {
+        if (it.hasNext()) {
+            throw new InvalidConfigException("More configuration settings provided than expected.");
         }
-
-        // Ensure board dimensions are valid
-        if (width < 2 || height < 2) {
-            throw new InvalidConfigException("Width or height for initial board must be at least 2.");
-        }
-
-        // Lists to hold resources and buildings on the board
-        List<ResourceAt> resources = new ArrayList<>();
-        List<BuildingAt> buildings = new ArrayList<>();
-
-        ElementIterator it = new ElementIterator(element.getChildNodes());
-        Element e;
-
-        while (it.hasNext()) {
-            e = it.next();
-
-            if (!e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt")) {
-                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found " + e.getNodeName());
-            }
-
-            // Parse placement coordinates
-            int x, y;
-            try {
-                x = Integer.parseInt(getAttribute(e, "x"));
-                y = Integer.parseInt(getAttribute(e, "y"));
-                if (x < 0 || x >= width || y < 0 || y >= height) {
-                    throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
-                }
-            } catch (NumberFormatException nfe) {
-                throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
-            }
-            Point position = new Point(x, y);
-
-            if (e.getNodeName().equals("ResourceAt")) {
-                // Add resources to setup
-                String resourceName = getAttribute(e, "resource");
-                Resource resource = this.resources.get(resourceName);
-                if (resource == null) {
-                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName);
-                }
-                resources.add(new ResourceAt(resource, position));
-            } else {
-                // Add buildings to setup
-                String buildingName = getAttribute(e, "building");
-                Building building = this.buildings.get(buildingName);
-                if (building == null) {
-                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName);
-                }
-                buildings.add(new BuildingAt(building, position));
-            }
-        }
-
-        this.boardSetup = new BoardSetup(width, height, buildings, resources);
     }
 
     /**
@@ -571,4 +656,5 @@ public class Config {
     public BoardSetup getBoardSetup() {
         return boardSetup;
     }
+
 }
