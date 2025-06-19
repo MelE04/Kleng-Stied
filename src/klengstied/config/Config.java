@@ -288,93 +288,6 @@ public class Config {
     }
 
     /**
-     * Loads the board setup section from the configuration XML.
-     *
-     * @param element the Board element
-     * @return the next element in the iterator after Board (always null since Board is last)
-     * @throws InvalidConfigException if the element is not a Board
-     */
-    private Element loadBoardSection(Element element) {
-        if (element == null || !element.getNodeName().equals("Board")) {
-            throw new InvalidConfigException("Board not found.");
-        }
-        loadBoard(element);
-        Logger.info("Board loaded: " + boardSetup.getWidth() + "x" + boardSetup.getHeight() + ", " +
-            boardSetup.getBuildings().size() + " buildings, " + boardSetup.getResources().size() + " resources placed");
-        return null;
-    }
-
-    /**
-     * Loads the initial board setup from the provided XML element.
-     *
-     * @param element the XML element specifying the board setup
-     * @throws InvalidConfigException if the board setup is invalid
-     */
-    private void loadBoard(Element element) {
-        // Parse board dimensions
-        int width, height;
-        try {
-            width = Integer.parseInt(getAttribute(element, "width"));
-            height = Integer.parseInt(getAttribute(element, "height"));
-        } catch (NumberFormatException nfe) {
-            throw new InvalidConfigException("Invalid width or height for initial board.");
-        }
-
-        // Ensure board dimensions are valid
-        if (width < 2 || height < 2) {
-            throw new InvalidConfigException("Width or height for initial board must be at least 2.");
-        }
-
-        // Lists to hold resources and buildings on the board
-        List<ResourceAt> resources = new ArrayList<>();
-        List<BuildingAt> buildings = new ArrayList<>();
-
-        ElementIterator it = new ElementIterator(element.getChildNodes());
-        Element e;
-
-        while (it.hasNext()) {
-            e = it.next();
-
-            if (!e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt")) {
-                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found " + e.getNodeName());
-            }
-
-            // Parse placement coordinates
-            int x, y;
-            try {
-                x = Integer.parseInt(getAttribute(e, "x"));
-                y = Integer.parseInt(getAttribute(e, "y"));
-                if (x < 0 || x >= width || y < 0 || y >= height) {
-                    throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
-                }
-            } catch (NumberFormatException nfe) {
-                throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
-            }
-            Point position = new Point(x, y);
-
-            if (e.getNodeName().equals("ResourceAt")) {
-                // Add resource to setup
-                String resourceName = getAttribute(e, "resource");
-                Resource resource = this.resources.get(resourceName);
-                if (resource == null) {
-                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName);
-                }
-                resources.add(new ResourceAt(resource, position));
-            } else {
-                // Add building to setup
-                String buildingName = getAttribute(e, "building");
-                Building building = this.buildings.get(buildingName);
-                if (building == null) {
-                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName);
-                }
-                buildings.add(new BuildingAt(building, position));
-            }
-        }
-
-        this.boardSetup = new BoardSetup(width, height, buildings, resources);
-    }
-
-    /**
      * Extracts a blueprint configuration from the provided XML element.
      *
      * @param element the XML element containing blueprint data
@@ -496,6 +409,93 @@ public class Config {
     private List<String> getTargetBuildingNames(Element element) {
         String targetBuildings = getAttribute(element, "targetBuildings");
         return Arrays.asList(targetBuildings.split(","));
+    }
+
+    /**
+     * Loads the board setup section from the configuration XML.
+     *
+     * @param element the Board element
+     * @return the next element in the iterator after Board (always null since Board is last)
+     * @throws InvalidConfigException if the element is not a Board
+     */
+    private Element loadBoardSection(Element element) {
+        if (element == null || !element.getNodeName().equals("Board")) {
+            throw new InvalidConfigException("Board not found.");
+        }
+        loadBoard(element);
+        Logger.info("Board loaded: " + boardSetup.getWidth() + "x" + boardSetup.getHeight() + ", " +
+            boardSetup.getBuildings().size() + " buildings, " + boardSetup.getResources().size() + " resources placed");
+        return null;
+    }
+
+    /**
+     * Loads the initial board setup from the provided XML element.
+     *
+     * @param element the XML element specifying the board setup
+     * @throws InvalidConfigException if the board setup is invalid
+     */
+    private void loadBoard(Element element) {
+        // Parse board dimensions
+        int width, height;
+        try {
+            width = Integer.parseInt(getAttribute(element, "width"));
+            height = Integer.parseInt(getAttribute(element, "height"));
+        } catch (NumberFormatException nfe) {
+            throw new InvalidConfigException("Invalid width or height for initial board.");
+        }
+
+        // Ensure board dimensions are valid
+        if (width < 2 || height < 2) {
+            throw new InvalidConfigException("Width or height for initial board must be at least 2.");
+        }
+
+        // Lists to hold resources and buildings on the board
+        List<ResourceAt> resources = new ArrayList<>();
+        List<BuildingAt> buildings = new ArrayList<>();
+
+        ElementIterator it = new ElementIterator(element.getChildNodes());
+        Element e;
+
+        while (it.hasNext()) {
+            e = it.next();
+
+            if (!e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt")) {
+                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found " + e.getNodeName());
+            }
+
+            // Parse placement coordinates
+            int x, y;
+            try {
+                x = Integer.parseInt(getAttribute(e, "x"));
+                y = Integer.parseInt(getAttribute(e, "y"));
+                if (x < 0 || x >= width || y < 0 || y >= height) {
+                    throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
+                }
+            } catch (NumberFormatException nfe) {
+                throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
+            }
+            Point position = new Point(x, y);
+
+            if (e.getNodeName().equals("ResourceAt")) {
+                // Add resource to setup
+                String resourceName = getAttribute(e, "resource");
+                Resource resource = this.resources.get(resourceName);
+                if (resource == null) {
+                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName);
+                }
+                resources.add(new ResourceAt(resource, position));
+            } else {
+                // Add building to setup
+                String buildingName = getAttribute(e, "building");
+                Building building = this.buildings.get(buildingName);
+                if (building == null) {
+                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName);
+                }
+                buildings.add(new BuildingAt(building, position));
+            }
+        }
+
+        this.boardSetup = new BoardSetup(width, height, buildings, resources);
     }
 
     /**
