@@ -109,9 +109,6 @@ public class Config {
         // Validate effect targets for valid buildings
         validateEffectTargets();
 
-        // Validate board setup for valid placements and at least one placement left
-        validateBoard();
-
         Logger.info("Game configuration loaded and validated successfully");
     }
 
@@ -457,6 +454,7 @@ public class Config {
 
     /**
      * Loads the initial board setup from the provided XML element.
+     * Validates board dimensions, element types, positions, and ensures no overlapping placements.
      *
      * @param element the XML element specifying the board setup
      * @throws InvalidConfigException if the board setup is invalid
@@ -468,49 +466,63 @@ public class Config {
 
         // Ensure board dimensions are valid
         if (width < 2 || height < 2) {
-            throw new InvalidConfigException("Width or height for initial board must be at least 2.");
+            throw new InvalidConfigException("The dimensions of the board must be at least 2x2.");
         }
 
         // Lists to hold resources and buildings on the board
         List<ResourceAt> resources = new ArrayList<>();
         List<BuildingAt> buildings = new ArrayList<>();
+        Set<Point> placedPositions = new HashSet<>(); // Track all placed positions to prevent duplicates
 
         ElementIterator it = new ElementIterator(element.getChildNodes());
         Element e;
 
         while (it.hasNext()) {
             e = it.next();
+            String elementName = e.getNodeName();
 
-            if (!e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt")) {
-                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found " + e.getNodeName());
+            // Validate element type
+            if (!elementName.equals("ResourceAt") && !elementName.equals("BuildingAt")) {
+                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found: " + elementName);
             }
 
             // Parse placement coordinates
             int x = getIntegerAttribute(e, "x");
             int y = getIntegerAttribute(e, "y");
-
-            if (x < 0 || x >= width || y < 0 || y >= height) {
-                throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
-            }
             Point position = new Point(x, y);
 
-            if (e.getNodeName().equals("ResourceAt")) {
-                // Add resource to setup
+            // Validate position bounds
+            if (x < 0 || x >= width || y < 0 || y >= height) {
+                throw new InvalidConfigException("Position out of bounds: (" + x + ", " + y + ") for " + elementName);
+            }
+
+            // Check for duplicate placements
+            if (!placedPositions.add(position)) {
+                throw new InvalidConfigException("Duplicate placement at position: (" + x + ", " + y + ")");
+            }
+
+            if (elementName.equals("ResourceAt")) {
+                // Process resource placement
                 String resourceName = getAttribute(e, "resource");
                 Resource resource = this.resources.get(resourceName);
                 if (resource == null) {
-                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName);
+                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName + " at position (" + x + ", " + y + ")");
                 }
                 resources.add(new ResourceAt(resource, position));
             } else {
-                // Add building to setup
+                // Process building placement
                 String buildingName = getAttribute(e, "building");
                 Building building = this.buildings.get(buildingName);
                 if (building == null) {
-                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName);
+                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName + " at position (" + x + ", " + y + ")");
                 }
                 buildings.add(new BuildingAt(building, position));
             }
+        }
+
+        // Ensure at least one field is left empty
+        if (placedPositions.size() >= width * height) {
+            throw new InvalidConfigException("At least one field must be left empty for the board setup.");
         }
 
         this.boardSetup = new BoardSetup(width, height, buildings, resources);
@@ -651,32 +663,6 @@ public class Config {
                     }
                 }
             }
-        }
-    }
-
-    /**
-     * Ensures no overlapping placements exist on the board and validates board capacity.
-     *
-     * @throws InvalidConfigException if invalid placements occur or if the board capacity is exceeded
-     */
-    private void validateBoard() {
-        for (Placement placement : this.boardSetup.getPlacements()) {
-            Point position = placement.getPosition();
-            for (Placement otherPlacement : this.boardSetup.getPlacements()) {
-                if (placement == otherPlacement) {
-                    continue;
-                }
-
-                Point otherPosition = otherPlacement.getPosition();
-                if (position.equals(otherPosition)) {
-                    throw new InvalidConfigException("Placement " + placement + " and " + otherPlacement + " overlap.");
-                }
-            }
-        }
-
-        // Ensure placements do not exceed board capacity
-        if (this.boardSetup.getPlacements().size() >= this.boardSetup.getWidth() * this.boardSetup.getHeight()) {
-            throw new InvalidConfigException("Too many placements for board setup.");
         }
     }
 
