@@ -30,7 +30,6 @@ import klengstied.game.Blueprint;
 import klengstied.game.BoardSetup;
 import klengstied.game.Building;
 import klengstied.game.BuildingAt;
-import klengstied.game.Placement;
 import klengstied.game.Point;
 import klengstied.game.Resource;
 import klengstied.game.ResourceAt;

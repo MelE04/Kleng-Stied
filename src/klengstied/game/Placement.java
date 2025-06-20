@@ -1,6 +1,7 @@
 package klengstied.game;
 
 /**
+ * TODO: Brauchen wir? Wird derzeit nicht mehr verwendet.
  * Interface representing an object that are placed at a specific position in the game.
  */
 public interface Placement {
