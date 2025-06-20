@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
@@ -28,7 +30,6 @@ import klengstied.game.Blueprint;
 import klengstied.game.BoardSetup;
 import klengstied.game.Building;
 import klengstied.game.BuildingAt;
-import klengstied.game.Placement;
 import klengstied.game.Point;
 import klengstied.game.Resource;
 import klengstied.game.ResourceAt;
@@ -106,9 +107,6 @@ public class Config {
 
         // Validate effect targets for valid buildings
         validateEffectTargets();
-
-        // Validate board setup for valid placements and at least one placement left
-        validateBoard();
 
         Logger.info("Game configuration loaded and validated successfully");
     }
@@ -259,7 +257,7 @@ public class Config {
         String emojiStr = getAttribute(element, "emoji");
         String colorStr = getAttribute(element, "color");
 
-        if (name.trim().isEmpty()) {
+        if (name.isEmpty()) {
             throw new InvalidConfigException("Building name cannot be empty");
         }
 
@@ -291,14 +289,14 @@ public class Config {
         if (e == null || !e.getNodeName().equals("Blueprint")) {
             throw new InvalidConfigException("Blueprint for building " + name + " not found.");
         }
-        Blueprint blueprint = getBlueprintFromConfig(e);
+        Blueprint blueprint = getBlueprintFromConfig(e, name);
 
         // Load Effects
         e = it.hasNext() ? it.next() : null;
         if (e == null || !e.getNodeName().equals("Effects")) {
             throw new InvalidConfigException("Effects for building " + name + " not found.");
         }
-        List<Effect> effects = loadEffectFromConfig(e);
+        List<Effect> effects = loadEffectFromConfig(e, name);
 
         if (it.hasNext()) {
             throw new InvalidConfigException("More configuration settings provided than expected for building " + name + ".");
@@ -320,34 +318,45 @@ public class Config {
      * @return a Blueprint object populated with the specified required resources
      * @throws InvalidConfigException if the blueprint is invalid
      */
-    private Blueprint getBlueprintFromConfig(Element element) {
+    private Blueprint getBlueprintFromConfig(Element element, String buildingName) {
         ElementIterator it = new ElementIterator(element.getChildNodes());
-        Element e;
+        Element resourceElement;
+        Set<Point> usedPositions = new HashSet<>();
 
         if (!it.hasNext()) {
-            throw new InvalidConfigException("Blueprint is empty.");
+            throw new InvalidConfigException("Blueprint for building " + buildingName + " is empty.");
         }
 
         Blueprint blueprint = new Blueprint();
         while (it.hasNext()) {
-            e = it.next();
+            resourceElement = it.next();
 
-            if (!e.getNodeName().equals("ResourceAt")) {
-                throw new InvalidConfigException("Expected ResourceAt, but found " + e.getNodeName());
+            if (!resourceElement.getNodeName().equals("ResourceAt")) {
+                throw new InvalidConfigException("Expected ResourceAt, but found " + resourceElement.getNodeName() + " in blueprint for building " + buildingName);
             }
 
-            String resourceName = getAttribute(e, "resource");
+            String resourceName = getAttribute(resourceElement, "resource");
             Resource baseResource = resources.get(resourceName);
             if (baseResource == null) {
-                throw new InvalidConfigException("Unknown resource: " + resourceName);
+                throw new InvalidConfigException("Unknown resource " + resourceName + " in blueprint for building " + buildingName);
             }
 
-            int x = getIntegerAttribute(e, "x");
-            int y = getIntegerAttribute(e, "y");
+            int x = getIntegerAttribute(resourceElement, "x");
+            int y = getIntegerAttribute(resourceElement, "y");
             Point position = new Point(x, y);
+
+            // Check if position is already used
+            if (!usedPositions.add(position)) {
+                throw new InvalidConfigException("Duplicate resource position " + position + " for resource " + resourceName + " in blueprint for building " + buildingName);
+            }
 
             ResourceAt resourceAt = new ResourceAt(baseResource, position);
             blueprint.addResource(resourceAt);
+        }
+
+        // Validate that there is a building at (0,0)
+        if (!usedPositions.contains(new Point(0, 0))) {
+            throw new InvalidConfigException("Blueprint for building " + buildingName + " must contain a building at relative position (0,0)");
         }
 
         return blueprint;
@@ -360,31 +369,34 @@ public class Config {
      * @return a list of effects specified in the configuration
      * @throws InvalidConfigException if the effects are invalid
      */
-    private List<Effect> loadEffectFromConfig(Element element) {
+    private List<Effect> loadEffectFromConfig(Element element, String buildingName) {
         ElementIterator it = new ElementIterator(element.getChildNodes());
-        Element e;
+        Element effectElement;
         List<Effect> effects = new ArrayList<>();
 
         while (it.hasNext()) {
-            e = it.next();
+            effectElement = it.next();
 
-            int points = getIntegerAttribute(e, "points");
+            int points = getIntegerAttribute(effectElement, "points");
 
-            switch (e.getNodeName()) {
+            switch (effectElement.getNodeName()) {
                 case "FlatPointsEffect":
                     effects.add(new FlatPointsEffect(points));
                     break;
                 case "PointsForEachEffect":
-                    effects.add(new PointsForEachEffect(points, getArea(e), getTargetBuildingNames(e)));
+                    effects.add(new PointsForEachEffect(points, getArea(effectElement, buildingName), getTargetBuildingNames(effectElement)));
                     break;
                 case "PointsIfAnyEffect":
-                    effects.add(new PointsIfAnyEffect(points, getArea(e), getTargetBuildingNames(e)));
+                    effects.add(new PointsIfAnyEffect(points, getArea(effectElement, buildingName), getTargetBuildingNames(effectElement)));
                     break;
                 case "PointsIfInRangeEffect":
-                    String targetBuilding = getAttribute(e, "targetBuilding");
-                    int minAmount = getIntegerAttribute(e, "minAmount");
-                    int maxAmount = getIntegerAttribute(e, "maxAmount");
-                    effects.add(new PointsIfInRangeEffect(points, getArea(e), targetBuilding, minAmount, maxAmount));
+                    String targetBuilding = getAttribute(effectElement, "targetBuilding");
+                    int minAmount = getIntegerAttribute(effectElement, "minAmount");
+                    int maxAmount = getIntegerAttribute(effectElement, "maxAmount");
+                    if (minAmount > maxAmount) {
+                        throw new InvalidConfigException("minAmount must be less than or equal to maxAmount for PointsIfInRangeEffect in building " + buildingName);
+                    }
+                    effects.add(new PointsIfInRangeEffect(points, getArea(effectElement, buildingName), targetBuilding, minAmount, maxAmount));
                     break;
                 default:
                     break;
@@ -398,36 +410,36 @@ public class Config {
     /**
      * Retrieves an area specification from the provided XML element.
      *
-     * @param element the XML element specifying an area
+     * @param effectElement the XML element specifying an area
      * @return an Area enumeration value
      * @throws InvalidConfigException if the area is invalid
      */
-    private Area getArea(Element element) {
-        String area = getAttribute(element, "area");
+    private Area getArea(Element effectElement, String buildingName) {
+        String area = getAttribute(effectElement, "area");
         try {
             return Area.valueOf(area);
         } catch (IllegalArgumentException iae) {
-            throw new InvalidConfigException("Invalid area for effect " + element.getNodeName());
+            throw new InvalidConfigException("Invalid area for effect " + effectElement.getNodeName() + " in building " + buildingName);
         }
     }
 
     /**
      * Parses a comma-separated list of target building names from an XML element.
      *
-     * @param element the XML element containing the target buildings attribute
+     * @param effectElement the XML element containing the target buildings attribute
      * @return a list of target building names
      */
-    private List<String> getTargetBuildingNames(Element element) {
-        String targetBuildings = getAttribute(element, "targetBuildings");
+    private List<String> getTargetBuildingNames(Element effectElement) {
+        String targetBuildings = getAttribute(effectElement, "targetBuildings");
         return Arrays.asList(targetBuildings.split(","));
     }
 
     /**
      * Loads the board setup section from the configuration XML.
      *
-     * @param element the Board element
-     * @return the next element in the iterator after Board (always null since Board is last)
-     * @throws InvalidConfigException if the element is not a Board
+     * @param element the XML element containing the board configuration
+     * @return null since Board is the last element in the configuration
+     * @throws InvalidConfigException if the board configuration is invalid
      */
     private Element loadBoardSection(Element element) {
         if (element == null || !element.getNodeName().equals("Board")) {
@@ -441,6 +453,7 @@ public class Config {
 
     /**
      * Loads the initial board setup from the provided XML element.
+     * Validates board dimensions, element types, positions, and ensures no overlapping placements.
      *
      * @param element the XML element specifying the board setup
      * @throws InvalidConfigException if the board setup is invalid
@@ -452,49 +465,63 @@ public class Config {
 
         // Ensure board dimensions are valid
         if (width < 2 || height < 2) {
-            throw new InvalidConfigException("Width or height for initial board must be at least 2.");
+            throw new InvalidConfigException("The dimensions of the board must be at least 2x2.");
         }
 
         // Lists to hold resources and buildings on the board
         List<ResourceAt> resources = new ArrayList<>();
         List<BuildingAt> buildings = new ArrayList<>();
+        Set<Point> placedPositions = new HashSet<>(); // Track all placed positions to prevent duplicates
 
         ElementIterator it = new ElementIterator(element.getChildNodes());
         Element e;
 
         while (it.hasNext()) {
             e = it.next();
+            String elementName = e.getNodeName();
 
-            if (!e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt")) {
-                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found " + e.getNodeName());
+            // Validate element type
+            if (!elementName.equals("ResourceAt") && !elementName.equals("BuildingAt")) {
+                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found: " + elementName);
             }
 
             // Parse placement coordinates
             int x = getIntegerAttribute(e, "x");
             int y = getIntegerAttribute(e, "y");
-
-            if (x < 0 || x >= width || y < 0 || y >= height) {
-                throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
-            }
             Point position = new Point(x, y);
 
-            if (e.getNodeName().equals("ResourceAt")) {
-                // Add resource to setup
+            // Validate position bounds
+            if (x < 0 || x >= width || y < 0 || y >= height) {
+                throw new InvalidConfigException("Position out of bounds: (" + x + ", " + y + ") for " + elementName);
+            }
+
+            // Check for duplicate placements
+            if (!placedPositions.add(position)) {
+                throw new InvalidConfigException("Duplicate placement at position: (" + x + ", " + y + ")");
+            }
+
+            if (elementName.equals("ResourceAt")) {
+                // Process resource placement
                 String resourceName = getAttribute(e, "resource");
                 Resource resource = this.resources.get(resourceName);
                 if (resource == null) {
-                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName);
+                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName + " at position (" + x + ", " + y + ")");
                 }
                 resources.add(new ResourceAt(resource, position));
             } else {
-                // Add building to setup
+                // Process building placement
                 String buildingName = getAttribute(e, "building");
                 Building building = this.buildings.get(buildingName);
                 if (building == null) {
-                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName);
+                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName + " at position (" + x + ", " + y + ")");
                 }
                 buildings.add(new BuildingAt(building, position));
             }
+        }
+
+        // Ensure at least one field is left empty
+        if (placedPositions.size() >= width * height) {
+            throw new InvalidConfigException("At least one field must be left empty for the board setup.");
         }
 
         this.boardSetup = new BoardSetup(width, height, buildings, resources);
@@ -635,32 +662,6 @@ public class Config {
                     }
                 }
             }
-        }
-    }
-
-    /**
-     * Ensures no overlapping placements exist on the board and validates board capacity.
-     *
-     * @throws InvalidConfigException if invalid placements occur or if the board capacity is exceeded
-     */
-    private void validateBoard() {
-        for (Placement placement : this.boardSetup.getPlacements()) {
-            Point position = placement.getPosition();
-            for (Placement otherPlacement : this.boardSetup.getPlacements()) {
-                if (placement == otherPlacement) {
-                    continue;
-                }
-
-                Point otherPosition = otherPlacement.getPosition();
-                if (position.equals(otherPosition)) {
-                    throw new InvalidConfigException("Placement " + placement + " and " + otherPlacement + " overlap.");
-                }
-            }
-        }
-
-        // Ensure placements do not exceed board capacity
-        if (this.boardSetup.getPlacements().size() >= this.boardSetup.getWidth() * this.boardSetup.getHeight()) {
-            throw new InvalidConfigException("Too many placements for board setup.");
         }
     }
 
