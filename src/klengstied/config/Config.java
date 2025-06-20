@@ -200,22 +200,32 @@ public class Config {
      * @throws InvalidConfigException if the resource is invalid
      */
     private void loadResource(Element element) {
+        String name = getAttribute(element, "name");
+        String emojiStr = getAttribute(element, "emoji");
+        String colorStr = getAttribute(element, "color");
+
+        if (!colorStr.matches("^#([A-Fa-f0-9]{6})$")) {
+            throw new InvalidConfigException("Invalid color format for resource " + name + ": " + colorStr);
+        }
+
         GEmoji emoji;
         Color color;
         try {
-            emoji = new GEmoji(getAttribute(element, "emoji"));
-            color = Color.decode(getAttribute(element, "color"));
-        } catch (EmojiNotFoundException | NumberFormatException e) {
-            throw new InvalidConfigException(e.getMessage());
+            emoji = new GEmoji(emojiStr);
+            color = Color.decode(colorStr);
+        } catch (EmojiNotFoundException e) {
+            throw new InvalidConfigException("Invalid emoji for resource " + name + ": " + emojiStr);
+        } catch (NumberFormatException e) {
+            throw new InvalidConfigException("Invalid color format for resource " + name + ": " + colorStr);
         }
 
-        Resource r = new Resource(getAttribute(element, "name"), emoji, color);
+        Resource r = new Resource(name, emoji, color);
 
-        if (this.resources.containsKey(r.getName())) {
-            throw new InvalidConfigException("Resource " + r.getName() + " defined multiple times.");
+        if (this.resources.containsKey(name)) {
+            throw new InvalidConfigException("Resource " + name + " defined multiple times.");
         }
 
-        this.resources.put(r.getName(), r);
+        this.resources.put(name, r);
     }
 
     /**
@@ -246,30 +256,46 @@ public class Config {
      */
     private void loadBuilding(Element element) {
         String name = getAttribute(element, "name");
+        String emojiStr = getAttribute(element, "emoji");
+        String colorStr = getAttribute(element, "color");
 
-        if (this.resources.get(name) != null) {
+        if (name.trim().isEmpty()) {
+            throw new InvalidConfigException("Building name cannot be empty");
+        }
+
+        // Check for name conflicts with resources
+        if (this.resources.containsKey(name)) {
             throw new InvalidConfigException("Building " + name + " has the same name as a resource.");
+        }
+
+        if (!colorStr.matches("^#([A-Fa-f0-9]{6})$")) {
+            throw new InvalidConfigException("Invalid color format for building " + name + ": " + colorStr);
         }
 
         GEmoji emoji;
         Color color;
         try {
-            emoji = new GEmoji(getAttribute(element, "emoji"));
-            color = Color.decode(getAttribute(element, "color"));
-        } catch (EmojiNotFoundException | NumberFormatException e) {
-            throw new InvalidConfigException(e.getMessage());
+            emoji = new GEmoji(emojiStr);
+            color = Color.decode(colorStr);
+        } catch (EmojiNotFoundException e) {
+            throw new InvalidConfigException("Invalid emoji for building " + name + ": " + emojiStr);
+        } catch (NumberFormatException e) {
+            throw new InvalidConfigException("Invalid color format for building " + name + ": " + colorStr);
         }
 
         ElementIterator it = new ElementIterator(element.getChildNodes());
+        Element e;
 
-        Element e = it.next();
-        if (!e.getNodeName().equals("Blueprint")) {
+        // Load Blueprint
+        e = it.hasNext() ? it.next() : null;
+        if (e == null || !e.getNodeName().equals("Blueprint")) {
             throw new InvalidConfigException("Blueprint for building " + name + " not found.");
         }
         Blueprint blueprint = getBlueprintFromConfig(e);
 
-        e = it.next();
-        if (!e.getNodeName().equals("Effects")) {
+        // Load Effects
+        e = it.hasNext() ? it.next() : null;
+        if (e == null || !e.getNodeName().equals("Effects")) {
             throw new InvalidConfigException("Effects for building " + name + " not found.");
         }
         List<Effect> effects = loadEffectFromConfig(e);
@@ -281,97 +307,10 @@ public class Config {
         Building b = new Building(name, emoji, color, blueprint, effects);
 
         if (this.buildings.containsKey(b.getName())) {
-            throw new InvalidConfigException("Building " + b.getName() + " defined multiple times.");
+            throw new InvalidConfigException("Building " + name + " defined multiple times.");
         }
 
         this.buildings.put(b.getName(), b);
-    }
-
-    /**
-     * Loads the board setup section from the configuration XML.
-     *
-     * @param element the Board element
-     * @return the next element in the iterator after Board (always null since Board is last)
-     * @throws InvalidConfigException if the element is not a Board
-     */
-    private Element loadBoardSection(Element element) {
-        if (element == null || !element.getNodeName().equals("Board")) {
-            throw new InvalidConfigException("Board not found.");
-        }
-        loadBoard(element);
-        Logger.info("Board loaded: " + boardSetup.getWidth() + "x" + boardSetup.getHeight() + ", " +
-            boardSetup.getBuildings().size() + " buildings, " + boardSetup.getResources().size() + " resources placed");
-        return null;
-    }
-
-    /**
-     * Loads the initial board setup from the provided XML element.
-     *
-     * @param element the XML element specifying the board setup
-     * @throws InvalidConfigException if the board setup is invalid
-     */
-    private void loadBoard(Element element) {
-        // Parse board dimensions
-        int width, height;
-        try {
-            width = Integer.parseInt(getAttribute(element, "width"));
-            height = Integer.parseInt(getAttribute(element, "height"));
-        } catch (NumberFormatException nfe) {
-            throw new InvalidConfigException("Invalid width or height for initial board.");
-        }
-
-        // Ensure board dimensions are valid
-        if (width < 2 || height < 2) {
-            throw new InvalidConfigException("Width or height for initial board must be at least 2.");
-        }
-
-        // Lists to hold resources and buildings on the board
-        List<ResourceAt> resources = new ArrayList<>();
-        List<BuildingAt> buildings = new ArrayList<>();
-
-        ElementIterator it = new ElementIterator(element.getChildNodes());
-        Element e;
-
-        while (it.hasNext()) {
-            e = it.next();
-
-            if (!e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt")) {
-                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found " + e.getNodeName());
-            }
-
-            // Parse placement coordinates
-            int x, y;
-            try {
-                x = Integer.parseInt(getAttribute(e, "x"));
-                y = Integer.parseInt(getAttribute(e, "y"));
-                if (x < 0 || x >= width || y < 0 || y >= height) {
-                    throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
-                }
-            } catch (NumberFormatException nfe) {
-                throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
-            }
-            Point position = new Point(x, y);
-
-            if (e.getNodeName().equals("ResourceAt")) {
-                // Add resource to setup
-                String resourceName = getAttribute(e, "resource");
-                Resource resource = this.resources.get(resourceName);
-                if (resource == null) {
-                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName);
-                }
-                resources.add(new ResourceAt(resource, position));
-            } else {
-                // Add building to setup
-                String buildingName = getAttribute(e, "building");
-                Building building = this.buildings.get(buildingName);
-                if (building == null) {
-                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName);
-                }
-                buildings.add(new BuildingAt(building, position));
-            }
-        }
-
-        this.boardSetup = new BoardSetup(width, height, buildings, resources);
     }
 
     /**
@@ -403,13 +342,8 @@ public class Config {
                 throw new InvalidConfigException("Unknown resource: " + resourceName);
             }
 
-            int x, y;
-            try {
-                x = Integer.parseInt(getAttribute(e, "x"));
-                y = Integer.parseInt(getAttribute(e, "y"));
-            } catch (NumberFormatException nfe) {
-                throw new InvalidConfigException("Invalid coordinates for resource " + resourceName);
-            }
+            int x = getIntegerAttribute(e, "x");
+            int y = getIntegerAttribute(e, "y");
             Point position = new Point(x, y);
 
             ResourceAt resourceAt = new ResourceAt(baseResource, position);
@@ -434,12 +368,7 @@ public class Config {
         while (it.hasNext()) {
             e = it.next();
 
-            int points;
-            try {
-                points = Integer.parseInt(getAttribute(e, "points"));
-            } catch (NumberFormatException nfe) {
-                throw new InvalidConfigException("Invalid points for effect " + e.getNodeName());
-            }
+            int points = getIntegerAttribute(e, "points");
 
             switch (e.getNodeName()) {
                 case "FlatPointsEffect":
@@ -453,13 +382,8 @@ public class Config {
                     break;
                 case "PointsIfInRangeEffect":
                     String targetBuilding = getAttribute(e, "targetBuilding");
-                    int minAmount, maxAmount;
-                    try {
-                        minAmount = Integer.parseInt(getAttribute(e, "minAmount"));
-                        maxAmount = Integer.parseInt(getAttribute(e, "maxAmount"));
-                    } catch (NumberFormatException nfe) {
-                        throw new InvalidConfigException("Invalid minAmount or maxAmount for effect " + e.getNodeName());
-                    }
+                    int minAmount = getIntegerAttribute(e, "minAmount");
+                    int maxAmount = getIntegerAttribute(e, "maxAmount");
                     effects.add(new PointsIfInRangeEffect(points, getArea(e), targetBuilding, minAmount, maxAmount));
                     break;
                 default:
@@ -499,6 +423,84 @@ public class Config {
     }
 
     /**
+     * Loads the board setup section from the configuration XML.
+     *
+     * @param element the Board element
+     * @return the next element in the iterator after Board (always null since Board is last)
+     * @throws InvalidConfigException if the element is not a Board
+     */
+    private Element loadBoardSection(Element element) {
+        if (element == null || !element.getNodeName().equals("Board")) {
+            throw new InvalidConfigException("Board not found.");
+        }
+        loadBoard(element);
+        Logger.info("Board loaded: " + boardSetup.getWidth() + "x" + boardSetup.getHeight() + ", " +
+            boardSetup.getBuildings().size() + " buildings, " + boardSetup.getResources().size() + " resources placed");
+        return null;
+    }
+
+    /**
+     * Loads the initial board setup from the provided XML element.
+     *
+     * @param element the XML element specifying the board setup
+     * @throws InvalidConfigException if the board setup is invalid
+     */
+    private void loadBoard(Element element) {
+        // Parse board dimensions
+        int width = getIntegerAttribute(element, "width");
+        int height = getIntegerAttribute(element, "height");
+
+        // Ensure board dimensions are valid
+        if (width < 2 || height < 2) {
+            throw new InvalidConfigException("Width or height for initial board must be at least 2.");
+        }
+
+        // Lists to hold resources and buildings on the board
+        List<ResourceAt> resources = new ArrayList<>();
+        List<BuildingAt> buildings = new ArrayList<>();
+
+        ElementIterator it = new ElementIterator(element.getChildNodes());
+        Element e;
+
+        while (it.hasNext()) {
+            e = it.next();
+
+            if (!e.getNodeName().equals("ResourceAt") && !e.getNodeName().equals("BuildingAt")) {
+                throw new InvalidConfigException("Expected ResourceAt or BuildingAt, but found " + e.getNodeName());
+            }
+
+            // Parse placement coordinates
+            int x = getIntegerAttribute(e, "x");
+            int y = getIntegerAttribute(e, "y");
+
+            if (x < 0 || x >= width || y < 0 || y >= height) {
+                throw new InvalidConfigException("Invalid coordinates for building or resource in board setup.");
+            }
+            Point position = new Point(x, y);
+
+            if (e.getNodeName().equals("ResourceAt")) {
+                // Add resource to setup
+                String resourceName = getAttribute(e, "resource");
+                Resource resource = this.resources.get(resourceName);
+                if (resource == null) {
+                    throw new InvalidConfigException("Unknown resource in board setup: " + resourceName);
+                }
+                resources.add(new ResourceAt(resource, position));
+            } else {
+                // Add building to setup
+                String buildingName = getAttribute(e, "building");
+                Building building = this.buildings.get(buildingName);
+                if (building == null) {
+                    throw new InvalidConfigException("Unknown building in board setup: " + buildingName);
+                }
+                buildings.add(new BuildingAt(building, position));
+            }
+        }
+
+        this.boardSetup = new BoardSetup(width, height, buildings, resources);
+    }
+
+    /**
      * Checks for unexpected extra configuration sections after parsing.
      *
      * @param it the iterator positioned after the last expected section
@@ -511,21 +513,48 @@ public class Config {
     }
 
     /**
-     * Retrieves an attribute value from an XML element, validated to be present.
+     * Retrieves and validates an attribute value from an XML element.
      *
      * @param e the XML element
      * @param attributeName the name of the attribute to retrieve
-     * @return the attribute value
-     * @throws InvalidConfigException if the attribute is not set
+     * @return the validated attribute value
+     * @throws InvalidConfigException if the attribute is not found, is null, or empty
+     * @throws IllegalArgumentException if attributeName is null or empty
      */
     private String getAttribute(Element e, String attributeName) {
-        String value = e.getAttribute(attributeName);
-
-        if (value == "") {
-            throw new InvalidConfigException("Attribute " + attributeName + " not set for element " + e.getNodeName() + ".");
+        if (attributeName == null || attributeName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Attribute name cannot be null or empty");
         }
 
-        return value;
+        String value = e.getAttribute(attributeName);
+
+        if (value == null || value.trim().isEmpty()) {
+            throw new InvalidConfigException(
+                String.format("Required attribute '%s' not found or empty in element '%s'",
+                             attributeName, e.getNodeName()));
+        }
+
+        return value.trim(); // Return trimmed value to remove any whitespace
+    }
+
+    /**
+     * Retrieves and validates an integer attribute value from an XML element.
+     *
+     * @param e the XML element
+     * @param attributeName the name of the attribute to retrieve
+     * @return the parsed integer value
+     * @throws InvalidConfigException if the attribute is not found, is empty, or cannot be parsed as an integer
+     * @throws IllegalArgumentException if attributeName is null or empty
+     */
+    private int getIntegerAttribute(Element e, String attributeName) {
+        String value = getAttribute(e, attributeName);
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException nfe) {
+            throw new InvalidConfigException(
+                String.format("Invalid integer value for attribute '%s' in element '%s': %s",
+                             attributeName, e.getNodeName(), value));
+        }
     }
 
     /**
