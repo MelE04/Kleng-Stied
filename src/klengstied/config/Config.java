@@ -259,7 +259,7 @@ public class Config {
         String emojiStr = getAttribute(element, "emoji");
         String colorStr = getAttribute(element, "color");
 
-        if (name.trim().isEmpty()) {
+        if (name.isEmpty()) {
             throw new InvalidConfigException("Building name cannot be empty");
         }
 
