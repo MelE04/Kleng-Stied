@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
@@ -291,7 +293,7 @@ public class Config {
         if (e == null || !e.getNodeName().equals("Blueprint")) {
             throw new InvalidConfigException("Blueprint for building " + name + " not found.");
         }
-        Blueprint blueprint = getBlueprintFromConfig(e);
+        Blueprint blueprint = getBlueprintFromConfig(e, name);
 
         // Load Effects
         e = it.hasNext() ? it.next() : null;
@@ -320,12 +322,13 @@ public class Config {
      * @return a Blueprint object populated with the specified required resources
      * @throws InvalidConfigException if the blueprint is invalid
      */
-    private Blueprint getBlueprintFromConfig(Element element) {
+    private Blueprint getBlueprintFromConfig(Element element, String buildingName) {
         ElementIterator it = new ElementIterator(element.getChildNodes());
         Element e;
+        Set<Point> usedPositions = new HashSet<>();
 
         if (!it.hasNext()) {
-            throw new InvalidConfigException("Blueprint is empty.");
+            throw new InvalidConfigException("Blueprint for building " + buildingName + " is empty.");
         }
 
         Blueprint blueprint = new Blueprint();
@@ -333,21 +336,31 @@ public class Config {
             e = it.next();
 
             if (!e.getNodeName().equals("ResourceAt")) {
-                throw new InvalidConfigException("Expected ResourceAt, but found " + e.getNodeName());
+                throw new InvalidConfigException("Expected ResourceAt, but found " + e.getNodeName() + " in blueprint for building " + buildingName);
             }
 
             String resourceName = getAttribute(e, "resource");
             Resource baseResource = resources.get(resourceName);
             if (baseResource == null) {
-                throw new InvalidConfigException("Unknown resource: " + resourceName);
+                throw new InvalidConfigException("Unknown resource " + resourceName + " in blueprint for building " + buildingName);
             }
 
             int x = getIntegerAttribute(e, "x");
             int y = getIntegerAttribute(e, "y");
             Point position = new Point(x, y);
 
+            // Check if position is already used
+            if (!usedPositions.add(position)) {
+                throw new InvalidConfigException("Duplicate resource position " + position + " for resource " + resourceName + " in blueprint for building " + buildingName);
+            }
+
             ResourceAt resourceAt = new ResourceAt(baseResource, position);
             blueprint.addResource(resourceAt);
+        }
+
+        // Validate that there is a building at (0,0)
+        if (!usedPositions.contains(new Point(0, 0))) {
+            throw new InvalidConfigException("Blueprint for building " + buildingName + " must contain a building at relative position (0,0)");
         }
 
         return blueprint;
