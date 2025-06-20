@@ -300,7 +300,7 @@ public class Config {
         if (e == null || !e.getNodeName().equals("Effects")) {
             throw new InvalidConfigException("Effects for building " + name + " not found.");
         }
-        List<Effect> effects = loadEffectFromConfig(e);
+        List<Effect> effects = loadEffectFromConfig(e, name);
 
         if (it.hasNext()) {
             throw new InvalidConfigException("More configuration settings provided than expected for building " + name + ".");
@@ -324,7 +324,7 @@ public class Config {
      */
     private Blueprint getBlueprintFromConfig(Element element, String buildingName) {
         ElementIterator it = new ElementIterator(element.getChildNodes());
-        Element e;
+        Element resourceElement;
         Set<Point> usedPositions = new HashSet<>();
 
         if (!it.hasNext()) {
@@ -333,20 +333,20 @@ public class Config {
 
         Blueprint blueprint = new Blueprint();
         while (it.hasNext()) {
-            e = it.next();
+            resourceElement = it.next();
 
-            if (!e.getNodeName().equals("ResourceAt")) {
-                throw new InvalidConfigException("Expected ResourceAt, but found " + e.getNodeName() + " in blueprint for building " + buildingName);
+            if (!resourceElement.getNodeName().equals("ResourceAt")) {
+                throw new InvalidConfigException("Expected ResourceAt, but found " + resourceElement.getNodeName() + " in blueprint for building " + buildingName);
             }
 
-            String resourceName = getAttribute(e, "resource");
+            String resourceName = getAttribute(resourceElement, "resource");
             Resource baseResource = resources.get(resourceName);
             if (baseResource == null) {
                 throw new InvalidConfigException("Unknown resource " + resourceName + " in blueprint for building " + buildingName);
             }
 
-            int x = getIntegerAttribute(e, "x");
-            int y = getIntegerAttribute(e, "y");
+            int x = getIntegerAttribute(resourceElement, "x");
+            int y = getIntegerAttribute(resourceElement, "y");
             Point position = new Point(x, y);
 
             // Check if position is already used
@@ -373,31 +373,34 @@ public class Config {
      * @return a list of effects specified in the configuration
      * @throws InvalidConfigException if the effects are invalid
      */
-    private List<Effect> loadEffectFromConfig(Element element) {
+    private List<Effect> loadEffectFromConfig(Element element, String buildingName) {
         ElementIterator it = new ElementIterator(element.getChildNodes());
-        Element e;
+        Element effectElement;
         List<Effect> effects = new ArrayList<>();
 
         while (it.hasNext()) {
-            e = it.next();
+            effectElement = it.next();
 
-            int points = getIntegerAttribute(e, "points");
+            int points = getIntegerAttribute(effectElement, "points");
 
-            switch (e.getNodeName()) {
+            switch (effectElement.getNodeName()) {
                 case "FlatPointsEffect":
                     effects.add(new FlatPointsEffect(points));
                     break;
                 case "PointsForEachEffect":
-                    effects.add(new PointsForEachEffect(points, getArea(e), getTargetBuildingNames(e)));
+                    effects.add(new PointsForEachEffect(points, getArea(effectElement, buildingName), getTargetBuildingNames(effectElement)));
                     break;
                 case "PointsIfAnyEffect":
-                    effects.add(new PointsIfAnyEffect(points, getArea(e), getTargetBuildingNames(e)));
+                    effects.add(new PointsIfAnyEffect(points, getArea(effectElement, buildingName), getTargetBuildingNames(effectElement)));
                     break;
                 case "PointsIfInRangeEffect":
-                    String targetBuilding = getAttribute(e, "targetBuilding");
-                    int minAmount = getIntegerAttribute(e, "minAmount");
-                    int maxAmount = getIntegerAttribute(e, "maxAmount");
-                    effects.add(new PointsIfInRangeEffect(points, getArea(e), targetBuilding, minAmount, maxAmount));
+                    String targetBuilding = getAttribute(effectElement, "targetBuilding");
+                    int minAmount = getIntegerAttribute(effectElement, "minAmount");
+                    int maxAmount = getIntegerAttribute(effectElement, "maxAmount");
+                    if (minAmount > maxAmount) {
+                        throw new InvalidConfigException("minAmount must be less than or equal to maxAmount for PointsIfInRangeEffect in building " + buildingName);
+                    }
+                    effects.add(new PointsIfInRangeEffect(points, getArea(effectElement, buildingName), targetBuilding, minAmount, maxAmount));
                     break;
                 default:
                     break;
@@ -411,36 +414,36 @@ public class Config {
     /**
      * Retrieves an area specification from the provided XML element.
      *
-     * @param element the XML element specifying an area
+     * @param effectElement the XML element specifying an area
      * @return an Area enumeration value
      * @throws InvalidConfigException if the area is invalid
      */
-    private Area getArea(Element element) {
-        String area = getAttribute(element, "area");
+    private Area getArea(Element effectElement, String buildingName) {
+        String area = getAttribute(effectElement, "area");
         try {
             return Area.valueOf(area);
         } catch (IllegalArgumentException iae) {
-            throw new InvalidConfigException("Invalid area for effect " + element.getNodeName());
+            throw new InvalidConfigException("Invalid area for effect " + effectElement.getNodeName() + " in building " + buildingName);
         }
     }
 
     /**
      * Parses a comma-separated list of target building names from an XML element.
      *
-     * @param element the XML element containing the target buildings attribute
+     * @param effectElement the XML element containing the target buildings attribute
      * @return a list of target building names
      */
-    private List<String> getTargetBuildingNames(Element element) {
-        String targetBuildings = getAttribute(element, "targetBuildings");
+    private List<String> getTargetBuildingNames(Element effectElement) {
+        String targetBuildings = getAttribute(effectElement, "targetBuildings");
         return Arrays.asList(targetBuildings.split(","));
     }
 
     /**
      * Loads the board setup section from the configuration XML.
      *
-     * @param element the Board element
-     * @return the next element in the iterator after Board (always null since Board is last)
-     * @throws InvalidConfigException if the element is not a Board
+     * @param element the XML element containing the board configuration
+     * @return null since Board is the last element in the configuration
+     * @throws InvalidConfigException if the board configuration is invalid
      */
     private Element loadBoardSection(Element element) {
         if (element == null || !element.getNodeName().equals("Board")) {
