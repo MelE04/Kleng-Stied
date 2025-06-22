@@ -13,6 +13,7 @@ public class GUI {
     private Resource[] resources;
     private Building[] buildings;
     private GameBoard[] boards;
+    private GUIBoard[] GUIBoards;
 
     public GUI(Resource[] res, Building[] buil, GameBoard[] boards){
         this.resources = res;
@@ -28,10 +29,33 @@ public class GUI {
         frame.setSAGPanel(panel);
         frame.setVisible(true);
         GGroup gruppe = panel.addLayer(0.5f,0.5f);
+        GUIBoards = new GUIBoard[boards.length()];
+        for(int i = 0; i < boards.length(); i++){
+            GUIBoards[i] = new GUIBoard(boards[i], 0.2*screen.height)
+        }
         switch boards.length() {
             case 1:
-                GUIBoard b1 = new GUIBoard(boards[i], 0, screen.height*0.5-30, 0.3*screen.height);
-        }
+                b1.setPosition(0,screen.height*0.5-screen.height*0.25-40);
+                break;
+            case 2:
+                GUIBoards[0].setPosition(0,screen.height*0.5-screen.height*0.25);
+                GUIBoards[1].setPosition(0,-screen.height*0.5+screen.height*0.25);
+                break;
+            case 3:
+                GUIBoards[0].setPosition(screen.height*0.5-screen.height*0.25,0);
+                GUIBoards[1].setPosition(0,-screen.height*0.5+screen.height*0.25);
+                GUIBoards[2].setPosition(-screen.width*0.5+screen.width*0.21,0);
+                break;
+            case 4:
+                GUIBoards[0].setPosition(screen.height*0.5-screen.height*0.25,0);
+                GUIBoards[1].setPosition(0,-screen.height*0.5+screen.height*0.25);
+                GUIBoards[2].setPosition(-screen.width*0.5+screen.width*0.21,0);
+                GUIBoards[3].setPosition(screen.width*0.5-screen.width*0.21,0);
+                break;
+            default:
+                System.exit(1);
+
+
 
         }
     }
