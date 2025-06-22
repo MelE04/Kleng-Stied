@@ -1,6 +1,14 @@
 package klengstied.game;
 
 import sag.*;
+import sag.elements.GText;
+import sag.elements.GTextBlock;
+import sag.elements.shapes.GLine;
+import sag.elements.shapes.GCircle;
+import sag.elements.shapes.GRect;
+import sag.elements.*;
+import sag.elements.shapes.*;
+import sag.elements.GEmoji;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -31,34 +39,34 @@ public class GUI {
         GGroup gruppe = panel.addLayer(0.5f,0.5f);
 
         //Spielbretter
-        GUIBoards = new GUIBoard[boards.length()];
-        for(int i = 0; i < boards.length(); i++){
-            GUIBoards[i] = new GUIBoard(boards[i], 0.2*screen.height)
+        GUIBoards = new GUIBoard[boards.length];
+        for(int i = 0; i < boards.length; i++){
+            GUIBoards[i] = new GUIBoard(boards[i], (int)(0.2*screen.height));
         }
-        switch boards.length() {
+        switch(boards.length) {
             case 1:
-                b1.setPosition(0,screen.height*0.5-screen.height*0.25-40);
+                GUIBoards[0].setPosition(0f,(float)(screen.height*0.5-screen.height*0.25-40));
                 break;
             case 2:
-                GUIBoards[0].setPosition(0,screen.height*0.5-screen.height*0.25);
-                GUIBoards[1].setPosition(0,-screen.height*0.5+screen.height*0.25);
+                GUIBoards[0].setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
+                GUIBoards[1].setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
                 break;
             case 3:
-                GUIBoards[0].setPosition(screen.height*0.5-screen.height*0.25,0);
-                GUIBoards[1].setPosition(0,-screen.height*0.5+screen.height*0.25);
-                GUIBoards[2].setPosition(-screen.width*0.5+screen.width*0.21,0);
+                GUIBoards[0].setPosition((float)(screen.height*0.5-screen.height*0.25),0f);
+                GUIBoards[1].setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                GUIBoards[2].setPosition((float)(-screen.width*0.5+screen.width*0.21),0f);
                 break;
             case 4:
-                GUIBoards[0].setPosition(screen.height*0.5-screen.height*0.25,0);
-                GUIBoards[1].setPosition(0,-screen.height*0.5+screen.height*0.25);
-                GUIBoards[2].setPosition(-screen.width*0.5+screen.width*0.21,0);
-                GUIBoards[3].setPosition(screen.width*0.5-screen.width*0.21,0);
+                GUIBoards[0].setPosition((float)(screen.height*0.5-screen.height*0.25),0f);
+                GUIBoards[1].setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                GUIBoards[2].setPosition((float)(-screen.width*0.5+screen.width*0.21),0f);
+                GUIBoards[3].setPosition(0f,(float)(screen.width*0.5-screen.width*0.21));
                 break;
             default:
                 System.exit(1);
         }
 
         //Ressourcen
-        
+
     }
 }

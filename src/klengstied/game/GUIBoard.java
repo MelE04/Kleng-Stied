@@ -1,34 +1,40 @@
 package klengstied.game;
 
-import sag.*;
+import sag.elements.*;
+import sag.elements.GGroup;
 
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
-public class GUIBoard extends GGroup {
-    private Field[] grid;
-    private GUIField[] drawGrid;
+import java.awt.Dimension;
+import java.awt.Toolkit;
 
-    public GUIBoard(GameBoard board, space){
+public class GUIBoard extends GGroup {
+    private Field[][] grid;
+    private GUIField[][] drawGrid;
+    Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+
+    public GUIBoard(GameBoard board, int space){
         grid = board.getGrid();
         int size = grid.length;
         for(int i = 0; i < size; i++){
             for(int j = 0; j < size; j++){
                 Field currentField = grid[i][j];
-                drawGrid[i][j] = new GUIField(i, j, currentField.getResource(), currentField.getBuilding);
+                drawGrid[i][j] = new GUIField(currentField.getResource(), currentField.getBuilding(), (int)((screen.height*0.2)/grid.length));
+                drawGrid.setPosition((int)((screen.height*0.2)/grid.length)*i, (int)((screen.height*0.2)/grid.length)*j);
                 this.addChild(drawGrid[i][j]);
             }
         }
     }
 
-    public GUIBoard getGUIBoard(){
+    public GUIField[][] getGUIField(){
         return drawGrid;
     }
 
     public void updateField(int x, int y, Field newField){
-        drawGrid[x][y] = new GUIField(x, y, newField.getResource(), newField.getBuilding());
+        drawGrid[x][y] = new GUIField(newField.getResource(), newField.getBuilding(), (int)((screen.height*0.2)/grid.length));
         this.addChild(drawGrid[x][y]);
     }
 

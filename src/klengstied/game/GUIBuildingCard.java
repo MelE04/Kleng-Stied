@@ -1,6 +1,10 @@
 package klengstied.game;
 
-import sag.*;
+import sag.elements.GGroup;
+import sag.elements.shapes.GRect;
+import sag.elements.shapes.GLine;
+import sag.elements.GEmoji;
+import sag.elements.GText;
 
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
@@ -16,28 +20,28 @@ public class GUIBuildingCard extends GGroup {
         this.addChild(rect);
 
         //Name des Gebäudes
-        GText name = new GText(building.getString());
+        GText name = new GText(building.getName());
         name.setFontSize(10);
         name.setPosition(5,10);
         this.addChild(name);
 
         //Bild vom Gebäude
         GEmoji em = building.getEmoji();
-        em.setScale(0.8);
-        em.setPosition(7.5,20);
+        em.setScale(0.8f);
+        em.setPosition(7.5f,20f);
         this.addChild(em);
 
         //Bild vom Bauplan
         List<ResourceAt> plan = building.getBlueprint().getRequiredResources();
         for (ResourceAt res : plan){
             Resource r = res.getResource();
-            Point p = getPosition();
+            Point p = res.getPosition();
             GRect resRect = new GRect(60+p.getX()*13, 60+p.getY()*13,13,13,true);
-            resRect.setFill(res.getColor);
+            resRect.setFill(r.getColor());
             this.addChild(resRect);
-            GEmoji emo = res.getEmoji();
-            emo.setScale(0.2);
-            emo.setPosition(60+p.getX()*13, 60+p.getY()*13);
+            GEmoji emo = r.getEmoji();
+            emo.setScale(0.2f);
+            emo.setPosition((float)(60+p.getX()*13), (float)(60+p.getY()*13));
             this.addChild(emo);
         }
 
@@ -46,8 +50,9 @@ public class GUIBuildingCard extends GGroup {
         this.addChild(line);
 
         //Beschreibung
-        List<Effect> effects = getEffects();
+        List<Effect> effects = building.getEffects();
         GTextBlock textBlock = new GTextBlock(1, 1, 130);
+        String e = "";
         for(Effect ef : effects){
             e += ef.getString() + "\n";
         }
