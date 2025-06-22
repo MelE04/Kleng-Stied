@@ -29,6 +29,8 @@ public class GUI {
         frame.setSAGPanel(panel);
         frame.setVisible(true);
         GGroup gruppe = panel.addLayer(0.5f,0.5f);
+
+        //Spielbretter
         GUIBoards = new GUIBoard[boards.length()];
         for(int i = 0; i < boards.length(); i++){
             GUIBoards[i] = new GUIBoard(boards[i], 0.2*screen.height)
@@ -54,9 +56,9 @@ public class GUI {
                 break;
             default:
                 System.exit(1);
-
-
-
         }
+
+        //Ressourcen
+        
     }
 }
