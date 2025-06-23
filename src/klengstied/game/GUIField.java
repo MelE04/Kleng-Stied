@@ -10,6 +10,13 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
 public class GUIField extends GGroup {
+
+    /**
+     * Konstruktor
+     * @param res Ressource auf dem Feld
+     * @param bui Gebäude auf dem Feld
+     * @param size Größe des Felds
+     */
     public GUIField(Resource res, Building bui, int size){
         GRect rect = new GRect(0,0,size,size,true);
         rect.setFill(219,255,172);

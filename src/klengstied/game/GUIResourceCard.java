@@ -12,6 +12,10 @@ import java.util.ArrayList;
 
 public class GUIResourceCard extends GGroup {
 
+    /**
+     * Konstruktor
+     * @param res Ressource, die auf der Karte dargestellt werden soll
+     */
     public GUIResourceCard(Resource res){
         GRect rect = new GRect(0,0,100,150,true);
         rect.setStroke(new Color(0,0,0), 5); 

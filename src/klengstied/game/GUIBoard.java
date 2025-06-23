@@ -16,6 +16,11 @@ public class GUIBoard extends GGroup {
     private GUIField[][] drawGrid;
     Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 
+    /**
+     * Konstruktor
+     * @param board übergebenes Spielfeld
+     * @param space wie groß das Feld sein soll
+     */
     public GUIBoard(GameBoard board, int space){
         grid = board.getGrid();
         int size = grid.length;
@@ -29,10 +34,20 @@ public class GUIBoard extends GGroup {
         }
     }
 
+    /**
+     * Gibt GUIField zurück
+     * @return GUIField
+     */
     public GUIField[][] getGUIField(){
         return drawGrid;
     }
 
+    /**
+     * Setzt ein Kästchen im Spielfeld neu
+     * @param x x-Koordinate
+     * @param y y-Koordinate
+     * @param newField neues Kästchen zum Überschreiben
+     */
     public void updateField(int x, int y, Field newField){
         drawGrid[x][y] = new GUIField(newField.getResource(), newField.getBuilding(), (int)((screen.height*0.2)/grid.length));
         this.addChild(drawGrid[x][y]);

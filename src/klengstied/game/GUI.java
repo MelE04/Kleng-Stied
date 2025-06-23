@@ -25,6 +25,12 @@ public class GUI {
     private GameBoard[] boards;
     private GUIBoard[] GUIBoards;
 
+    /**
+     * Konstruktor
+     * @param res Ressourcen
+     * @param buil Gebäude
+     * @param boards Spielfelder aller Spieler
+     */
     public GUI(Resource[] res, Building[] buil, GameBoard[] boards){
         this.resources = res;
         this.buildings = buil;
@@ -32,8 +38,12 @@ public class GUI {
 
         resCards = new GUIResourceCard[res.length];
         buiCards = new GUIBuildingCard[bui.length];
+        draw();
     }
 
+    /**
+     * Hilfsmethode zum Zeichnen
+     */
     private void draw(){
         sag.SAGFrame.enableHardwareAcceleration(true);
         Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();

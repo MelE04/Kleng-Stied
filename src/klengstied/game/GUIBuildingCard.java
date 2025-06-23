@@ -13,6 +13,10 @@ import java.util.ArrayList;
 
 public class GUIBuildingCard extends GGroup {
 
+    /**
+     * Konstruktor
+     * @param building Gebäude, das auf der Karte dargestellt werden soll
+     */
     public GUIBuildingCard(Building building){
         GRect rect = new GRect(0,0,100,150,true);
         rect.setStroke(new Color(0,0,0), 5); 
