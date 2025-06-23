@@ -16,6 +16,7 @@ public class GUIField extends GGroup {
         rect.setStroke(new Color(132,255,38), (float)(size*0.2)); 
         this.addChild(rect);
         if(res!=null){
+            this.addChild(new GRect(size*0.2,size*0.2,size*0.6,size*0.6,true));
             this.addChild(res.getEmoji());
         } else if(bui != null){
             this.addChild(bui.getEmoji());

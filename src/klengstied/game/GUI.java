@@ -19,7 +19,9 @@ import java.util.ArrayList;
 
 public class GUI {
     private Resource[] resources;
+    private GUIResourceCard[] resCards;
     private Building[] buildings;
+    private GUIBuildingCard[] buiCards;
     private GameBoard[] boards;
     private GUIBoard[] GUIBoards;
 
@@ -27,6 +29,9 @@ public class GUI {
         this.resources = res;
         this.buildings = buil;
         this.boards = boards;
+
+        resCards = new GUIResourceCard[res.length];
+        buiCards = new GUIBuildingCard[bui.length];
     }
 
     private void draw(){
@@ -45,7 +50,7 @@ public class GUI {
         }
         switch(boards.length) {
             case 1:
-                GUIBoards[0].setPosition(0f,(float)(screen.height*0.5-screen.height*0.25-40));
+                GUIBoards[0].setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
                 break;
             case 2:
                 GUIBoards[0].setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
@@ -67,6 +72,28 @@ public class GUI {
         }
 
         //Ressourcen
+        for(int i = 0; i < resources.length; i++){
+            resCards[i] = new GUIResourceCard(resources[i]);
+            resCards[i].setScale((float)(screen.height*0.0006));
+        }
+        resCards[0].setPosition((float)(-screen.width*0.5+0.35*screen.width),(float)(-screen.height*0.5+screen.height*0.41));
+        resCards[1].setPosition((float)(-screen.width*0.5+0.425*screen.width),(float)(-screen.height*0.5+screen.height*0.41));
+        resCards[2].setPosition(0f,(float)(-screen.height*0.5+screen.height*0.41));
+        resCards[3].setPosition((float)(screen.width*0.5-0.35*screen.width),(float)(-screen.height*0.5+screen.height*0.41));
+        resCards[4].setPosition((float)(screen.width*0.5-0.425*screen.width),(float)(-screen.height*0.5+screen.height*0.41));
+        
+
+        //Gebäude
+        for(int i = 0; i < buildings.length; i++){
+            buiCards[i] = new GUIBuildingCard(buildings[i]);
+            buiCards[i].setScale((float)(screen.height*0.00082));
+        }
+        buiCards[0].setPosition((float)(-screen.width*0.5+0.35*screen.width),(float)(screen.height*0.5-screen.height*0.45));
+        buiCards[1].setPosition((float)(-screen.width*0.5+0.41*screen.width),(float)(screen.height*0.5-screen.height*0.45));
+        buiCards[2].setPosition(float)(-screen.width*0.5+0.47*screen.width),(float)(screen.height*0.5-screen.height*0.45);
+        buiCards[3].setPosition((float)(screen.width*0.5-0.35*screen.width),(float)(screen.height*0.5-screen.height*0.45));
+        buiCards[4].setPosition((float)(screen.width*0.5-0.41*screen.width),(float)(screen.height*0.5-screen.height*0.45));
+        buiCards[5].setPosition((float)(screen.width*0.5-0.47*screen.width),(float)(screen.height*0.5-screen.height*0.45));
 
     }
 }
