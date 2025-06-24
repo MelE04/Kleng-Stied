@@ -3,7 +3,7 @@ package klengstied.game;
 import java.util.ArrayList;
 import java.util.List;
 
-import klengstied.preset.effects.*;
+import kleinestaedte.preset.effects.*;
 import klengstied.util.PatternMatching;
 
 /**
@@ -246,37 +246,26 @@ public class GameBoard {
 
 
 
-    // TODO: Joa alles halt...
-    public int calculatePointsForPlayer() {
-        PointsIfInRangeEffect KlosterInCornor = new PointsIfInRangeEffect(1,BOARDCORNERS,["KLOSTER"],0,4);
-        PointsIfAnyEffect LandhausObstgarten = new PointsIfAnyEffect(3,ROWANDCOLUMN,["OBSTGARTEN"]);
-        PointsForEachEffect BrunnenLandhaus = new PointsForEachEffect(1,SURROUNDING,["LANDHAUS"]);
-        PointsIfAnyEffect BaeckereiObstgarten = new PointsIfAnyEffect(3,SURROUNDING,["Obstgarten"]);
-        FlatPointsEffect GasthausPlus = new FlatPointsEffect(6);
-        PointsForEachEffect GasthausMinus = new PointsForEachEffect(-3,ROWANDCOLUMN,["GASTHAUS"];
-        
-        int score = KlosterInCornor;
-        // wie aufrufen, oder soll man die nur für das toString benutzen???
 
+    /**
+     * Calculates the total score for a player by iterating through all fields 
+     * in the grid and summing up the points provided by the effects of buildings 
+     * placed on those fields.
+     *
+     * @return the total score accumulated from all building effects on the grid
+     */
+    public int calculatePointsForPlayer() {
+        int score = 0;
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 Field field = grid[x][y];
                 Building building = field.getBuilding();
-                
-                switch (building) {
-                    case LANDHAUS:
-                        score += LandhausObstgarten;
-                    case BRUNNEN:
-                        score += BrunnenLandhaus;
-                    case BAECKEREI:
-                        score += BaeckereiObstgarten;
-                    case GASTHAUS:
-                        score += GasthausPlus;
-                        score += GasthausMinus;
+                List<Effect> effects = building.getEffects();
+                for (Effect effect : effects) {
+                    score += effect.points;
                 }
             }
         }
-
         return score;
     }
 }
