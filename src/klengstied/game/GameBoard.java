@@ -11,10 +11,35 @@ import klengstied.util.PatternMatching;
 public class GameBoard {
 
     private Field[][] grid;
-
     private int width;
-
     private int height;
+
+    /**
+     * Gets the grid.
+     *
+     * @return The grid, or null if none
+     */
+    public Field[][] getGrid() {
+        return this.grid;
+    }
+
+    /**
+     * Gets the width of the grid.
+     *
+     * @return The width, or null if none
+     */
+    public int getWidth() {
+        return this.width;
+    }
+
+    /**
+     * Gets the height of the grid.
+     *
+     * @return The height, or null if none
+     */
+    public int getHeight() {
+        return this.height;
+    }
 
     /**
      * Initializes the game board with the specified dimensions.
