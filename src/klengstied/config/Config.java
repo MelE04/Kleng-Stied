@@ -83,6 +83,7 @@ import sag.elements.GEmoji;
  *      * Validates building attributes (name, emoji, color)
  *      * Loads blueprints and effects
  *      * Checks for duplicate building names
+ *      * Validates emoji-color combinations
  *      * Creates Building objects
  *      * Stores buildings in map
  *
@@ -94,10 +95,6 @@ import sag.elements.GEmoji;
  *      * Creates BoardSetup object
  *
  * 4. Post-Loading Validation:
- *    - validateBuildingEmojis():
- *      * Ensures unique emoji-color combinations for buildings
- *      * Prevents emoji conflicts with resources
- *
  *    - validateEffectTargets():
  *      * Validates all effect target buildings exist
  *
@@ -170,9 +167,6 @@ public class Config {
 
         // Ensure no unexpected additional configuration sections
         checkForExtraConfig(it);
-
-        // Validate buildings for unique emojis and colors
-        validateBuildingEmojis();
 
         // Validate effect targets for valid buildings
         validateEffectTargets();
@@ -357,6 +351,21 @@ public class Config {
             throw new InvalidConfigException("Invalid emoji for building " + name + ": " + emojiStr);
         } catch (NumberFormatException e) {
             throw new InvalidConfigException("Invalid color format for building " + name + ": " + colorStr);
+        }
+
+        // Validate emoji-color combination uniqueness among buildings
+        for (Building otherBuilding : this.buildings.values()) {
+            if (emoji.getEmoji().equals(otherBuilding.getEmoji().getEmoji())
+                && color.equals(otherBuilding.getColor())) {
+                throw new InvalidConfigException("Emoji " + emoji.getEmoji() + " and color " + color + " used multiple times for building " + name + " and " + otherBuilding.getName() + ".");
+            }
+        }
+
+        // Ensure building emoji doesn't match any resource emoji
+        for (Resource resource : this.resources.values()) {
+            if (emoji.getEmoji().equals(resource.getEmoji().getEmoji())) {
+                throw new InvalidConfigException("Emoji " + emoji.getEmoji() + " used multiple times for building " + name + " and resource " + resource.getName() + ".");
+            }
         }
 
         ElementIterator it = new ElementIterator(element.getChildNodes());
@@ -659,34 +668,6 @@ public class Config {
             throw new InvalidConfigException(
                 String.format("Invalid integer value for attribute '%s' in element '%s': %s",
                              attributeName, e.getNodeName(), value));
-        }
-    }
-
-    /**
-     * Validates that each building has a unique emoji and color combination and its emoji doesn't match any resource emoji.
-     *
-     * @throws InvalidConfigException if any buildings have duplicate emojis or colors or if any building has an emoji that matches a resource emoji
-     */
-    private void validateBuildingEmojis() {
-        for (Building building : this.buildings.values()) {
-            for (Building otherBuilding : this.buildings.values()) {
-                if (building == otherBuilding) {
-                    continue;
-                }
-
-                // Check if the emoji and color are unique among buildings
-                if (building.getEmoji().getEmoji().equals(otherBuilding.getEmoji().getEmoji())
-                    && building.getColor().equals(otherBuilding.getColor())) {
-                    throw new InvalidConfigException("Emoji " + building.getEmoji().getEmoji() + " and color " + building.getColor() + " used multiple times for building " + building.getName() + " and " + otherBuilding.getName() + ".");
-                }
-            }
-
-            // Ensure building emojis do not duplicate resource emojis
-            for (Resource resource : this.resources.values()) {
-                if (building.getEmoji().getEmoji().equals(resource.getEmoji().getEmoji())) {
-                    throw new InvalidConfigException("Emoji " + building.getEmoji().getEmoji() + " used multiple times for building " + building.getName() + " and resource " + resource.getName() + ".");
-                }
-            }
         }
     }
 
