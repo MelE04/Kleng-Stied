@@ -38,7 +38,79 @@ import sag.elements.GEmoji;
 
 /**
  * Config class responsible for parsing and validating a game configuration XML file.
- * It initializes resources, buildings, and board setup based on the file content.
+ *
+ * The configuration file must follow this structure:
+ * 1. Root element: <KleineStaedteGameConfiguration version="1">
+ * 2. Sections loaded in this order:
+ *    - Description: Game description text
+ *    - Resources: Defines available game resources with name, emoji, and color
+ *    - Buildings: Defines building types with:
+ *      * Name, emoji, and color
+ *      * Blueprint (relative positions of resources/buildings)
+ *      * Effects (scoring rules)
+ *    - Board: Initial game board setup with dimensions and initial placements
+ *
+ * Loading Process Functions:
+ *
+ * 1. Document Parsing:
+ *    - parseDocument():
+ *      * Validates XML encoding (must be UTF-8)
+ *      * Validates XML version (must be 1.0)
+ *      * Parses the XML file into a Document object
+ *      * Enables secure processing features
+ *
+ * 2. Root Element Validation:
+ *    - validateRootElement():
+ *      * Checks for root element <KleineStaedteGameConfiguration>
+ *      * Validates version attribute (must match the value of the constant VERSION)
+ *
+ * 3. Section Loading:
+ *    - loadDescription():
+ *      * Loads game description text
+ *      * Validates description element presence
+ *      * Stores description content
+ *
+ *    - loadResources():
+ *      * Loads all resource definitions
+ *      * Validates resource attributes (name, emoji, color)
+ *      * Checks for duplicate resource names
+ *      * Creates Resource objects
+ *      * Stores resources in map
+ *
+ *    - loadBuildings():
+ *      * Loads all building definitions
+ *      * Validates building attributes (name, emoji, color)
+ *      * Loads blueprints and effects
+ *      * Checks for duplicate building names
+ *      * Creates Building objects
+ *      * Stores buildings in map
+ *
+ *    - loadBoard():
+ *      * Validates board dimensions (width, height)
+ *      * Loads initial building placements
+ *      * Loads initial resource placements
+ *      * Checks for overlapping placements
+ *      * Creates BoardSetup object
+ *
+ * 4. Post-Loading Validation:
+ *    - validateResourceEmojis():
+ *      * Ensures unique emoji-color combinations for resources
+ *
+ *    - validateBuildingEmojis():
+ *      * Ensures unique emoji-color combinations for buildings
+ *      * Prevents emoji conflicts with resources
+ *
+ *    - validateEffectTargets():
+ *      * Validates all effect target buildings exist
+ *
+ *    - checkForExtraConfig():
+ *      * Ensures no unexpected configuration sections remain
+ *
+ * The class provides access to parsed configuration through:
+ * - getDescription(): Game description
+ * - getResources(): Map of resource definitions
+ * - getBuildings(): Map of building definitions
+ * - getBoardSetup(): Initial board configuration
  */
 public class Config {
 
