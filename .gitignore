@@ -17,4 +17,4 @@ public/
 
 # VSCode files
 .vscode
-
+*.metals/
