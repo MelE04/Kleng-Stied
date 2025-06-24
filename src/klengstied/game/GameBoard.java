@@ -242,4 +242,15 @@ public class GameBoard {
             throw new IllegalArgumentException("Invalid move: building placement not allowed at this position.");
         }
     }
+
+
+
+    public int calculatePointsForPlayer() {
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                break;
+            }
+        }
+        return 0;
+    }
 }
