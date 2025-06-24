@@ -38,7 +38,74 @@ import sag.elements.GEmoji;
 
 /**
  * Config class responsible for parsing and validating a game configuration XML file.
- * It initializes resources, buildings, and board setup based on the file content.
+ *
+ * The configuration file must follow this structure:
+ * 1. Root element: <KleineStaedteGameConfiguration version="1">
+ * 2. Sections loaded in this order:
+ *    - Description: Game description text
+ *    - Resources: Defines available game resources with name, emoji, and color
+ *    - Buildings: Defines building types with:
+ *      * Name, emoji, and color
+ *      * Blueprint (relative positions of resources/buildings)
+ *      * Effects (scoring rules)
+ *    - Board: Initial game board setup with dimensions and initial placements
+ *
+ * Loading Process Functions:
+ *
+ * 1. Document Parsing:
+ *    - parseDocument():
+ *      * Validates XML encoding (must be UTF-8)
+ *      * Validates XML version (must be 1.0)
+ *      * Parses the XML file into a Document object
+ *      * Enables secure processing features
+ *
+ * 2. Root Element Validation:
+ *    - validateRootElement():
+ *      * Checks for root element <KleineStaedteGameConfiguration>
+ *      * Validates version attribute (must match the value of the constant VERSION)
+ *
+ * 3. Section Loading:
+ *    - loadDescription():
+ *      * Loads game description text
+ *      * Validates description element presence
+ *      * Stores description content
+ *
+ *    - loadResources():
+ *      * Loads all resource definitions
+ *      * Validates resource attributes (name, emoji, color)
+ *      * Checks for duplicate resource names
+ *      * Validates emoji-color combinations
+ *      * Creates Resource objects
+ *      * Stores resources in map
+ *
+ *    - loadBuildings():
+ *      * Loads all building definitions
+ *      * Validates building attributes (name, emoji, color)
+ *      * Loads blueprints and effects
+ *      * Checks for duplicate building names
+ *      * Validates emoji-color combinations
+ *      * Creates Building objects
+ *      * Stores buildings in map
+ *
+ *    - loadBoard():
+ *      * Validates board dimensions (width, height)
+ *      * Loads initial building placements
+ *      * Loads initial resource placements
+ *      * Checks for overlapping placements
+ *      * Creates BoardSetup object
+ *
+ * 4. Post-Loading Validation:
+ *    - validateEffectTargets():
+ *      * Validates all effect target buildings exist
+ *
+ *    - checkForExtraConfig():
+ *      * Ensures no unexpected configuration sections remain
+ *
+ * The class provides access to parsed configuration through:
+ * - getDescription(): Game description
+ * - getResources(): Map of resource definitions
+ * - getBuildings(): Map of building definitions
+ * - getBoardSetup(): Initial board configuration
  */
 public class Config {
 
@@ -100,10 +167,6 @@ public class Config {
 
         // Ensure no unexpected additional configuration sections
         checkForExtraConfig(it);
-
-        // Validate resources and buildings for unique emojis and colors
-        validateResourceEmojis();
-        validateBuildingEmojis();
 
         // Validate effect targets for valid buildings
         validateEffectTargets();
@@ -193,6 +256,7 @@ public class Config {
 
     /**
      * Loads a resource from the provided XML element into the configuration.
+     * Validates that the resource has a unique emoji-color combination.
      *
      * @param element the XML element representing the resource
      * @throws InvalidConfigException if the resource is invalid
@@ -218,6 +282,14 @@ public class Config {
         }
 
         Resource r = new Resource(name, emoji, color);
+
+        // Validate emoji-color combination uniqueness
+        for (Resource existingResource : this.resources.values()) {
+            if (existingResource.getEmoji().getEmoji().equals(emoji.getEmoji())
+                && existingResource.getColor().equals(color)) {
+                throw new InvalidConfigException("Emoji " + emoji.getEmoji() + " and color " + color + " used multiple times for resource " + name + " and " + existingResource.getName() + ".");
+            }
+        }
 
         if (this.resources.containsKey(name)) {
             throw new InvalidConfigException("Resource " + name + " defined multiple times.");
@@ -279,6 +351,21 @@ public class Config {
             throw new InvalidConfigException("Invalid emoji for building " + name + ": " + emojiStr);
         } catch (NumberFormatException e) {
             throw new InvalidConfigException("Invalid color format for building " + name + ": " + colorStr);
+        }
+
+        // Validate emoji-color combination uniqueness among buildings
+        for (Building otherBuilding : this.buildings.values()) {
+            if (emoji.getEmoji().equals(otherBuilding.getEmoji().getEmoji())
+                && color.equals(otherBuilding.getColor())) {
+                throw new InvalidConfigException("Emoji " + emoji.getEmoji() + " and color " + color + " used multiple times for building " + name + " and " + otherBuilding.getName() + ".");
+            }
+        }
+
+        // Ensure building emoji doesn't match any resource emoji
+        for (Resource resource : this.resources.values()) {
+            if (emoji.getEmoji().equals(resource.getEmoji().getEmoji())) {
+                throw new InvalidConfigException("Emoji " + emoji.getEmoji() + " used multiple times for building " + name + " and resource " + resource.getName() + ".");
+            }
         }
 
         ElementIterator it = new ElementIterator(element.getChildNodes());
@@ -581,55 +668,6 @@ public class Config {
             throw new InvalidConfigException(
                 String.format("Invalid integer value for attribute '%s' in element '%s': %s",
                              attributeName, e.getNodeName(), value));
-        }
-    }
-
-    /**
-     * Validates that each resource has a unique emoji and color combination.
-     *
-     * @throws InvalidConfigException if any resources have duplicate emojis or colors
-     */
-    private void validateResourceEmojis() {
-        for (Resource resource : this.resources.values()) {
-            for (Resource otherResource : this.resources.values()) {
-                if (resource == otherResource) {
-                    continue;
-                }
-
-                // Check if the emoji and color are unique across resources
-                if (resource.getEmoji().getEmoji().equals(otherResource.getEmoji().getEmoji())
-                    && resource.getColor().equals(otherResource.getColor())) {
-                    throw new InvalidConfigException("Emoji " + resource.getEmoji().getEmoji() + " and color " + resource.getColor() + " used multiple times for resource " + resource.getName() + " and " + otherResource.getName() + ".");
-                }
-            }
-        }
-    }
-
-    /**
-     * Validates that each building has a unique emoji and color combination and its emoji doesn't match any resource emoji.
-     *
-     * @throws InvalidConfigException if any buildings have duplicate emojis or colors or if any building has an emoji that matches a resource emoji
-     */
-    private void validateBuildingEmojis() {
-        for (Building building : this.buildings.values()) {
-            for (Building otherBuilding : this.buildings.values()) {
-                if (building == otherBuilding) {
-                    continue;
-                }
-
-                // Check if the emoji and color are unique among buildings
-                if (building.getEmoji().getEmoji().equals(otherBuilding.getEmoji().getEmoji())
-                    && building.getColor().equals(otherBuilding.getColor())) {
-                    throw new InvalidConfigException("Emoji " + building.getEmoji().getEmoji() + " and color " + building.getColor() + " used multiple times for building " + building.getName() + " and " + otherBuilding.getName() + ".");
-                }
-            }
-
-            // Ensure building emojis do not duplicate resource emojis
-            for (Resource resource : this.resources.values()) {
-                if (building.getEmoji().getEmoji().equals(resource.getEmoji().getEmoji())) {
-                    throw new InvalidConfigException("Emoji " + building.getEmoji().getEmoji() + " used multiple times for building " + building.getName() + " and resource " + resource.getName() + ".");
-                }
-            }
         }
     }
 
