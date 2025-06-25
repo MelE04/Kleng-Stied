@@ -1,11 +1,13 @@
 package klengstied.game;
 
+import kleinestaedte.preset.Position;
+
 /**
  * Encapsulates a possible placement move for a building.
  */
 public class PlacementOption {
     private Blueprint blueprint;
-    private Point anchor;
+    private Position anchor;
 
     /**
      * Constructs a PlacementOption with the given blueprint and anchor point.
@@ -13,7 +15,7 @@ public class PlacementOption {
      * @param blueprint the blueprint used for placement
      * @param anchor the anchor point where the building is placed
      */
-    public PlacementOption(Blueprint blueprint, Point anchor) {
+    public PlacementOption(Blueprint blueprint, Position anchor) {
         this.blueprint = blueprint;
         this.anchor = anchor;
     }
@@ -29,12 +31,12 @@ public class PlacementOption {
     }
 
     /** Returns the anchor point. */
-    public Point getAnchor() {
+    public Position getAnchor() {
         return anchor;
     }
 
     /** Sets the anchor point. */
-    public void setAnchor(Point anchor) {
+    public void setAnchor(Position anchor) {
         this.anchor = anchor;
     }
 

@@ -3,6 +3,7 @@ package klengstied.game;
 import java.util.ArrayList;
 import java.util.List;
 
+import kleinestaedte.preset.Position;
 import kleinestaedte.preset.effects.*;
 import klengstied.util.PatternMatching;
 
@@ -69,7 +70,7 @@ public class GameBoard {
      */
     public void initBoard(List<ResourceAt> resources, List<BuildingAt> buildings) {
         for (ResourceAt res : resources) {
-            Point pos = res.getPosition();
+            Position pos = res.getPosition();
             int x = pos.getX();
             int y = pos.getY();
             if (isInside(x, y) && grid[x][y].isEmpty()) {
@@ -77,7 +78,7 @@ public class GameBoard {
             }
         }
         for (BuildingAt bld : buildings) {
-            Point pos = bld.getPosition();
+            Position pos = bld.getPosition();
             int x = pos.getX();
             int y = pos.getY();
             if (isInside(x, y) && grid[x][y].isEmpty()) {
@@ -119,12 +120,12 @@ public class GameBoard {
         }
 
         // Check if pattern matching finds a match starting at (x, y).
-        List<Point> matching = PatternMatching.findPatterns(this, pattern);
+        List<Position> matching = PatternMatching.findPatterns(this, pattern);
         boolean match = false;
 
         List<ResourceAt> matchToRemove = new ArrayList<>();
 
-        for (Point p : matching) {
+        for (Position p : matching) {
             if (p.getX() == x && p.getY() == y) {
                 match = true;
                 matchToRemove = pattern.getRequiredResources();
@@ -177,12 +178,12 @@ public class GameBoard {
      * 
      * @return A list of points (x, y) representing empty fields.
      */
-    public List<Point> validMoves1() {
-        List<Point> moves = new ArrayList<>();
+    public List<Position> validMoves1() {
+        List<Position> moves = new ArrayList<>();
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 if (grid[x][y].isEmpty()) {
-                    moves.add(new Point(x, y)); // Point is your class for (x, y)
+                    moves.add(new Position(x, y)); // Point is your class for (x, y)
                 }
             }
         }
@@ -200,8 +201,8 @@ public class GameBoard {
     public List<PlacementOption> validMoves2(List<Blueprint> blueprints) {
         List<PlacementOption> moves = new ArrayList<>();
         for (Blueprint bp : blueprints) {
-            List<Point> matching = PatternMatching.findPatterns(this, bp);
-            for (Point p : matching) {
+            List<Position> matching = PatternMatching.findPatterns(this, bp);
+            for (Position p : matching) {
                 moves.add(new PlacementOption(bp, p)); // PlacementOption holds a Blueprint and a Point
             }
         }
@@ -219,7 +220,7 @@ public class GameBoard {
      * @param pos The position where the resource should be placed.
      * @throws IllegalArgumentException if the move is invalid.
      */
-    public void verifyMove1(Resource resource, Point pos) {
+    public void verifyMove1(Resource resource, Position pos) {
         if (validMoves1().contains(pos)) {
             placeResource(pos.getX(), pos.getY(), resource);
         } else {

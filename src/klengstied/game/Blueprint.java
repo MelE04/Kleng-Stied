@@ -3,6 +3,8 @@ package klengstied.game;
 import java.util.ArrayList;
 import java.util.List;
 
+import kleinestaedte.preset.Position;
+
 /**
  * Represents a construction blueprint that defines the required resources
  * for constructing a building in the game.
@@ -47,7 +49,7 @@ public class Blueprint {
      *
      * @return Point representing the minimum coordinates
      */
-    public Point getMinCoordinates() {
+    public Position getMinCoordinates() {
         int minX = Integer.MAX_VALUE;
         int minY = Integer.MAX_VALUE;
         for (ResourceAt resourceAt : requiredResources) {
@@ -60,7 +62,7 @@ public class Blueprint {
                 minY = y;
             }
         }
-        return new Point(minX, minY);
+        return new Position(minX, minY);
     }
 
     /**
@@ -68,7 +70,7 @@ public class Blueprint {
      *
      * @return Point representing the maximum coordinates
      */
-    public Point getMaxCoordinates() {
+    public Position getMaxCoordinates() {
         int maxX = Integer.MIN_VALUE;
         int maxY = Integer.MIN_VALUE;
         for (ResourceAt resourceAt : requiredResources) {
@@ -81,7 +83,7 @@ public class Blueprint {
                 maxY = y;
             }
         }
-        return new Point(maxX, maxY);
+        return new Position(maxX, maxY);
     }
 
     /**
@@ -90,8 +92,8 @@ public class Blueprint {
      * @return int representing the width
      */
     public int getWidth() {
-        Point min = getMinCoordinates();
-        Point max = getMaxCoordinates();
+        Position min = getMinCoordinates();
+        Position max = getMaxCoordinates();
         return max.getX() - min.getX() + 1;
     }
 
@@ -101,8 +103,8 @@ public class Blueprint {
      * @return int representing the height
      */
     public int getHeight() {
-        Point min = getMinCoordinates();
-        Point max = getMaxCoordinates();
+        Position min = getMinCoordinates();
+        Position max = getMaxCoordinates();
         return max.getY() - min.getY() + 1;
     }
 }

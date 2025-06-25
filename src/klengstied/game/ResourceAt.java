@@ -1,5 +1,7 @@
 package klengstied.game;
 
+import kleinestaedte.preset.Position;
+
 /**
  * Represents a resource placed at a specific position in the game.
  * This class extends the basic Resource functionality by adding positional information.
@@ -14,7 +16,7 @@ public class ResourceAt implements Placement {
     /**
      * The position where the resource is placed in the game grid.
      */
-    private Point position;
+    private Position position;
 
     /**
      * Creates a new ResourceAt instance with the specified resource and position.
@@ -22,7 +24,7 @@ public class ResourceAt implements Placement {
      * @param resource The resource to be placed
      * @param position The position where the resource will be placed
      */
-    public ResourceAt(Resource resource, Point position) {
+    public ResourceAt(Resource resource, Position position) {
         this.resource = resource;
         this.position = position;
     }
@@ -42,7 +44,7 @@ public class ResourceAt implements Placement {
      * @return The position point
      */
     @Override
-    public Point getPosition() {
+    public Position getPosition() {
         return position;
     }
 }

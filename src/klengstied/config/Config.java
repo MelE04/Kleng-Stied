@@ -20,6 +20,7 @@ import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
 
 import kleinestaedte.preset.Logger;
+import kleinestaedte.preset.Position;
 import kleinestaedte.preset.effects.Area;
 import kleinestaedte.preset.effects.Effect;
 import kleinestaedte.preset.effects.FlatPointsEffect;
@@ -30,7 +31,6 @@ import klengstied.game.Blueprint;
 import klengstied.game.BoardSetup;
 import klengstied.game.Building;
 import klengstied.game.BuildingAt;
-import klengstied.game.Point;
 import klengstied.game.Resource;
 import klengstied.game.ResourceAt;
 import sag.EmojiNotFoundException;
@@ -408,7 +408,7 @@ public class Config {
     private Blueprint getBlueprintFromConfig(Element element, String buildingName) {
         ElementIterator it = new ElementIterator(element.getChildNodes());
         Element resourceElement;
-        Set<Point> usedPositions = new HashSet<>();
+        Set<Position> usedPositions = new HashSet<>();
 
         if (!it.hasNext()) {
             throw new InvalidConfigException("Blueprint for building " + buildingName + " is empty.");
@@ -430,7 +430,7 @@ public class Config {
 
             int x = getIntegerAttribute(resourceElement, "x");
             int y = getIntegerAttribute(resourceElement, "y");
-            Point position = new Point(x, y);
+            Position position = new Position(x, y);
 
             // Check if position is already used
             if (!usedPositions.add(position)) {
@@ -442,7 +442,7 @@ public class Config {
         }
 
         // Validate that there is a building at (0,0)
-        if (!usedPositions.contains(new Point(0, 0))) {
+        if (!usedPositions.contains(new Position(0, 0))) {
             throw new InvalidConfigException("Blueprint for building " + buildingName + " must contain a building at relative position (0,0)");
         }
 
@@ -558,7 +558,7 @@ public class Config {
         // Lists to hold resources and buildings on the board
         List<ResourceAt> resources = new ArrayList<>();
         List<BuildingAt> buildings = new ArrayList<>();
-        Set<Point> placedPositions = new HashSet<>(); // Track all placed positions to prevent duplicates
+        Set<Position> placedPositions = new HashSet<>(); // Track all placed positions to prevent duplicates
 
         ElementIterator it = new ElementIterator(element.getChildNodes());
         Element e;
@@ -575,7 +575,7 @@ public class Config {
             // Parse placement coordinates
             int x = getIntegerAttribute(e, "x");
             int y = getIntegerAttribute(e, "y");
-            Point position = new Point(x, y);
+            Position position = new Position(x, y);
 
             // Validate position bounds
             if (x < 0 || x >= width || y < 0 || y >= height) {
