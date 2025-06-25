@@ -3,10 +3,11 @@ package klengstied.util;
 import java.util.ArrayList;
 import java.util.List;
 
+import kleinestaedte.preset.Position;
+
 import klengstied.game.Blueprint;
 import klengstied.game.Field;
 import klengstied.game.GameBoard;
-import klengstied.game.Point;
 import klengstied.game.ResourceAt;
 
 public class PatternMatching {
@@ -17,8 +18,8 @@ public class PatternMatching {
      * @param blueprint The pattern to search for
      * @return List of top-left points where the pattern matches
      */
-    public static List<Point> findPatterns(GameBoard board, Blueprint blueprint) {
-        List<Point> matches = new ArrayList<>();
+    public static List<Position> findPatterns(GameBoard board, Blueprint blueprint) {
+        List<Position> matches = new ArrayList<>();
         Field[][] blueprintArray = convertBlueprintToFieldArray(blueprint);
 
         for (int i = 0; i < 4; i++) {
@@ -29,8 +30,8 @@ public class PatternMatching {
         return matches;
     }
 
-    private static List<Point> findPatterns(GameBoard board, Field[][] blueprintArray) {
-        List<Point> matches = new ArrayList<>();
+    private static List<Position> findPatterns(GameBoard board, Field[][] blueprintArray) {
+        List<Position> matches = new ArrayList<>();
 
         return matches;
     }
@@ -44,12 +45,12 @@ public class PatternMatching {
         Field[][] fields = new Field[blueprint.getWidth()][blueprint.getHeight()];
 
         for (ResourceAt resourceAt : blueprint.getRequiredResources()) {
-            Point pos = resourceAt.getPosition();
+            Position pos = resourceAt.getPosition();
             int x = pos.getX();
             int y = pos.getY();
             Field field = new Field();
             field.setResource(resourceAt.getResource());
-            Point min = blueprint.getMinCoordinates();
+            Position min = blueprint.getMinCoordinates();
             fields[x - min.getX()][y - min.getY()] = field;
         }
 

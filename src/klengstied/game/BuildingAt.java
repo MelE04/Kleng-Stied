@@ -1,5 +1,7 @@
 package klengstied.game;
 
+import kleinestaedte.preset.Position;
+
 /**
  * Represents a building placed at a specific position in the game.
  * This class extends the basic Building functionality by adding positional information.
@@ -14,7 +16,7 @@ public class BuildingAt implements Placement {
     /**
      * The position where the building is placed in the game grid.
      */
-    private Point position;
+    private Position position;
 
     /**
      * Creates a new BuildingAt instance with the specified building and position.
@@ -22,7 +24,7 @@ public class BuildingAt implements Placement {
      * @param building The building to be placed
      * @param position The position where the building will be placed
      */
-    public BuildingAt(Building building, Point position) {
+    public BuildingAt(Building building, Position position) {
         this.building = building;
         this.position = position;
     }
@@ -42,7 +44,7 @@ public class BuildingAt implements Placement {
      * @return The position point
      */
     @Override
-    public Point getPosition() {
+    public Position getPosition() {
         return position;
     }
 }
