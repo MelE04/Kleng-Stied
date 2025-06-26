@@ -33,26 +33,9 @@ public class PatternMatching {
         Pair<Field[][], Position> blueprintPair = blueprint.toFieldArray();
         Field[][] blueprintArray = blueprintPair.getFirst();
         Position root = blueprintPair.getSecond();
-        System.out.println("Blueprint root: " + root);
 
         for (int i = 0; i < 4; i++) {
-            System.out.println("Rotation " + i + ":");
-            for (int y = 0; y < blueprintArray[0].length; y++) {
-                for (int x = 0; x < blueprintArray.length; x++) {
-                    if (blueprintArray[x][y] == null) {
-                        System.out.print("  ");
-                    } else {
-                        System.out.print(blueprintArray[x][y].toString());
-                    }
-                }
-                System.out.println();
-            }
-            System.out.println();
-            System.out.println("Blueprint root: " + root);
-
             Set<Position> foundMatches = findPatterns(board, blueprintArray, root);
-            System.out.println("Matches: " + foundMatches.size());
-            System.out.println();
             matches.addAll(foundMatches);
             blueprintPair = rotateBlueprintArray(blueprintPair);
             blueprintArray = blueprintPair.getFirst();
