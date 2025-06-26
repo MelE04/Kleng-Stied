@@ -47,4 +47,9 @@ public class ResourceAt implements Placement {
     public Position getPosition() {
         return position;
     }
+
+    @Override
+    public String toString() {
+        return "ResourceAt{" + "resource=" + resource + ", position=" + position + '}';
+    }
 }

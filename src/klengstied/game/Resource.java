@@ -63,4 +63,8 @@ public class Resource {
     public Color getColor() {
         return color;
     }
+
+    public String toString() {
+        return "Resource{" + "name=" + name + ", emoji=" + emoji + ", color=" + color + '}';
+    }
 }
