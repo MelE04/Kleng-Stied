@@ -61,4 +61,26 @@ public class Field {
     public Building getBuilding() {
         return building;
     }
+
+    @Override
+    public String toString() {
+        String out;
+        if (this.resource != null) {
+            out = this.resource.getEmoji().getEmoji();
+        } else if (this.building != null) {
+            out = this.building.getEmoji().getEmoji();
+        } else {
+            out = " ";
+        }
+        return out;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || obj.getClass() != this.getClass()) {
+            return false;
+        }
+        Field other = (Field) obj;
+        return this.resource == other.resource && this.building == other.building;
+    }
 }

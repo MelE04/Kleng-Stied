@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import kleinestaedte.preset.Position;
+import klengstied.util.Pair;
 
 /**
  * Represents a construction blueprint that defines the required resources
@@ -12,7 +13,7 @@ import kleinestaedte.preset.Position;
  * provides methods to manage these requirements.
  */
 public class Blueprint {
-    
+
     /**
      * List of resources required for construction, each with its position.
      */
@@ -106,5 +107,53 @@ public class Blueprint {
         Position min = getMinCoordinates();
         Position max = getMaxCoordinates();
         return max.getY() - min.getY() + 1;
+    }
+
+    @Override
+    public String toString() {
+        return "Blueprint{" + "requiredResources=" + requiredResources + '}';
+    }
+
+    /**
+     * Converts the blueprint to a 2D array of fields.
+     *
+     * @return Pair of the 2D array of fields and the root position
+     */
+    public Pair<Field[][], Position> toFieldArray() {
+        Position min = getMinCoordinates();
+        Position max = getMaxCoordinates();
+        Field[][] fields = new Field[max.getX() - min.getX() + 1][max.getY() - min.getY() + 1];
+        Position root = null;
+        for (ResourceAt resourceAt : requiredResources) {
+            int x = resourceAt.getPosition().getX();
+            int y = resourceAt.getPosition().getY();
+            int newX = x - min.getX();
+            int newY = y - min.getY();
+            fields[newX][newY] = new Field();
+            fields[newX][newY].setResource(resourceAt.getResource());
+            if ( x == 0 && y == 0 ) {
+                root = new Position(newX, newY);
+            }
+        }
+        return new Pair<>(fields, root);
+    }
+
+    /**
+     * Prints the blueprint to the console for debugging purposes.
+     * TODO: can likely be removed once we are done with the project
+     */
+    public void printBlueprint() {
+        Pair<Field[][], Position> pair = toFieldArray();
+        Field[][] fields = pair.getFirst();
+        for (int y = 0; y < getHeight(); y++) {
+            for (int x = 0; x < getWidth(); x++) {
+                if (fields[x][y] == null) {
+                    System.out.print("  ");
+                } else {
+                    System.out.print(fields[x][y].toString());
+                }
+            }
+            System.out.println();
+        }
     }
 }
