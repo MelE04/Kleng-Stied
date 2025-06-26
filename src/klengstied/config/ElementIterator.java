@@ -54,7 +54,7 @@ public class ElementIterator implements Iterator<Element> {
     private void nextElement() {
         Node node;
 
-        do {
+        while (this.currentIndex < this.list.getLength()) {
             node = this.list.item(this.currentIndex);
             this.currentIndex++;
 
@@ -62,7 +62,7 @@ public class ElementIterator implements Iterator<Element> {
                 this.next = (Element) node;
                 return;
             }
-        } while (this.currentIndex < this.list.getLength());
+        }
 
         this.next = null;
     }
