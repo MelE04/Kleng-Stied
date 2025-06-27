@@ -11,6 +11,10 @@ import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import java.util.List;
+
+import kleinestaedte.preset.effects.Effect;
+import kleinestaedte.preset.Position;
 
 import klengstied.game.Building;
 import klengstied.game.Resource;
@@ -44,7 +48,7 @@ public class GUIBuildingCard extends GGroup {
         List<ResourceAt> plan = building.getBlueprint().getRequiredResources();
         for (ResourceAt res : plan){
             Resource r = res.getResource();
-            Point p = res.getPosition();
+            Position p = res.getPosition();
             GRect resRect = new GRect(60+p.getX()*13, 60+p.getY()*13,13,13,true);
             resRect.setFill(r.getColor());
             this.addChild(resRect);
@@ -63,7 +67,7 @@ public class GUIBuildingCard extends GGroup {
         GTextBlock textBlock = new GTextBlock(1, 1, 130);
         String e = "";
         for(Effect ef : effects){
-            e += ef.getString() + "\n";
+            e += ef.toString() + "\n";
         }
         GText descri = new GText(e);
         descri.setFontSize(8);

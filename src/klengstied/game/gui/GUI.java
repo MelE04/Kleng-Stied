@@ -20,6 +20,8 @@ import sag.elements.GEmoji;
 import sag.events.*;
 import sag.elements.GElement;
 
+import klengstied.game.GameBoard;
+
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -42,6 +44,7 @@ public class GUI implements PlayerGUIAccess {
     public Building selectedBui = null;
     public Position selectedBuiPos = null;
     private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+    public int player;
 
     protected Object sync = new Object();
     private GGroup group;
@@ -133,6 +136,7 @@ public class GUI implements PlayerGUIAccess {
         if(pickedRes!=null && boardNr == getCurrentPlayer){                     //woher weiß ich den aktuellen Spieler?
             selectedRes = pickedRes;
             selectedResPos = pos;
+            player = boardNr;
             GRect next = new GRect(0,0,100,150,true);
             next.setFill(new Color(20,25,47));
             next.setPosition((float)(screen.height*0.5-200), (float)(screen.width*0.5-300));
@@ -144,6 +148,7 @@ public class GUI implements PlayerGUIAccess {
             textNext.setPosition((float)(screen.height*0.5-200), (float)(screen.width*0.5-300));
             group.addChild(textNext);
         } else if(pickedBui!=null && boardNr == getCurrentPlayer){
+            player = boardNr;
             selectedBui = pickedBui;
             selectedBuiPos = pos;
             synchronized(sync){
@@ -162,10 +167,17 @@ public class GUI implements PlayerGUIAccess {
         }
         //Alles nach dem Notify
         if(getCurrentPlayer == getHammerPlayer){                        //Woher welcher Spieler hammer hat?
-            if(pickedBui != null) return new Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, Liste);   //woher weiß ich Pos der genutzten Res für Gebäudebau?
-            else return new Move(selectedRes.getName(), selectedResPos);
+            if(pickedBui != null){
+                List<Position> usedResPos = boards[player].getPlacementOption(selectedBui, selectedBuiPos);
+                if(usedResPos == null) return new Move(selectedRes.getName(), selectedResPos);
+                return new Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, usedResPos); 
+            } else return new Move(selectedRes.getName(), selectedResPos);
         }
-        if(pickedBui != null) return new Move(selectedResPos, selectedBui.getName(), selectedBuiPos, Liste); //genutzte Res?
+        if(pickedBui != null){
+            List<Position> usedResPos = boards[player].getPlacementOption(selectedBui, selectedBuiPos);
+            if(usedResPos == null) return new Move(selectedResPos, selectedBui.getName(), selectedBuiPos, boards[player].getPlacementOption(selectedBui, selectedBuiPos)); 
+            return new Move(selectedResPos);
+        }
         return new Move(selectedResPos);
 
     }
