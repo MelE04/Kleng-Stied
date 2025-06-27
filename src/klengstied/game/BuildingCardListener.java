@@ -1,0 +1,38 @@
+ package klengstied.game;
+import sag.events.MouseEventListener;
+import sag.elements.GElement;
+import sag.events.*;
+ 
+ public class BuildingCardListener implements MouseEventListener{
+    private GUI mainGui;
+    private int i;
+    /**
+     * Constructor
+     * @param mainGui the gui
+     * @param i the number the building card has
+     */
+    public BuildingCardListener(GUI mainGui, int i){
+        this.mainGui = mainGui;
+    }
+    /**
+     * when thing clicked, pickedBui in main is updated
+     * @param event
+     * @param self
+     */
+    public void mouseClicked(MouseButtonEvent event, GElement self) {
+        if(mainGui.pickedRes!=null) mainGui.pickedBui = mainGui.buildings[i];
+    }
+
+    public void mousePressed(MouseButtonEvent event, GElement self) {}
+
+    public void mouseReleased(MouseButtonEvent event, GElement self) {}
+
+    public void mouseEntered(MouseMotionEvent event, GElement self) {}
+
+    public void mouseExited(MouseMotionEvent event, GElement self) {}
+
+    public void mouseMoved(MouseMotionEvent event, GElement self) {}
+
+    public void mouseWheelMoved(MouseWheelEvent event, GElement self) {}
+
+}
