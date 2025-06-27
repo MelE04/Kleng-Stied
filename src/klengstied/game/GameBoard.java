@@ -248,6 +248,18 @@ public class GameBoard {
             throw new IllegalArgumentException("Invalid move: building placement not allowed at this position.");
         }
     }
+    
+    public List<PlacementOption> getPlacementOptions(Building building, Position pos) {
+        Blueprint blueprint = building.getBlueprint();
+
+        Map<Position, List<PlacementOption>> patternMatches = PatternMatching.findPatterns(this, blueprint);
+        List<PlacementOption> options = patternMatches.get(pos);
+        if (options == null) {
+            return List.of();
+        }
+
+        return options;
+    }
 
 
 
