@@ -2,6 +2,7 @@ package test.klengstied.config;
 
 import klengstied.config.Config;
 import klengstied.game.Resource;
+import test.klengstied.TestCase;
 import klengstied.game.BoardSetup;
 import klengstied.game.Building;
 
@@ -11,7 +12,21 @@ import java.util.Map;
 import javax.xml.parsers.ParserConfigurationException;
 import org.xml.sax.SAXException;
 
-public class ConfigTest {
+public class ConfigTest extends TestCase {
+
+    public ConfigTest() {
+        super("ConfigTest");
+    }
+
+    @Override
+    public void run() {
+        try {
+            runTests();
+            pass();
+        } catch (Exception e) {
+            fail(e.getMessage());
+        }
+    }
 
     public static void runTests() throws IOException, ParserConfigurationException, SAXException {
         File configDir = new File("resources/gameconfigs");
