@@ -2,6 +2,7 @@
 
     <!-- global properties -->
     <property name="src.dir"     value="src"/>
+    <property name="test.dir"    value="${src.dir}/test"/>
     <property name="build.dir"   value="build"/>
     <property name="docs.dir"    value="doc"/>
     <property name="lib.dir"     value="lib"/>
@@ -68,11 +69,19 @@
         </javadoc>
     </target>
 
-    <!-- compile source code, includes Tests, excludes package-info -->
+    <!-- compile source code and test code -->
     <target name="build" depends="init-build">
         <javac srcdir="${src.dir}" destdir="${build.dir}" includeantruntime="false">
             <exclude name="**/package-info.java"/>
             <classpath refid="classpath"/>
+        </javac>
+        <javac srcdir="${test.dir}" destdir="${build.dir}" includeantruntime="false">
+            <classpath>
+                <pathelement location="${build.dir}"/>
+                <fileset dir="${lib.dir}">
+                    <include name="*.jar"/>
+                </fileset>
+            </classpath>
         </javac>
     </target>
 
@@ -99,6 +108,18 @@
             </manifest>
         </jar>
         <delete dir="${build.dir}"/>
+    </target>
+
+    <!-- run tests -->
+    <target name="test" depends="build">
+        <java classname="test.klengstied.MetaTestSuite" fork="true">
+            <classpath>
+                <pathelement location="${build.dir}"/>
+                <fileset dir="${lib.dir}">
+                    <include name="*.jar"/>
+                </fileset>
+            </classpath>
+        </java>
     </target>
 
     <!-- deploy generated documentation to public folder used for gitlab-pages, only used internal via pipeline -->
