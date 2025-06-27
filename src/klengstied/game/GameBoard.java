@@ -2,8 +2,10 @@ package klengstied.game;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import kleinestaedte.preset.Position;
+
 import kleinestaedte.preset.effects.*;
 import klengstied.util.PatternMatching;
 
@@ -120,7 +122,8 @@ public class GameBoard {
         }
 
         // Check if pattern matching finds a match starting at (x, y).
-        List<Position> matching = PatternMatching.findPatterns(this, pattern);
+        Map<Position, List<PlacementOption>> matchMap = PatternMatching.findPatterns(this, pattern);
+        List<Position> matching = new ArrayList<>(matchMap.keySet());
         boolean match = false;
 
         List<ResourceAt> matchToRemove = new ArrayList<>();
@@ -201,7 +204,8 @@ public class GameBoard {
     public List<PlacementOption> validMoves2(List<Blueprint> blueprints) {
         List<PlacementOption> moves = new ArrayList<>();
         for (Blueprint bp : blueprints) {
-            List<Position> matching = PatternMatching.findPatterns(this, bp);
+            Map<Position, List<PlacementOption>> matchMap = PatternMatching.findPatterns(this, bp);
+            List<Position> matching = new ArrayList<>(matchMap.keySet());
             for (Position p : matching) {
                 moves.add(new PlacementOption(bp, p)); // PlacementOption holds a Blueprint and a Point
             }
