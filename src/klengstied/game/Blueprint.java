@@ -149,13 +149,13 @@ public class Blueprint {
     /**
      * Converts the blueprint to a 2D array of fields.
      *
-     * @return Pair of the 2D array of fields and the root position
+     * @return Pair of the 2D array of fields and the anchor of the blueprint
      */
     public Pair<Field[][], Position> toFieldArray() {
         Position min = getMinCoordinates();
         Position max = getMaxCoordinates();
         Field[][] fields = new Field[max.getX() - min.getX() + 1][max.getY() - min.getY() + 1];
-        Position root = null;
+        Position anchor = null;
         for (ResourceAt resourceAt : requiredResources) {
             int x = resourceAt.getPosition().getX();
             int y = resourceAt.getPosition().getY();
@@ -164,10 +164,10 @@ public class Blueprint {
             fields[newX][newY] = new Field();
             fields[newX][newY].setResource(resourceAt.getResource());
             if ( x == 0 && y == 0 ) {
-                root = new Position(newX, newY);
+                anchor = new Position(newX, newY);
             }
         }
-        return new Pair<>(fields, root);
+        return new Pair<>(fields, anchor);
     }
 
     /**

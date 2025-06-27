@@ -25,7 +25,7 @@ public class PatternMatching {
      *
      * @param board The game board to search on
      * @param blueprint The pattern to search for
-     * @return HashMap of root points where the pattern matches
+     * @return HashMap of anchor points where the pattern matches
      */
     public static HashMap<Position, List<PlacementOption>> findPatterns(GameBoard board, Blueprint blueprint) {
         HashMap<Position, List<PlacementOption>> matches = new HashMap<>();
@@ -47,7 +47,7 @@ public class PatternMatching {
      * @param board The game board to search on
      * @param blueprint The pattern to search for
      * @param rotation The rotation of the pattern
-     * @return HashMap of root points where the pattern matches
+     * @return HashMap of anchor points where the pattern matches
      */
     private static HashMap<Position, List<PlacementOption>> findPatterns(GameBoard board, Blueprint blueprint, int rotation) {
         HashMap<Position, List<PlacementOption>> matches = new HashMap<>();
@@ -57,7 +57,7 @@ public class PatternMatching {
         int boardHeight = board.getHeight();
         Pair<Field[][], Position> blueprintPair = blueprint.toFieldArray();
         Field[][] blueprintArray = blueprintPair.getFirst();
-        Position root = blueprintPair.getSecond();
+        Position anchor = blueprintPair.getSecond();
 
         // Iterate through all possible starting positions on the board
         for (int x = 0; x <= boardWidth - patternWidth; x++) {
@@ -80,7 +80,7 @@ public class PatternMatching {
 
                 // If pattern matches, add the position to the matches list
                 if (matchesAtPosition) {
-                    Position pos = new Position(x + root.getX(), y + root.getY());
+                    Position pos = new Position(x + anchor.getX(), y + anchor.getY());
                     if (matches.containsKey(pos)) {
                         matches.get(pos).add(new PlacementOption(blueprint, pos, rotation));
                     } else {
