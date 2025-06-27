@@ -1,4 +1,5 @@
- package klengstied.game;
+package klengstied.game.gui;
+
 import sag.events.MouseEventListener;
 import sag.elements.GElement;
 import sag.events.*;
