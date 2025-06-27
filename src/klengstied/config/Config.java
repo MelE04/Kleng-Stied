@@ -37,75 +37,31 @@ import sag.EmojiNotFoundException;
 import sag.elements.GEmoji;
 
 /**
- * Config class responsible for parsing and validating a game configuration XML file.
- *
- * The configuration file must follow this structure:
- * 1. Root element: <KleineStaedteGameConfiguration version="1">
- * 2. Sections loaded in this order:
- *    - Description: Game description text
- *    - Resources: Defines available game resources with name, emoji, and color
- *    - Buildings: Defines building types with:
- *      * Name, emoji, and color
- *      * Blueprint (relative positions of resources/buildings)
- *      * Effects (scoring rules)
- *    - Board: Initial game board setup with dimensions and initial placements
- *
- * Loading Process Functions:
- *
- * 1. Document Parsing:
- *    - parseDocument():
- *      * Validates XML encoding (must be UTF-8)
- *      * Validates XML version (must be 1.0)
- *      * Parses the XML file into a Document object
- *      * Enables secure processing features
- *
- * 2. Root Element Validation:
- *    - validateRootElement():
- *      * Checks for root element <KleineStaedteGameConfiguration>
- *      * Validates version attribute (must match the value of the constant VERSION)
- *
- * 3. Section Loading:
- *    - loadDescription():
- *      * Loads game description text
- *      * Validates description element presence
- *      * Stores description content
- *
- *    - loadResources():
- *      * Loads all resource definitions
- *      * Validates resource attributes (name, emoji, color)
- *      * Checks for duplicate resource names
- *      * Validates emoji-color combinations
- *      * Creates Resource objects
- *      * Stores resources in map
- *
- *    - loadBuildings():
- *      * Loads all building definitions
- *      * Validates building attributes (name, emoji, color)
- *      * Loads blueprints and effects
- *      * Checks for duplicate building names
- *      * Validates emoji-color combinations
- *      * Creates Building objects
- *      * Stores buildings in map
- *
- *    - loadBoard():
- *      * Validates board dimensions (width, height)
- *      * Loads initial building placements
- *      * Loads initial resource placements
- *      * Checks for overlapping placements
- *      * Creates BoardSetup object
- *
- * 4. Post-Loading Validation:
- *    - validateEffectTargets():
- *      * Validates all effect target buildings exist
- *
- *    - checkForExtraConfig():
- *      * Ensures no unexpected configuration sections remain
- *
- * The class provides access to parsed configuration through:
- * - getDescription(): Game description
- * - getResources(): Map of resource definitions
- * - getBuildings(): Map of building definitions
- * - getBoardSetup(): Initial board configuration
+ * Config class responsible for parsing and validating game configuration XML files.
+ * <p>
+ * This class handles the complete lifecycle of game configuration loading, including:
+ * <ul>
+ *     <li>XML document parsing and validation</li>
+ *     <li>Configuration section loading (description, resources, buildings, board)</li>
+ *     <li>Post-loading validation and consistency checks</li>
+ * </ul>
+ * <p>
+ * The configuration file must follow a specific XML structure with the root element
+ * {@code <KleineStaedteGameConfiguration>} and version="1". It contains four main sections:
+ * <ol>
+ *     <li>Description - Game description text</li>
+ *     <li>Resources - Defines available game resources with name, emoji, and color</li>
+ *     <li>Buildings - Defines building types with name, emoji, color, blueprint, and effects</li>
+ *     <li>Board - Initial game board setup with dimensions and initial placements</li>
+ * </ol>
+ * <p>
+ * The class provides methods to access the parsed configuration:
+ * <ul>
+ *     <li>{@link #getDescription()}</li>
+ *     <li>{@link #getResources()}</li>
+ *     <li>{@link #getBuildings()}</li>
+ *     <li>{@link #getBoardSetup()}</li>
+ * </ul>
  */
 public class Config {
 
@@ -704,36 +660,47 @@ public class Config {
     }
 
     /**
-     * Returns the description of the game configuration.
+     * Retrieves the game description text as specified in the configuration XML.
+     * This description provides a human-readable overview of the game setup and rules.
      *
-     * @return the description of the configuration
+     * @return the game description text
      */
     public String getDescription() {
         return description;
     }
 
     /**
-     * Returns the map of resources defined in the configuration.
+     * Retrieves the complete set of resources defined in the game configuration.
+     * Each resource includes a unique name, emoji representation, and color.
+     * Resources are essential game elements that players can collect and use.
      *
-     * @return a map of resource names to Resource objects
+     * @return an immutable map mapping resource names to their corresponding Resource objects
      */
     public HashMap<String, Resource> getResources() {
         return resources;
     }
 
     /**
-     * Returns the map of buildings defined in the configuration.
+     * Retrieves the complete set of building types defined in the game configuration.
+     * Each building includes a unique name, emoji representation, color, blueprint requirements,
+     * and associated effects. Buildings are placed on the game board and provide various
+     * gameplay benefits through their effects.
      *
-     * @return a map of building names to Building objects
+     * @return an immutable map mapping building names to their corresponding Building objects
      */
     public HashMap<String, Building> getBuildings() {
         return buildings;
     }
 
     /**
-     * Returns the setup of the game board as defined in the configuration.
+     * Retrieves the initial game board setup as defined in the configuration.
+     * The board setup includes:
+     * - Board dimensions (width and height)
+     * - Initial placement of resources on the board
+     * - Initial placement of buildings on the board
+     * This setup represents the starting state of the game before players begin their turns.
      *
-     * @return the board setup object
+     * @return the immutable BoardSetup object containing the initial game board configuration
      */
     public BoardSetup getBoardSetup() {
         return boardSetup;
