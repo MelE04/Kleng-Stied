@@ -15,8 +15,8 @@ import java.util.ArrayList;
 public class GUIBuildingCard extends GGroup {
 
     /**
-     * Konstruktor
-     * @param building Gebäude, das auf der Karte dargestellt werden soll
+     * Constructor
+     * @param building Building to be displayed on that card
      */
     public GUIBuildingCard(Building building){
         GRect rect = new GRect(0,0,100,150,true);

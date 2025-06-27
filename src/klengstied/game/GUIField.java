@@ -13,10 +13,10 @@ import java.util.ArrayList;
 public class GUIField extends GGroup {
 
     /**
-     * Konstruktor
-     * @param res Ressource auf dem Feld
-     * @param bui Gebäude auf dem Feld
-     * @param size Größe des Felds
+     * Constructor
+     * @param res Resource on that field
+     * @param bui Building on that field
+     * @param size Size of the field
      */
     public GUIField(Resource res, Building bui, int size){
         GRect rect = new GRect(0,0,size,size,true);

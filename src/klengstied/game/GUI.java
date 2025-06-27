@@ -46,10 +46,10 @@ public class GUI implements PlayerGUIAccess {
     private GGroup group;
 
     /**
-     * Konstruktor
-     * @param res Ressourcen
-     * @param buil Gebäude
-     * @param boards Spielfelder aller Spieler
+     * Constructor
+     * @param res Resourcen
+     * @param buil Buildings
+     * @param boards Playerboards of all players
      */
     public GUI(Resource[] res, Building[] buil, GameBoard[] boards, Player[] players){
         this.resources = res;
@@ -62,7 +62,7 @@ public class GUI implements PlayerGUIAccess {
     }
 
     /**
-     * Hilfsmethode zum Zeichnen
+     * Help for drawing
      */
     private synchronized void draw(){
         sag.SAGFrame.enableHardwareAcceleration(true);
@@ -123,6 +123,11 @@ public class GUI implements PlayerGUIAccess {
         }
     }
 
+    /**
+     * saves which field is clicked and what action is connected to that
+     * @param pos the field's position
+     * @param boardNr the number of the board the field was clicked on
+     */
     public synchronized void FieldClicked(Position pos, int boardNr){
         if(pickedRes!=null && boardNr == getCurrentPlayer){                     //woher weiß ich den aktuellen Spieler?
             selectedRes = pickedRes;
@@ -146,6 +151,10 @@ public class GUI implements PlayerGUIAccess {
         }
     }
 
+    /**
+     * can be used by human player, creates the moves played after everything has been clicked/selected
+     * @return Move the player made
+     */
     public Move requestMoveFromCurrentHumanPlayer() {
         synchronized(sync){
             sync.wait();
