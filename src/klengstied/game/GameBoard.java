@@ -249,16 +249,17 @@ public class GameBoard {
         }
     }
     
-    public List<PlacementOption> getPlacementOptions(Building building, Position pos) {
+    public PlacementOption getPlacementOption(Building building, Position pos) {
         Blueprint blueprint = building.getBlueprint();
 
         Map<Position, List<PlacementOption>> patternMatches = PatternMatching.findPatterns(this, blueprint);
         List<PlacementOption> options = patternMatches.get(pos);
-        if (options == null) {
-            return List.of();
-        }
+	
+	if (options != null && !options.isEmpty()) {
+	    return options.get(0);
+	}
 
-        return options;
+	return null;
     }
 
 
