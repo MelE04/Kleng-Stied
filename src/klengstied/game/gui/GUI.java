@@ -167,10 +167,17 @@ public class GUI implements PlayerGUIAccess {
         }
         //Alles nach dem Notify
         if(getCurrentPlayer == getHammerPlayer){                        //Woher welcher Spieler hammer hat?
-            if(pickedBui != null) return new Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, boards[player].getPlacementOption(selectedBui, selectedBuiPos)); 
-            else return new Move(selectedRes.getName(), selectedResPos);
+            if(pickedBui != null){
+                List<Position> usedResPos = boards[player].getPlacementOption(selectedBui, selectedBuiPos);
+                if(usedResPos == null) return new Move(selectedRes.getName(), selectedResPos);
+                return new Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, usedResPos); 
+            } else return new Move(selectedRes.getName(), selectedResPos);
         }
-        if(pickedBui != null) return new Move(selectedResPos, selectedBui.getName(), selectedBuiPos, boards[player].getPlacementOption(selectedBui, selectedBuiPos)); 
+        if(pickedBui != null){
+            List<Position> usedResPos = boards[player].getPlacementOption(selectedBui, selectedBuiPos);
+            if(usedResPos == null) return new Move(selectedResPos, selectedBui.getName(), selectedBuiPos, boards[player].getPlacementOption(selectedBui, selectedBuiPos)); 
+            return new Move(selectedResPos);
+        }
         return new Move(selectedResPos);
 
     }
