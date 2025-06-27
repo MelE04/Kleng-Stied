@@ -12,7 +12,7 @@
     <!-- libraries classpath -->
     <path id="classpath">
         <fileset dir="${lib.dir}">
-            <include name="KleineStaedte-Preset-v1.0.0.jar"/>
+            <include name="KleineStaedte-Preset-v1.0.1.jar"/>
             <include name="Simple-APP-Graphics-v2.5.0.jar"/>
             <include name="commons-cli-1.5.0.jar"/>
         </fileset>
