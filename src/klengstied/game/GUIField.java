@@ -3,6 +3,7 @@ package klengstied.game;
 import sag.elements.GGroup;
 import sag.elements.*;
 import sag.elements.shapes.GRect;
+import sag.elements.GElement;
 
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
@@ -19,11 +20,11 @@ public class GUIField extends GGroup {
      */
     public GUIField(Resource res, Building bui, int size){
         GRect rect = new GRect(0,0,size,size,true);
-        rect.setFill(219,255,172);
+        rect.setFill(new Color(219,255,172));
         rect.setStroke(new Color(132,255,38), (float)(size*0.2)); 
         this.addChild(rect);
         if(res!=null){
-            this.addChild(new GRect(size*0.2,size*0.2,size*0.6,size*0.6,true));
+            this.addChild(new GRect((float)(size*0.2),(float)(size*0.2),(float)(size*0.6),(float)(size*0.6),true));
             this.addChild(res.getEmoji());
         } else if(bui != null){
             this.addChild(bui.getEmoji());

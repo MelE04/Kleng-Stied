@@ -1,7 +1,20 @@
 package klengstied.game;
 
+import kleinestaedte.preset.*;
+
+import sag.*;
+import sag.elements.GText;
+import sag.elements.GTextBlock;
+import sag.elements.shapes.GLine;
+import sag.elements.shapes.GCircle;
+import sag.elements.shapes.GRect;
 import sag.elements.*;
-import sag.elements.GGroup;
+import sag.elements.shapes.*;
+import sag.elements.*;
+import sag.elements.shapes.*;
+import sag.elements.GEmoji;
+import sag.events.*;
+import sag.elements.GElement;
 
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
@@ -21,7 +34,7 @@ public class GUIBoard extends GGroup {
      * @param board übergebenes Spielfeld
      * @param space wie groß das Feld sein soll
      */
-    public GUIBoard(GameBoard board, int space, int player){
+    public GUIBoard(GameBoard board, int space, int player, GUI maingui){
         grid = board.getGrid();
         int size = grid.length;
         for(int i = 0; i < size; i++){
@@ -29,29 +42,12 @@ public class GUIBoard extends GGroup {
                 Field currentField = grid[i][j];
                 drawGrid[i][j] = new GUIField(currentField.getResource(), currentField.getBuilding(), (int)((screen.height*0.2)/grid.length));
                 drawGrid[i][j].setPosition((int)((screen.height*0.2)/grid.length)*i, (int)((screen.height*0.2)/grid.length)*j);
-                drawGrid[i][j].setMouseEventListener(new MouseEventListener() {
-                @Override
-                public void mouseClicked(MouseButtonEvent event, GElement self) {
-                    GUI.FieldClicked(new Position(i,j), player);
-                }
-                @Override
-                public void mousePressed(MouseButtonEvent event, GElement self) {}
-                @Override
-                public void mouseReleased(MouseButtonEvent event, GElement self) {}
-                @Override
-                public void mouseEntered(MouseMotionEvent event, GElement self) {}
-                @Override
-                public void mouseExited(MouseMotionEvent event, GElement self) {}
-                @Override
-                public void mouseMoved(MouseMotionEvent event, GElement self) {}
-                @Override
-                public void mouseWheelMoved(MouseWheelEvent event, GElement self) {}
-            });
-                
+                drawGrid[i][j].setMouseEventListener(new FieldListener(maingui, new Position(i,j), player));    
                 this.addChild(drawGrid[i][j]);
             }
         }
     }
+    
 
     /**
      * Gibt GUIField zurück

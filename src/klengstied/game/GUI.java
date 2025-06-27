@@ -1,6 +1,9 @@
 package klengstied.game;
 
+import klengstied.game.GUIBoard;
+
 import kleinestaedte.preset.*;
+import kleinestaedte.preset.Move;
 
 import sag.*;
 import sag.elements.GText;
@@ -10,7 +13,12 @@ import sag.elements.shapes.GCircle;
 import sag.elements.shapes.GRect;
 import sag.elements.*;
 import sag.elements.shapes.*;
+import sag.elements.*;
+import sag.elements.shapes.*;
 import sag.elements.GEmoji;
+import sag.events.*;
+import sag.elements.GElement;
+
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -20,21 +28,22 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
 public class GUI implements PlayerGUIAccess {
-    private Resource[] resources;
+    public Resource[] resources;
     private GUIResourceCard[] resCards;
-    private Building[] buildings;
+    public Building[] buildings;
     private GUIBuildingCard[] buiCards;
     private GameBoard[] boards;
     private GUIBoard[] GUIBoards;
-    private Resource pickedRes = null;
-    private Resource selectedRes = null;
+    public Resource pickedRes = null;
+    public Resource selectedRes = null;
     private Position selectedResPos = null;
-    private Building pickedBui = null;
-    private Resource selectedBui = null;
-    private Position selectedBuiPos = null;
-    private int currentPlayer = 0;
+    public Building pickedBui = null;
+    public Building selectedBui = null;
+    public Position selectedBuiPos = null;
+    private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 
     protected Object sync = new Object();
+    private GGroup group;
 
     /**
      * Konstruktor
@@ -46,10 +55,9 @@ public class GUI implements PlayerGUIAccess {
         this.resources = res;
         this.buildings = buil;
         this.boards = boards;
-        this.players = players;
 
         resCards = new GUIResourceCard[res.length];
-        buiCards = new GUIBuildingCard[bui.length];
+        buiCards = new GUIBuildingCard[buil.length];
         draw();
     }
 
@@ -58,17 +66,16 @@ public class GUI implements PlayerGUIAccess {
      */
     private synchronized void draw(){
         sag.SAGFrame.enableHardwareAcceleration(true);
-        Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
         SAGFrame frame = new SAGFrame("KlengStied", 30, screen.width, screen.height);
         SAGPanel panel = new SAGPanel();
         frame.setSAGPanel(panel);
         frame.setVisible(true);
-        GGroup group = panel.addLayer(0.5f,0.5f);
+        group = panel.addLayer(0.5f,0.5f);
 
         //Spielbretter
         GUIBoards = new GUIBoard[boards.length];
         for(int i = 0; i < boards.length; i++){
-            GUIBoards[i] = new GUIBoard(boards[i], (int)(0.2*screen.height),i);
+            GUIBoards[i] = new GUIBoard(boards[i], (int)(0.2*screen.height),i, this);
             group.addChild(GUIBoards[i]);
         }
         switch(boards.length) {
@@ -100,25 +107,8 @@ public class GUI implements PlayerGUIAccess {
             if (resCards.length>7) resCards[i].setScale((float)(screen.height*0.005/resCards.length));
         	else resCards[i].setScale((float)(screen.height*0.005/8));
             resCards[i].setScale((float)(screen.height*0.0006));
-            resCards[i].setPosition((float)(screen.width*(-0.16)+screen.width*i*0.04*(9.2/l)),(float)(-screen.height*0.5+screen.height*0.41));
-            resCards[i].setMouseEventListener(new MouseEventListener() {
-                @Override
-                public void mouseClicked(MouseButtonEvent event, GElement self) {
-                    pickedRes = resources[i];
-                }
-                @Override
-                public void mousePressed(MouseButtonEvent event, GElement self) {}
-                @Override
-                public void mouseReleased(MouseButtonEvent event, GElement self) {}
-                @Override
-                public void mouseEntered(MouseMotionEvent event, GElement self) {}
-                @Override
-                public void mouseExited(MouseMotionEvent event, GElement self) {}
-                @Override
-                public void mouseMoved(MouseMotionEvent event, GElement self) {}
-                @Override
-                public void mouseWheelMoved(MouseWheelEvent event, GElement self) {}
-            });
+            resCards[i].setPosition((float)(screen.width*(-0.16)+screen.width*i*0.04*(9.2/resCards.length)),(float)(-screen.height*0.5+screen.height*0.41));
+            resCards[i].setMouseEventListener(new ResourceCardListener(this, i));
             group.addChild(resCards[i]);
         }
 
@@ -128,33 +118,26 @@ public class GUI implements PlayerGUIAccess {
             buiCards[i].setScale((float)(screen.height*0.00082));
             if (buiCards.length>6) buiCards[i].setScale((float)(screen.height*0.0045/buiCards.length));
         	else buiCards[i].setScale((float)(screen.height*0.00082));
-            buiCards[i].setMouseEventListener(new MouseEventListener() {
-                @Override
-                public void mouseClicked(MouseButtonEvent event, GElement self) {
-                    if(pickedRes!=null) pickedBui = buildings[i];
-                }
-                @Override
-                public void mousePressed(MouseButtonEvent event, GElement self) {}
-                @Override
-                public void mouseReleased(MouseButtonEvent event, GElement self) {}
-                @Override
-                public void mouseEntered(MouseMotionEvent event, GElement self) {}
-                @Override
-                public void mouseExited(MouseMotionEvent event, GElement self) {}
-                @Override
-                public void mouseMoved(MouseMotionEvent event, GElement self) {}
-                @Override
-                public void mouseWheelMoved(MouseWheelEvent event, GElement self) {}
-            });
+            buiCards[i].setMouseEventListener(new BuildingCardListener(this, i));
             group.addChild(buiCards[i]);
         }
     }
 
-    public void FieldClicked(Position pos, int boardNr){
-        if(pickedRes!=null && boardNr = getCurrentPlayer){  //woher weiß ich den aktuellen Spieler?
+    public synchronized void FieldClicked(Position pos, int boardNr){
+        if(pickedRes!=null && boardNr == getCurrentPlayer){                     //woher weiß ich den aktuellen Spieler?
             selectedRes = pickedRes;
             selectedResPos = pos;
-        } else if(pickedBui!=null && boardNr = getCurrentPlayer){
+            GRect next = new GRect(0,0,100,150,true);
+            next.setFill(new Color(20,25,47));
+            next.setPosition((float)(screen.height*0.5-200), (float)(screen.width*0.5-300));
+            group.addChild(next);
+            synchronized(sync){
+                next.setMouseEventListener(new NextListener(this));
+            }
+            GText textNext = new GText("No Building");
+            textNext.setPosition((float)(screen.height*0.5-200), (float)(screen.width*0.5-300));
+            group.addChild(textNext);
+        } else if(pickedBui!=null && boardNr == getCurrentPlayer){
             selectedBui = pickedBui;
             selectedBuiPos = pos;
             synchronized(sync){
@@ -163,17 +146,17 @@ public class GUI implements PlayerGUIAccess {
         }
     }
 
-    public Move requestMoveFromCurrentHumanPlayer() throws InterruptedException {
+    public Move requestMoveFromCurrentHumanPlayer() {
         synchronized(sync){
             sync.wait();
         }
         //Alles nach dem Notify
         if(getCurrentPlayer == getHammerPlayer){                        //Woher welcher Spieler hammer hat?
-            if(pickedBui != null) return Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, );   //woher weiß ich Pos der genutzten Res für Gebäudebau?
-            else return Move(selectedRes.getName(), selectedResPos);
+            if(pickedBui != null) return new Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, Liste);   //woher weiß ich Pos der genutzten Res für Gebäudebau?
+            else return new Move(selectedRes.getName(), selectedResPos);
         }
-        if(pickedBui != null) return Move(selectedResPos, selectedBui.getName(), selectedBuiPos, ); //genutzte Res?
-        return Move(selectedResPos);
+        if(pickedBui != null) return new Move(selectedResPos, selectedBui.getName(), selectedBuiPos, Liste); //genutzte Res?
+        return new Move(selectedResPos);
 
     }
 }

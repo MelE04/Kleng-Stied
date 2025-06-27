@@ -5,6 +5,7 @@ import sag.elements.shapes.GRect;
 import sag.elements.shapes.GLine;
 import sag.elements.GEmoji;
 import sag.elements.GText;
+import sag.elements.GTextBlock;
 
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
