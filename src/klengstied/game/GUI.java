@@ -32,7 +32,9 @@ public class GUI implements PlayerGUIAccess {
     private Building pickedBui = null;
     private Resource selectedBui = null;
     private Position selectedBuiPos = null;
-    int currentPlayer = 0;
+    private int currentPlayer = 0;
+
+    protected Object sync = new Object();
 
     /**
      * Konstruktor
@@ -54,7 +56,7 @@ public class GUI implements PlayerGUIAccess {
     /**
      * Hilfsmethode zum Zeichnen
      */
-    private void draw(){
+    private synchronized void draw(){
         sag.SAGFrame.enableHardwareAcceleration(true);
         Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
         SAGFrame frame = new SAGFrame("KlengStied", 30, screen.width, screen.height);
@@ -129,7 +131,7 @@ public class GUI implements PlayerGUIAccess {
             buiCards[i].setMouseEventListener(new MouseEventListener() {
                 @Override
                 public void mouseClicked(MouseButtonEvent event, GElement self) {
-                    pickedBui = buildings[i];
+                    if(pickedRes!=null) pickedBui = buildings[i];
                 }
                 @Override
                 public void mousePressed(MouseButtonEvent event, GElement self) {}
@@ -155,10 +157,23 @@ public class GUI implements PlayerGUIAccess {
         } else if(pickedBui!=null && boardNr = getCurrentPlayer){
             selectedBui = pickedBui;
             selectedBuiPos = pos;
+            synchronized(sync){
+                sync.notify();
+            }
         }
     }
 
-    public Move requestMoveFromCurrentHumanPlayer(){
-        
+    public Move requestMoveFromCurrentHumanPlayer() throws InterruptedException {
+        synchronized(sync){
+            sync.wait();
+        }
+        //Alles nach dem Notify
+        if(getCurrentPlayer == getHammerPlayer){                        //Woher welcher Spieler hammer hat?
+            if(pickedBui != null) return Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, );   //woher weiß ich Pos der genutzten Res für Gebäudebau?
+            else return Move(selectedRes.getName(), selectedResPos);
+        }
+        if(pickedBui != null) return Move(selectedResPos, selectedBui.getName(), selectedBuiPos, ); //genutzte Res?
+        return Move(selectedResPos);
+
     }
 }
