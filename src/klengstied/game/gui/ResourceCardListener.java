@@ -1,40 +1,33 @@
-package klengstied.game;
+package klengstied.game.gui;
 
 import sag.events.MouseEventListener;
 import sag.elements.GElement;
 import sag.events.*;
-import kleinestaedte.preset.*;
 
-public class FieldListener implements MouseEventListener{
+public class ResourceCardListener implements MouseEventListener{
     private GUI mainGui;
-    private Position pos;
-    private int boardNr;
+    private int i;
     /**
      * Constructor
      * @param mainGui the GUI
-     * @param pos the field's position
-     * @param boardNr the number of the board the field is on
+     * @param i the number of the resource card
      */
-    public FieldListener(GUI mainGui, Position pos, int boardNr){
+    public ResourceCardListener(GUI mainGui, int i){
         this.mainGui = mainGui;
-        this.pos = pos;
-        this.boardNr = boardNr;
     }
-
+    /**
+     * when clicked, updates pickedRes in mainGui
+     * @param event
+     * @param self
+     */
     public void mouseClicked(MouseButtonEvent event, GElement self) {
-        mainGui.FieldClicked(pos, boardNr);
+        mainGui.pickedRes = mainGui.resources[i];
     }
-
     public void mousePressed(MouseButtonEvent event, GElement self) {}
-
     public void mouseReleased(MouseButtonEvent event, GElement self) {}
-
     public void mouseEntered(MouseMotionEvent event, GElement self) {}
-
     public void mouseExited(MouseMotionEvent event, GElement self) {}
-
     public void mouseMoved(MouseMotionEvent event, GElement self) {}
-
     public void mouseWheelMoved(MouseWheelEvent event, GElement self) {}
 
 }

@@ -1,4 +1,4 @@
-package klengstied.game;
+package klengstied.game.gui;
 
 import sag.elements.GGroup;
 import sag.elements.shapes.GRect;
@@ -11,6 +11,10 @@ import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+
+import klengstied.game.Building;
+import klengstied.game.Resource;
+import klengstied.game.ResourceAt;
 
 public class GUIBuildingCard extends GGroup {
 

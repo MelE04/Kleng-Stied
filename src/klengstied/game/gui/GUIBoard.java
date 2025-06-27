@@ -1,7 +1,8 @@
-package klengstied.game;
+package klengstied.game.gui;
 
 import kleinestaedte.preset.*;
-
+import klengstied.game.Field;
+import klengstied.game.GameBoard;
 import sag.*;
 import sag.elements.GText;
 import sag.elements.GTextBlock;

@@ -1,10 +1,11 @@
-package klengstied.game;
-
-import klengstied.game.GUIBoard;
+package klengstied.game.gui;
 
 import kleinestaedte.preset.*;
 import kleinestaedte.preset.Move;
-
+import klengstied.game.Building;
+import klengstied.game.GameBoard;
+import klengstied.game.Resource;
+import klengstied.game.gui.GUIBoard;
 import sag.*;
 import sag.elements.GText;
 import sag.elements.GTextBlock;

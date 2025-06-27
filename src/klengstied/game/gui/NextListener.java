@@ -1,32 +1,39 @@
-package klengstied.game;
+package klengstied.game.gui;
+
 import sag.events.MouseEventListener;
 import sag.elements.GElement;
 import sag.events.*;
 
-public class ResourceCardListener implements MouseEventListener{
+public class NextListener implements MouseEventListener{
     private GUI mainGui;
-    private int i;
+
     /**
      * Constructor
-     * @param mainGui the GUI
-     * @param i the number of the resource card
+     * @param mainGui the gui
      */
-    public ResourceCardListener(GUI mainGui, int i){
+    public NextListener(GUI mainGui){
         this.mainGui = mainGui;
     }
+
     /**
-     * when clicked, updates pickedRes in mainGui
+     * When this thing is clicked, the sync in the GUI is notified
      * @param event
-     * @param self
+     * @param self 
      */
     public void mouseClicked(MouseButtonEvent event, GElement self) {
-        mainGui.pickedRes = mainGui.resources[i];
+        mainGui.sync.notify();
     }
+
     public void mousePressed(MouseButtonEvent event, GElement self) {}
+
     public void mouseReleased(MouseButtonEvent event, GElement self) {}
+
     public void mouseEntered(MouseMotionEvent event, GElement self) {}
+
     public void mouseExited(MouseMotionEvent event, GElement self) {}
+
     public void mouseMoved(MouseMotionEvent event, GElement self) {}
+
     public void mouseWheelMoved(MouseWheelEvent event, GElement self) {}
 
 }
