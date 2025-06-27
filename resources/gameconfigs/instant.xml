@@ -1,0 +1,90 @@
+<KleineStaedteGameConfiguration version="1">
+	<Description>Spielkonfiguration wo sofort mehrere mögliche Gebäude baubar sind.</Description>
+
+	<!-- Ressourcen -->
+	<Resource name="Holz" emoji="🪵" color="#762917"/>
+	<Resource name="Getreide" emoji="🌾" color="#f0bc06"/>
+	<Resource name="Ziegel" emoji="🧱" color="#e20c0b"/>
+	<Resource name="Glas" emoji="🪞" color="#97b9a1"/>
+	<Resource name="Stein" emoji="🪨" color="#d9c19e"/>
+
+	<!-- Gebäude -->
+	<Building name="Landhaus" emoji="🏠️" color="#a1c1a5">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="Glas"/>
+			<ResourceAt x="0" y="-1" resource="Getreide"/>
+			<ResourceAt x="-1" y="0" resource="Ziegel"/>
+		</Blueprint>
+		<Effects>
+			<PointsIfAnyEffect points="3" area="ROWANDCOLUMN" targetBuildings="Obstgarten"/>
+		</Effects>
+	</Building>
+	<Building name="Brunnen" emoji="⬡" color="#d5c8a8">
+		<Blueprint>
+			<ResourceAt x="1" y="0" resource="Stein"/>
+			<ResourceAt x="0" y="0" resource="Holz"/>
+		</Blueprint>
+		<Effects>
+			<PointsForEachEffect points="1" area="ADJACENT" targetBuildings="Landhaus"/>
+		</Effects>
+	</Building>
+	<Building name="Obstgarten" emoji="🛖" color="#e60210">
+		<Blueprint>
+			<ResourceAt x="0" y="1" resource="Getreide"/>
+			<ResourceAt x="0" y="0" resource="Stein"/>
+			<ResourceAt x="1" y="1" resource="Holz"/>
+			<ResourceAt x="1" y="0" resource="Getreide"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Bäckerei" emoji="🏪" color="#f5c010">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="Glas"/>
+			<ResourceAt x="0" y="-1" resource="Getreide"/>
+			<ResourceAt x="-1" y="0" resource="Ziegel"/>
+			<ResourceAt x="1" y="0" resource="Ziegel"/>
+		</Blueprint>
+		<Effects>
+			<PointsIfAnyEffect points="3" area="ADJACENT" targetBuildings="Obstgarten"/>
+		</Effects>
+	</Building>
+	<Building name="Kloster" emoji="⛪️" color="#f18200">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="Stein"/>
+			<ResourceAt x="0" y="-1" resource="Glas"/>
+			<ResourceAt x="-1" y="0" resource="Ziegel"/>
+			<ResourceAt x="-2" y="0" resource="Holz"/>
+		</Blueprint>
+		<Effects>
+			<PointsForEachEffect points="1" area="BOARDCORNERS" targetBuildings="Kloster"/>
+		</Effects>
+	</Building>
+	<Building name="Gasthaus" emoji="🏨" color="#7e9508">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="Stein"/>
+			<ResourceAt x="1" y="0" resource="Glas"/>
+			<ResourceAt x="-1" y="0" resource="Getreide"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+			<PointsForEachEffect points="-3" area="ROWANDCOLUMN" targetBuildings="Gasthaus"/>
+		</Effects>
+	</Building>
+
+	<!-- Anfangszustand der Spielbretter -->
+	<Board width="4" height="4">
+		<ResourceAt x="3" y="0" resource="Getreide"/>
+		<ResourceAt x="0" y="3" resource="Ziegel"/>
+		<ResourceAt x="0" y="2" resource="Glas"/>
+		<ResourceAt x="0" y="1" resource="Ziegel"/>
+		<ResourceAt x="0" y="0" resource="Holz"/>
+		<ResourceAt x="2" y="1" resource="Getreide"/>
+		<ResourceAt x="2" y="0" resource="Holz"/>
+		<ResourceAt x="3" y="3" resource="Stein"/>
+		<ResourceAt x="1" y="2" resource="Getreide"/>
+		<ResourceAt x="1" y="1" resource="Holz"/>
+		<ResourceAt x="1" y="0" resource="Stein"/>
+		<ResourceAt x="3" y="1" resource="Stein"/>
+	</Board>
+</KleineStaedteGameConfiguration>
