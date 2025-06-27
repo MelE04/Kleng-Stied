@@ -2,7 +2,6 @@
 
     <!-- global properties -->
     <property name="src.dir"     value="src"/>
-    <property name="test.dir"    value="${src.dir}/test"/>
     <property name="build.dir"   value="build"/>
     <property name="docs.dir"    value="doc"/>
     <property name="lib.dir"     value="lib"/>
@@ -69,19 +68,11 @@
         </javadoc>
     </target>
 
-    <!-- compile source code and test code -->
+    <!-- compile source code, includes Tests, excludes package-info -->
     <target name="build" depends="init-build">
         <javac srcdir="${src.dir}" destdir="${build.dir}" includeantruntime="false">
             <exclude name="**/package-info.java"/>
             <classpath refid="classpath"/>
-        </javac>
-        <javac srcdir="${test.dir}" destdir="${build.dir}" includeantruntime="false">
-            <classpath>
-                <pathelement location="${build.dir}"/>
-                <fileset dir="${lib.dir}">
-                    <include name="*.jar"/>
-                </fileset>
-            </classpath>
         </javac>
     </target>
 
