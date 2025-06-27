@@ -1,15 +1,14 @@
 package klengstied.util;
 
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Set;
-import java.util.HashSet;
-
 import kleinestaedte.preset.Position;
 
 import klengstied.game.Blueprint;
 import klengstied.game.Field;
 import klengstied.game.GameBoard;
+import klengstied.game.PlacementOption;
 
 /**
  * Class providing methods for finding occurrences of a blueprint pattern on a game board.
@@ -26,23 +25,19 @@ public class PatternMatching {
      *
      * @param board The game board to search on
      * @param blueprint The pattern to search for
-     * @return List of root points where the pattern matches
+     * @return HashMap of root points where the pattern matches
      */
-    public static List<Position> findPatterns(GameBoard board, Blueprint blueprint) {
-        Set<Position> matches = new HashSet<>();
-        Pair<Field[][], Position> blueprintPair = blueprint.toFieldArray();
-        Field[][] blueprintArray = blueprintPair.getFirst();
-        Position root = blueprintPair.getSecond();
+    public static HashMap<Position, List<PlacementOption>> findPatterns(GameBoard board, Blueprint blueprint) {
+        HashMap<Position, List<PlacementOption>> matches = new HashMap<>();
+        Blueprint clonedBlueprint = (Blueprint) blueprint.clone();
 
         for (int i = 0; i < 4; i++) {
-            Set<Position> foundMatches = findPatterns(board, blueprintArray, root);
-            matches.addAll(foundMatches);
-            blueprintPair = rotateBlueprintArray(blueprintPair);
-            blueprintArray = blueprintPair.getFirst();
-            root = blueprintPair.getSecond();
+            HashMap<Position, List<PlacementOption>> foundMatches = findPatterns(board, clonedBlueprint, i);
+            matches.putAll(foundMatches);
+            clonedBlueprint.rotate();
         }
 
-        return new ArrayList<>(matches);
+        return new HashMap<>(matches);
     }
 
     /**
@@ -50,16 +45,19 @@ public class PatternMatching {
      * Rotations of the pattern are not checked.
      *
      * @param board The game board to search on
-     * @param blueprintArray The pattern to search for
-     * @param root The root position of the pattern in the blueprint array
-     * @return Set of root points where the pattern matches
+     * @param blueprint The pattern to search for
+     * @param rotation The rotation of the pattern
+     * @return HashMap of root points where the pattern matches
      */
-    private static Set<Position> findPatterns(GameBoard board, Field[][] blueprintArray, Position root) {
-        Set<Position> matches = new HashSet<>();
-        int patternWidth = blueprintArray.length;
-        int patternHeight = blueprintArray[0].length;
+    private static HashMap<Position, List<PlacementOption>> findPatterns(GameBoard board, Blueprint blueprint, int rotation) {
+        HashMap<Position, List<PlacementOption>> matches = new HashMap<>();
+        int patternWidth = blueprint.getWidth();
+        int patternHeight = blueprint.getHeight();
         int boardWidth = board.getWidth();
         int boardHeight = board.getHeight();
+        Pair<Field[][], Position> blueprintPair = blueprint.toFieldArray();
+        Field[][] blueprintArray = blueprintPair.getFirst();
+        Position root = blueprintPair.getSecond();
 
         // Iterate through all possible starting positions on the board
         for (int x = 0; x <= boardWidth - patternWidth; x++) {
@@ -82,29 +80,16 @@ public class PatternMatching {
 
                 // If pattern matches, add the position to the matches list
                 if (matchesAtPosition) {
-                    matches.add(new Position(x + root.getX(), y + root.getY()));
+                    Position pos = new Position(x + root.getX(), y + root.getY());
+                    if (matches.containsKey(pos)) {
+                        matches.get(pos).add(new PlacementOption(blueprint, pos, rotation));
+                    } else {
+                        matches.put(pos, Arrays.asList(new PlacementOption(blueprint, pos, rotation)));
+                    }
                 }
             }
         }
 
         return matches;
-    }
-
-    /**
-     * Rotates the blueprint array by 90 degrees clockwise.
-     *
-     * @param array The blueprint array to rotate
-     * @return The rotated blueprint array and the new root position
-     */
-    private static Pair<Field[][], Position> rotateBlueprintArray(Pair<Field[][], Position> array) {
-        Field[][] rotated = new Field[array.getFirst()[0].length][array.getFirst().length];
-        for (int i = 0; i < array.getFirst().length; i++) {
-            for (int j = 0; j < array.getFirst()[i].length; j++) {
-                rotated[j][array.getFirst().length - 1 - i] = array.getFirst()[i][j];
-            }
-        }
-        Position root = array.getSecond();
-        Position rotatedRoot = new Position(root.getY(), array.getFirst().length - 1 - root.getX());
-        return new Pair<Field[][], Position>(rotated, rotatedRoot);
     }
 }

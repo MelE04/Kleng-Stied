@@ -109,9 +109,41 @@ public class Blueprint {
         return max.getY() - min.getY() + 1;
     }
 
+    /**
+     * Returns a string representation of the blueprint.
+     *
+     * @return a string representation of the blueprint
+     */
     @Override
     public String toString() {
         return "Blueprint{" + "requiredResources=" + requiredResources + '}';
+    }
+
+    /**
+     * Clones the blueprint.
+     *
+     * @return a clone of the blueprint
+     */
+    @Override
+    public Object clone() {
+        try {
+            return super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError();
+        }
+    }
+
+    /**
+     * Rotates the blueprint by 90 degrees clockwise.
+     */
+    public void rotate() {
+        List<ResourceAt> newResources = new ArrayList<>();
+        for (ResourceAt resourceAt : requiredResources) {
+            int x = resourceAt.getPosition().getX();
+            int y = resourceAt.getPosition().getY();
+            newResources.add(new ResourceAt(resourceAt.getResource(), new Position(y, -x)));
+        }
+        requiredResources = newResources;
     }
 
     /**
