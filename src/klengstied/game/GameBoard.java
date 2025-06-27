@@ -249,15 +249,22 @@ public class GameBoard {
         }
     }
     
-    public PlacementOption getPlacementOption(Building building, Position pos) {
+    public List <Position> getPlacementOption(Building building, Position pos) {
         Blueprint blueprint = building.getBlueprint();
 
         Map<Position, List<PlacementOption>> patternMatches = PatternMatching.findPatterns(this, blueprint);
         List<PlacementOption> options = patternMatches.get(pos);
 	
 	if (options != null && !options.isEmpty()) {
-	    return options.get(0);
-	}
+	    PlacementOption option = options.get(0);
+	    List <ResourceAt> reat = option.getBlueprint().getRequiredResources();
+	    List <Position> posli = new ArrayList<Position>();
+	    for (ResourceAt ra : reat) {
+	        Position p = ra.getPosition();
+	        posli.add(new Position(p.getX()+pos.getX(),p.getY()+pos.getY()));
+	    }
+	    return posli;
+	} 
 
 	return null;
     }
