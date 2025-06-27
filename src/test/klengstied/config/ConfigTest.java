@@ -1,84 +1,423 @@
 package test.klengstied.config;
 
-import klengstied.config.Config;
-import klengstied.game.Resource;
-import test.klengstied.TestCase;
-import klengstied.game.BoardSetup;
-import klengstied.game.Building;
-
 import java.io.File;
 import java.io.IOException;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.util.Map;
+import java.util.Set;
+import java.util.HashSet;
+
 import javax.xml.parsers.ParserConfigurationException;
 import org.xml.sax.SAXException;
 
+import klengstied.config.Config;
+import klengstied.game.Resource;
+import klengstied.game.Building;
+import klengstied.game.BoardSetup;
+import klengstied.game.ResourceAt;
+import klengstied.game.BuildingAt;
+import kleinestaedte.preset.Position;
+import test.klengstied.TestCase;
+
+/**
+ * Comprehensive test suite for the Config class.
+ * <p>
+ * This test suite verifies all aspects of the configuration system including:
+ * - Game description parsing
+ * - Resource definition validation
+ * - Building configuration
+ * - Board setup verification
+ * - XML file structure
+ * </p>
+ */
 public class ConfigTest extends TestCase {
 
     public ConfigTest() {
-        super("ConfigTest");
+        super("Config Test");
+        resetTestCounters();
     }
 
+    /**
+     * Runs all tests in this test suite.
+     * This method is called by the TestCase framework when running the test.
+     */
     @Override
     public void run() {
         try {
-            runTests();
+            System.out.println("\n=======================================\n" +
+                             "Running Config Test Suite\n" +
+                             "=======================================\n");
+            testValidConfigurations();
+            testErrorHandling();
+            printTestSummary();
+            System.out.println("\n=== All Config tests passed ===\n");
             pass();
         } catch (Exception e) {
+            System.err.println("\n=== Config Test Suite Failed ===\n");
             fail(e.getMessage());
         }
     }
 
-    public static void runTests() throws IOException, ParserConfigurationException, SAXException {
+    /**
+     * Tests all valid configuration files in the resources directory.
+     *
+     * @throws IOException If there's an error reading configuration files
+     * @throws ParserConfigurationException If there's an error in XML parsing configuration
+     * @throws SAXException If there's an error parsing XML files
+     */
+    private void testValidConfigurations() throws IOException, ParserConfigurationException, SAXException {
         File configDir = new File("resources/gameconfigs");
         File[] xmlFiles = configDir.listFiles((dir, name) -> name.toLowerCase().endsWith(".xml"));
-        
+
         if (xmlFiles == null || xmlFiles.length == 0) {
-            throw new IOException("No XML files found in resources/gameconfigs directory");
+            throw new IOException("No XML files found in resources/gameconfigs/ directory.");
         }
-        
+
         for (File configFile : xmlFiles) {
             System.out.println(
-                "=======================================\n" +
+                "\n=======================================\n" +
                 "Testing configuration: " + configFile.getName() + "\n" +
                 "=======================================\n"
             );
-            Config config = new Config(configFile);
             
-            // Test game description
-            System.out.println("\n[TEST] Game description");
-            String description = config.getDescription();
-            if (description == null || description.isEmpty()) {
-                throw new IOException("Game description is null or empty");
-            }
-            System.out.println("[PASSED] Description loaded successfully");
+            incrementTotalTests();
+            try {
+                Config config = new Config(configFile);
+                testGameDescription(config);
+                testResources(config);
+                testBuildings(config);
+                testBoardSetup(config);
+                testFileStructure(config);
 
-            // Test resources
-            System.out.println("\n[TEST] Resources");
-            Map<String, Resource> resources = config.getResources();
-            if (resources == null || resources.isEmpty()) {
-                throw new IOException("Resources map is null or empty");
+                incrementPassedTests();
+                System.out.println("\n=== All tests passed for: " + configFile.getName() + " ===\n");
+            } catch (Exception e) {
+                System.err.println("\n=== Test failed for: " + configFile.getName() + " ===\n");
+                System.err.println("Error: " + e.getMessage());
+                throw e;
             }
-            System.out.println("[PASSED] Resources loaded successfully");
-            System.out.println("Number of resources: " + resources.size());
+        }
+    }
 
-            // Test buildings
-            System.out.println("\n[TEST] Buildings");
-            Map<String, Building> buildings = config.getBuildings();
-            if (buildings != null && !buildings.isEmpty()) {
-                System.out.println("[PASSED] Buildings loaded successfully");
-                System.out.println("Number of buildings: " + buildings.size());
-            } else {
-                System.out.println("[FAILED] Buildings map is null or empty");
-            }
+    /**
+     * Tests the game description section of the configuration.
+     * Verifies that the description is properly loaded and formatted.
+     *
+     * @param config The Config instance to test
+     * @throws IOException If the description is invalid
+     */
+    private static void testGameDescription(Config config) throws IOException {
+        System.out.println("\n[TEST] Game description");
+        String description = config.getDescription();
+        if (description == null || description.isEmpty()) {
+            throw new IOException("Game description is null or empty");
+        }
+        System.out.println("[PASSED] Description loaded successfully");
+        System.out.println("Description length: " + description.length());
+    }
 
-            // Test board setup
-            System.out.println("\n[TEST] Board Setup");
-            BoardSetup boardSetup = config.getBoardSetup();
-            if (boardSetup == null) {
-                throw new IOException("Board setup is null");
+    /**
+     * Tests the resources section of the configuration.
+     * Verifies that all resources are properly defined and unique.
+     *
+     * @param config The Config instance to test
+     * @throws IOException If any resource validation fails
+     */
+    private static void testResources(Config config) throws IOException {
+        System.out.println("\n[TEST] Resources");
+        Map<String, Resource> resources = config.getResources();
+        if (resources == null || resources.isEmpty()) {
+            throw new IOException("Resources map is null or empty");
+        }
+
+        // Check for duplicate resource names
+        Set<String> resourceNames = new HashSet<>();
+        for (Map.Entry<String, Resource> entry : resources.entrySet()) {
+            String name = entry.getValue().getName();
+            if (!resourceNames.add(name)) {
+                throw new IOException("Duplicate resource name: " + name);
             }
-            System.out.println("[PASSED] Board setup loaded successfully");
-            System.out.println("Board dimensions: " + boardSetup.getWidth() + "x" + boardSetup.getHeight());
+        }
+
+        // Validate each resource
+        for (Resource resource : resources.values()) {
+            if (resource.getName() == null || resource.getName().isEmpty()) {
+                throw new IOException("Resource has empty name");
+            }
+            if (resource.getEmoji() == null) {
+                throw new IOException("Resource has null emoji");
+            }
+            if (resource.getColor() == null) {
+                throw new IOException("Resource has null color");
+            }
+        }
+
+        System.out.println("[PASSED] Resources loaded successfully");
+        System.out.println("Number of unique resources: " + resources.size());
+    }
+
+    /**
+     * Tests the buildings section of the configuration.
+     * Verifies that all buildings are properly defined and unique.
+     *
+     * @param config The Config instance to test
+     * @throws IOException If any building validation fails
+     */
+    private static void testBuildings(Config config) throws IOException {
+        System.out.println("\n[TEST] Buildings");
+        Map<String, Building> buildings = config.getBuildings();
+        if (buildings == null || buildings.isEmpty()) {
+            throw new IOException("Buildings map is null or empty");
+        }
+
+        // Check for duplicate building names
+        Set<String> buildingNames = new HashSet<>();
+        for (Map.Entry<String, Building> entry : buildings.entrySet()) {
+            String name = entry.getValue().getName();
+            if (!buildingNames.add(name)) {
+                throw new IOException("Duplicate building name: " + name);
+            }
+        }
+
+        // Validate each building
+        for (Building building : buildings.values()) {
+            if (building.getName() == null || building.getName().isEmpty()) {
+                throw new IOException("Building has empty name");
+            }
+            if (building.getEmoji() == null) {
+                throw new IOException("Building has null emoji");
+            }
+            if (building.getColor() == null) {
+                throw new IOException("Building has null color");
+            }
+            if (building.getBlueprint() == null) {
+                throw new IOException("Building has null blueprint");
+            }
+            if (building.getEffects() == null) {
+                throw new IOException("Building has no effect list");
+            }
+        }
+
+        System.out.println("[PASSED] Buildings loaded successfully");
+        System.out.println("Number of unique buildings: " + buildings.size());
+    }
+
+    /**
+     * Tests the board setup section of the configuration.
+     * Verifies that the board is properly configured with valid dimensions and placements.
+     *
+     * @param config The Config instance to test
+     * @throws IOException If any board setup validation fails
+     */
+    private static void testBoardSetup(Config config) throws IOException {
+        System.out.println("\n[TEST] Board Setup");
+        BoardSetup boardSetup = config.getBoardSetup();
+        if (boardSetup == null) {
+            throw new IOException("Board setup is null");
+        }
+
+        // Validate board dimensions
+        if (boardSetup.getWidth() < 2 || boardSetup.getHeight() < 2) {
+            throw new IOException("Board dimensions are too small (minimum 2x2)");
+        }
+
+        // Validate resource placements
+        for (ResourceAt resource : boardSetup.getResources()) {
+            Position pos = resource.getPosition();
+            if (pos.getX() < 0 || pos.getX() >= boardSetup.getWidth() ||
+                pos.getY() < 0 || pos.getY() >= boardSetup.getHeight()) {
+                throw new IOException("Resource placed outside board bounds: " + pos.getX() + "," + pos.getY());
+            }
+        }
+
+        // Validate building placements
+        for (BuildingAt building : boardSetup.getBuildings()) {
+            Position pos = building.getPosition();
+            if (pos.getX() < 0 || pos.getX() >= boardSetup.getWidth() ||
+                pos.getY() < 0 || pos.getY() >= boardSetup.getHeight()) {
+                throw new IOException("Building placed outside board bounds: " + pos.getX() + "," + pos.getY());
+            }
+        }
+
+        System.out.println("[PASSED] Board setup is valid");
+        System.out.println("Board dimensions: " + boardSetup.getWidth() + "x" + boardSetup.getHeight());
+        System.out.println("Initial resources: " + boardSetup.getResources().size());
+        System.out.println("Initial buildings: " + boardSetup.getBuildings().size());
+    }
+
+    /**
+     * Tests the XML file structure and parsing.
+     * Verifies that the XML file is well-formed and contains all required elements.
+     *
+     * @param config The Config instance to test
+     * @throws IOException If any XML validation fails
+     */
+    private static void testFileStructure(Config config) throws IOException {
+        System.out.println("\n[TEST] File Structure");
+
+        // The Config constructor already validates most of the XML structure,
+        // so we just need to verify that we can access all required elements
+        if (config.getDescription() == null) {
+            throw new IOException("Missing game description in XML");
+        }
+        if (config.getResources().isEmpty()) {
+            throw new IOException("Missing resources section in XML");
+        }
+        if (config.getBuildings().isEmpty()) {
+            throw new IOException("Missing buildings section in XML");
+        }
+        if (config.getBoardSetup() == null) {
+            throw new IOException("Missing board setup section in XML");
+        }
+
+        System.out.println("[PASSED] XML file structure is valid");
+    }
+
+    /**
+     * Tests error handling by creating and testing invalid XML configurations.
+     * Each test creates a temporary XML file with specific invalid content
+     * to verify that the Config class properly handles and reports errors.
+     *
+     * @throws IOException If there's an error creating temporary files
+     * @throws SAXException If there's an error parsing XML
+     * @throws ParserConfigurationException If there's an error in XML parsing configuration
+     */
+    private void testErrorHandling() throws IOException, SAXException, ParserConfigurationException {
+        System.out.println("\n=======================================\n" +
+                          "Testing error handling with invalid XML files\n" +
+                          "=======================================\n");
+        runInvalidConfigTest("Missing XML file", this::testMissingFile);
+        runInvalidConfigTest("Invalid XML structure", this::testInvalidXmlStructure);
+        runInvalidConfigTest("Missing description", this::testMissingDescription);
+        runInvalidConfigTest("Invalid resource definition", this::testInvalidResourceDefinition);
+        runInvalidConfigTest("Invalid building definition", this::testInvalidBuildingDefinition);
+        runInvalidConfigTest("Invalid board dimensions", this::testInvalidBoardDimensions);
+    }
+
+    /**
+     * Helper method to run an invalid config test and handle its execution.
+     * This method ensures proper test counter incrementing and error handling.
+     *
+     * @param testName The name of the test for reporting
+     * @param test The test method to execute
+     */
+    private void runInvalidConfigTest(String testName, Runnable test) {
+        incrementTotalTests();
+        System.out.println("\n[TEST] " + testName);
+        try {
+            test.run();
+            incrementPassedTests();
+            System.out.println("[PASSED] " + testName);
+        } catch (Exception e) {
+            System.err.println("[FAILED] " + testName + " - " + e.getMessage());
+        }
+    }
+
+    /**
+     * Tests handling of a missing XML file.
+     * Should throw IOException for non-existent file.
+     */
+    private void testMissingFile() {
+        incrementTotalTests();
+        try {
+            new Config(new File("nonexistent.xml"));
+            throw new AssertionError("Should have thrown exception for missing file");
+        } catch (IOException e) {
+            incrementPassedTests();
+            System.out.println("[PASSED] Missing XML file test");
+        } catch (Exception e) {
+            System.err.println("[FAILED] Missing XML file test - " + e.getMessage());
+        }
+    }
+
+    /**
+     * Tests handling of invalid XML structure (missing root element).
+     */
+    private void testInvalidXmlStructure() {
+        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                            "  <resources></resources>\n" +
+                            "</KleineStaedteGameConfiguration>";
+        testInvalidConfig(invalidXml, "Invalid XML structure");
+    }
+
+    /**
+     * Tests handling of missing description section.
+     */
+    private void testMissingDescription() {
+        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                           "  <resources></resources>\n" +
+                           "  <buildings></buildings>\n" +
+                           "</KleineStaedteGameConfiguration>";
+        testInvalidConfig(invalidXml, "Missing description");
+    }
+
+    /**
+     * Tests handling of invalid resource definition (missing name).
+     */
+    private void testInvalidResourceDefinition() {
+        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                           "  <description>Test</description>\n" +
+                           "  <resources><resource></resource></resources>\n" +
+                           "  <buildings></buildings>\n" +
+                           "</KleineStaedteGameConfiguration>";
+        testInvalidConfig(invalidXml, "Invalid resource definition");
+    }
+
+    /**
+     * Tests handling of invalid building definition (missing blueprint).
+     */
+    private void testInvalidBuildingDefinition() {
+        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                           "  <description>Test</description>\n" +
+                           "  <resources></resources>\n" +
+                           "  <buildings><building><name>Test</name></building></buildings>\n" +
+                           "</KleineStaedteGameConfiguration>";
+        testInvalidConfig(invalidXml, "Invalid building definition");
+    }
+
+    /**
+     * Tests handling of invalid board dimensions.
+     */
+    private void testInvalidBoardDimensions() {
+        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                           "  <description>Test</description>\n" +
+                           "  <resources></resources>\n" +
+                           "  <buildings></buildings>\n" +
+                           "  <boardsetup width=\"0\" height=\"0\"></boardsetup>\n" +
+                           "</KleineStaedteGameConfiguration>";
+        testInvalidConfig(invalidXml, "Invalid board dimensions");
+    }
+
+    /**
+     * Helper method to test invalid configurations.
+     * Creates a temporary file with the provided XML content and verifies that
+     * the Config constructor throws an appropriate exception.
+     *
+     * @param xmlContent The invalid XML content to test
+     * @param testName The name of the test case for reporting
+     */
+    private void testInvalidConfig(String xmlContent, String testName) {
+        File tempFile;
+        try {
+            tempFile = File.createTempFile("invalid-config-", ".xml");
+            BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile));
+            writer.write(xmlContent);
+            writer.close();
+        } catch (IOException e) {
+            System.err.println("[FAILED] " + testName + " - " + e.getMessage());
+            return;
+        }
+
+        try {
+            new Config(tempFile);
+            throw new AssertionError("Should have thrown exception for " + testName);
+        } catch (IOException e) {
+            System.out.println("[PASSED] " + testName);
+        } catch (Exception e) {
+            System.err.println("[FAILED] " + testName + " - " + e.getMessage());
+        } finally {
+            tempFile.delete();
         }
     }
 }

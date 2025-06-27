@@ -103,7 +103,7 @@
 
     <!-- run tests -->
     <target name="test" depends="build">
-        <java classname="test.klengstied.MetaTestSuite" fork="true">
+        <java classname="test.klengstied.MetaTestingSuite" fork="true">
             <classpath>
                 <pathelement location="${build.dir}"/>
                 <fileset dir="${lib.dir}">

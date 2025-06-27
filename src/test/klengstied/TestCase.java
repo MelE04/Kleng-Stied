@@ -8,13 +8,19 @@ package test.klengstied;
  * its specific testing logic.
  * </p>
  * <p>
+ * The class also maintains global test statistics across all test cases, including:
+ * - Total number of tests run
+ * - Number of tests passed
+ * - Number of tests failed
+ * </p>
+ * <p>
  * Usage example:
  * <pre>
  * public class MyTest extends TestCase {
  *     public MyTest() {
  *         super("My Test Name");
  *     }
- * 
+ *
  *     {@literal @}Override
  *     public void run() {
  *         try {
@@ -28,6 +34,10 @@ package test.klengstied;
  * </p>
  */
 public abstract class TestCase {
+
+    private static int totalTests = 0;
+    private static int passedTests = 0;
+
     /**
      * The name of this test case.
      * Used for identification and reporting.
@@ -48,14 +58,70 @@ public abstract class TestCase {
 
     /**
      * Creates a new test case with the given name.
-     * 
+     *
      * @param name The name of this test case
      */
     public TestCase(String name) {
         this.name = name;
         this.passed = false;
+        this.errorMessage = null;
     }
     
+    /**
+     * Resets the test counters to zero.
+     * This should be called at the start of a new test run.
+     */
+    protected void resetTestCounters() {
+        totalTests = 0;
+        passedTests = 0;
+    }
+
+    /**
+     * Gets the total number of tests run.
+     * This is a static counter that tracks all tests across all test cases.
+     *
+     * @return The total number of tests run
+     */
+    protected int getTotalTests() {
+        return totalTests;
+    }
+
+    /**
+     * Gets the number of tests that have passed.
+     * This is a static counter that tracks passed tests across all test cases.
+     *
+     * @return The number of tests that have passed
+     */
+    protected int getPassedTests() {
+        return passedTests;
+    }
+
+    /**
+     * Increments the total number of tests run.
+     * This should be called at the start of each test case.
+     */
+    protected void incrementTotalTests() {
+        totalTests++;
+    }
+
+    /**
+     * Increments the number of passed tests.
+     * This should be called when a test case passes.
+     */
+    protected void incrementPassedTests() {
+        passedTests++;
+    }
+
+    /**
+     * Prints a summary of all tests run.
+     */
+    protected void printTestSummary() {
+        System.out.println("\nTest Summary:");
+        System.out.println("Total tests: " + totalTests);
+        System.out.println("Passed tests: " + passedTests);
+        System.out.println("Failed tests: " + (totalTests - passedTests));
+    }
+
     /**
      * Executes the test logic.
      * This method must be implemented by concrete test classes to perform their specific testing.
@@ -85,7 +151,7 @@ public abstract class TestCase {
 
     /**
      * Checks if this test has passed.
-     * 
+     *
      * @return true if the test passed, false otherwise
      */
     public boolean isPassed() {
@@ -94,7 +160,7 @@ public abstract class TestCase {
 
     /**
      * Gets the name of this test case.
-     * 
+     *
      * @return The name of this test case
      */
     public String getName() {
@@ -104,7 +170,7 @@ public abstract class TestCase {
     /**
      * Gets the error message if this test failed.
      * Returns null if the test passed.
-     * 
+     *
      * @return The error message explaining why the test failed, or null if the test passed
      */
     public String getErrorMessage() {
