@@ -39,7 +39,13 @@ public class RandomAI extends EPlayer {
             int randomBuiNum = rand.nextInt(two.length);
             PlacementOption buil = two[randomBuiNum];
             if(hamPlay){
-                Move moveMade = new Move(hammerRes.getName(), randomResPos, )
+                Move moveMade = new Move(hammerRes.getName(), randomResPos, );
+                update(moveMade);
+                return moveMade;
+            } else {
+                Move movemade = new Move();
+                update(moveMade);
+                return makeMove;
             }
 
         }
