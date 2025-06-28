@@ -104,16 +104,15 @@ public class GameBoard {
 
     /**
      * Places a building at a specified location after removing matching resources.
-     * 
+     *
      * @param x The x-coordinate (anchor)
      * @param y The y-coordinate (anchor)
      * @param building The building to place
-     * @param pattern The pattern to match and consume
-     * 
-     * @throws IllegalStateException if pattern cannot be placed here
+     * @param resources The positions of resources to remove (already matched externally)
+     *
+     * @throws IllegalStateException if the anchor cell is not empty or if a resource position is invalid
      */
-    // TODO: Sehr wonky, viele Annahmen über Datentypen
-    public void placeBuilding(int x, int y, Building building, Blueprint pattern) {
+    public void placeBuilding(int x, int y, Building building, ImmutableList<Position> resources) {
         if (!isInside(x, y)) {
             throw new IllegalArgumentException("Position is outside the board.");
         }
@@ -121,31 +120,22 @@ public class GameBoard {
             throw new IllegalStateException("Target cell is not empty.");
         }
 
-        // Check if pattern matching finds a match starting at (x, y).
-        Map<Position, List<PlacementOption>> matchMap = PatternMatching.findPatterns(this, pattern);
-        List<Position> matching = new ArrayList<>(matchMap.keySet());
-        boolean match = false;
-
-        List<ResourceAt> matchToRemove = new ArrayList<>();
-
-        for (Position p : matching) {
-            if (p.getX() == x && p.getY() == y) {
-                match = true;
-                matchToRemove = pattern.getRequiredResources();
-                break;
+        // Validate resource positions
+        for (Position pos : resources) {
+            if (!isInside(pos.getX(), pos.getY())) {
+                throw new IllegalStateException("Resource position " + pos + " is outside the board.");
+            }
+            if (grid[pos.getX()][pos.getY()].getResource() == null) {
+                throw new IllegalStateException("No resource at position " + pos + " to remove.");
             }
         }
 
-        if (!match) {
-            throw new IllegalStateException("Pattern does not match at this location.");
+        // Remove resources
+        for (Position pos : resources) {
+            grid[pos.getX()][pos.getY()].setResource(null);
         }
 
-        // Remove matching resources
-        for (ResourceAt r : matchToRemove) {
-            grid[r.getPosition().getX()][r.getPosition().getY()].setResource(null);
-        }
-
-        // Finally, place the building
+        // Place building
         grid[x][y].setBuilding(building);
     }
 
@@ -169,6 +159,55 @@ public class GameBoard {
      */
     private boolean isInside(int x, int y) {
         return x >= 0 && y >= 0 && x < width && y < height;
+    }
+    
+    /**
+     * Executes a full player move on this game board.
+     *
+     * <p>
+     * A move consists of two phases:
+     * <ol>
+     *   <li><strong>Phase 1</strong> – placing a single resource selected by the hammer.</li>
+     *   <li><strong>Phase 2</strong> – optionally placing a building and consuming matched resources.</li>
+     * </ol>
+     * 
+     * The actual validation and effect logic is delegated to
+     * {@link #placeResource(int, int, Resource)} and
+     * {@link #placeBuilding(int, int, Building, ImmutableList)}.
+     *
+     * @param move The move object submitted by the player.
+     * @throws IllegalArgumentException or IllegalStateException if the move is invalid.
+     */
+    public void makeMove(Move move) {
+
+        // ---------- Phase 1: Place resource ----------
+        Position resPos = move.getPhaseOneResourcePlacementPosition();
+        String resName = move.getHammerSelectedResource();
+
+        if (resPos == null || resName == null) {
+            throw new IllegalArgumentException("Phase 1 data is missing in the move.");
+        }
+
+        // Create Resource instance from string (adjust if using a factory)
+        Resource resource = Resource.of(resName);  // or new Resource(resName), depending on your implementation
+        placeResource(resPos.getX(), resPos.getY(), resource);
+
+
+        // ---------- Phase 2: Place building (optional) ----------
+        String buildingName = move.getPhaseTwoBuilding();
+        Position buildingPos = move.getPhaseTwoBuildingPosition();
+        ImmutableList<Position> usedRes = move.getPhaseTwoUsedResources();
+
+        // Only proceed if Phase 2 was actually triggered
+        if (buildingName != null && buildingPos != null) {
+            if (usedRes == null || usedRes.isEmpty()) {
+                throw new IllegalArgumentException("Used resources must be provided for Phase 2.");
+            }
+
+            // Create Building instance from string (adjust if using a factory)
+            Building building = Building.of(buildingName);  // or new Building(buildingName)
+            placeBuilding(buildingPos.getX(), buildingPos.getY(), building, usedRes);
+        }
     }
 
 
@@ -194,20 +233,24 @@ public class GameBoard {
     }
 
     /**
-     * Determines all possible building moves for phase 2:
+     * Determines all possible building moves for phase 2:
      * placing a new building by matching blueprints against the board.
-     * 
+     *
      * @param blueprints List of available blueprints.
-     * @return List of possible building moves. Each move includes a Blueprint and its anchor point.
+     * @return Map that links each possible Building to all of its valid PlacementOptions.
      */
-    // TODO: Sehr viele Annahmen again...
-    public List<PlacementOption> validMoves2(List<Blueprint> blueprints) {
-        List<PlacementOption> moves = new ArrayList<>();
+    public Map<Building, List<PlacementOption>> validMoves2(List<Blueprint> blueprints) {
+        Map<Building, List<PlacementOption>> moves = new HashMap<>();
+
         for (Blueprint bp : blueprints) {
+            Building building = new Building(bp); 
             Map<Position, List<PlacementOption>> matchMap = PatternMatching.findPatterns(this, bp);
-            List<Position> matching = new ArrayList<>(matchMap.keySet());
-            for (Position p : matching) {
-                moves.add(new PlacementOption(bp, p)); // PlacementOption holds a Blueprint and a Point
+            List<PlacementOption> placements = new ArrayList<>();
+            for (Position anchor : matchMap.keySet()) {
+                placements.add(new PlacementOption(bp, anchor));
+            }
+            if (!placements.isEmpty()) {
+                moves.put(building, placements);
             }
         }
         return moves;
