@@ -12,7 +12,7 @@ public abstract class EPlayer implements Player {
     private int playerId;
     private int numPlayers;
     private int score;
-    private GameBoard[] allBoards;
+    public GameBoard[] allBoards;
 
 
     public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name){
@@ -31,7 +31,6 @@ public abstract class EPlayer implements Player {
         this.numPlayers = numplayers;
         this.playerId = playerid;
         Config parser = new Config(gameConfigurationXML);
-
     }
 
 
