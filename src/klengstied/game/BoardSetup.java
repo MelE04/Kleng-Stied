@@ -78,13 +78,4 @@ public class BoardSetup {
     public List<ResourceAt> getResources() {
         return resources;
     }
-
-    /**
-     * Gets a combined list of all placed objects (buildings and resources) on the board.
-     *
-     * @return Combined list of all placements on the board
-     */
-    public List<Placement> getPlacements() {
-        return Stream.concat(buildings.stream(), resources.stream()).collect(Collectors.toList());
-    }
 }

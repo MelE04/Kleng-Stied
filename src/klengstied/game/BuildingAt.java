@@ -5,9 +5,8 @@ import kleinestaedte.preset.Position;
 /**
  * Represents a building placed at a specific position in the game.
  * This class extends the basic Building functionality by adding positional information.
- * Implements the Placement interface to provide position-related functionality.
  */
-public class BuildingAt implements Placement {
+public class BuildingAt {
 
     /**
      * The building that is placed at a specific position.
@@ -43,7 +42,6 @@ public class BuildingAt implements Placement {
      *
      * @return The position point
      */
-    @Override
     public Position getPosition() {
         return position;
     }

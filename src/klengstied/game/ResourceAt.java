@@ -5,9 +5,8 @@ import kleinestaedte.preset.Position;
 /**
  * Represents a resource placed at a specific position in the game.
  * This class extends the basic Resource functionality by adding positional information.
- * Implements the Placement interface to provide position-related functionality.
  */
-public class ResourceAt implements Placement {
+public class ResourceAt {
 
     /**
      * The resource that is placed at a specific position.
@@ -43,7 +42,6 @@ public class ResourceAt implements Placement {
      *
      * @return The position point
      */
-    @Override
     public Position getPosition() {
         return position;
     }
