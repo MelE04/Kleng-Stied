@@ -1,6 +1,7 @@
 package klengstied;
 
 import java.util.Arrays;
+import java.util.List;
 import java.io.IOException;
 import javax.xml.parsers.ParserConfigurationException;
 import org.xml.sax.SAXException;
@@ -29,34 +30,37 @@ public class Main {
 			Arrays.asList()
 		);
 
-		Config config = null;
+		Config gameConfig = null;
 		try {
-			config = new Config(settings.gameConfigurationFile);
+			gameConfig = new Config(settings.gameConfigurationFile);
 		} catch (InvalidConfigException | ParserConfigurationException | SAXException | IOException e) {
 			Logger.error(e);
 			System.exit(1);
 		}
 
-		int nPlayers = settings.playerTypes.size();
+		int playerCount = settings.playerTypes.size();
 
-		GameBoard[] boards = new GameBoard[nPlayers];
-		Player[] players = new Player[nPlayers];
+		GameBoard[] boards = new GameBoard[playerCount];
+		Player[] players = new Player[playerCount];
 
-		BoardSetup boardSetup = config.getBoardSetup();
+		BoardSetup boardSetup = gameConfig.getBoardSetup();
 
-		for (int i = 0 ; i < nPlayers; i++) {
+		// Initialize boards before players so that all boards are available for the players
+		for (int i = 0 ; i < playerCount ; i++) {
 			boards[i] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
 			boards[i].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
+		}
 
+		for (int i = 0 ; i < playerCount ; i++) {
 			switch (settings.playerTypes.get(i)) {
 				case PlayerType.HUMAN:
-					// TODO new HumanPlayer
+					// TODO: players[i] = new HumanPlayer(boards);
 					break;
 				case PlayerType.RANDOM_AI:
-					// TODO new RandomAIPlayer
+					// TODO: players[i] = new RandomAIPlayer(boards);
 					break;
 				case PlayerType.CHEATING_AI:
-					// TODO new CheatingAIPlayer
+					// TODO: players[i] = new CheatingAIPlayer(boards);
 					break;
 				case PlayerType.ADVANCED_AI:
 					Logger.error("Advanced AI player type not supported");
@@ -72,10 +76,11 @@ public class Main {
 			}
 		}
 
+		GUI gui = null;
 		if ( settings.showGUI || settings.playerTypes.contains(PlayerType.HUMAN) ) {
-			GUI gui = new GUI(
-				config.getResources().values().toArray(new Resource[0]),
-				config.getBuildings().values().toArray(new Building[0]),
+			gui = new GUI(
+				gameConfig.getResources().values().toArray(new Resource[0]), // TODO: Is this really the way to do this?
+				gameConfig.getBuildings().values().toArray(new Building[0]),
 				boards,
 				players
 			);
@@ -87,7 +92,7 @@ public class Main {
 		do {
 			// Game loop
 
-			currentPlayerWithHammer = (currentPlayerWithHammer + 1) % nPlayers;
+			currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
 		} while (!gameFinished);
 
 		ImmutableList<Integer> scores = null;
