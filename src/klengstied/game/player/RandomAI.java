@@ -14,8 +14,10 @@ public class RandomAI extends EPlayer {
     private Resource hammerRes;
     private Building[] bui;
 
-    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res, Resource hammerRes, EPlayer[] players){
-
+    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res, Resource hammerRes){
+        super(gameConfigurationXML, numplayers, playerid, allBoards, name);
+        this.res = res;
+        this.hammerRes = hammerRes;
     }
 
     public Move request(){
@@ -65,8 +67,10 @@ public class RandomAI extends EPlayer {
 
 
     private void update(Move moveMade){
+        allBoards[playerid].makeMove(moveMade);
         for(int i = 0; i < players.length; i++){
-            players[i].allBoards[playerid].update(moveMade);
+            if(i != playerid) players[i].allBoards[playerid].update(moveMade);
         }
+        return moveMade;
     }
 }

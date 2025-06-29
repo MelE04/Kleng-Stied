@@ -13,12 +13,17 @@ public abstract class EPlayer implements Player {
     private int numPlayers;
     private int score;
     public GameBoard[] allBoards;
+    public EPlayer[] players;
 
 
     public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name){
         this.allBoards = allBoards;
         this.name = name;
         init(gameConfigurationXML, numPlayers, playerid);
+    }
+
+    public void getPlayers(EPlayer[] players){
+        this.players = players;
     }
 
     @Override
@@ -28,6 +33,7 @@ public abstract class EPlayer implements Player {
 
     @Override
     public void init(Reader gameConfigurationXML, int numplayers, int playerid) throws Exception{
+        if(numplayers < 1 || playerid > numplayers) throw new Exception("Invalid initialisation!");
         this.numPlayers = numplayers;
         this.playerId = playerid;
         Config parser = new Config(gameConfigurationXML);
