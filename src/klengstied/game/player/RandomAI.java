@@ -14,12 +14,26 @@ public class RandomAI extends EPlayer {
     private Resource hammerRes;
     private Building[] bui;
 
+        /**
+     * constructor 
+     * @param gameConfigurationXML the game config
+     * @param numplayers number of players
+     * @param playerid ID of this player
+     * @param allBoards start setup of each board sorted by playerIDs
+     * @param name Playername
+     * @param res all resources
+     * @param hammerRes the resource picked by the hammer player
+     */
     public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res, Resource hammerRes){
         super(gameConfigurationXML, numplayers, playerid, allBoards, name);
         this.res = res;
         this.hammerRes = hammerRes;
     }
 
+    /**
+     * requests player to make move
+     * @return random legal move
+     */
     public Move request(){
         //Resource
         List<Position> emptyFields = allBoards[playerid].validMoves1();
@@ -42,31 +56,40 @@ public class RandomAI extends EPlayer {
             PlacementOption buil = two[randomBuiNum];
             if(hamPlay){
                 Move moveMade = new Move(hammerRes.getName(), randomResPos, );
-                update(moveMade);
+                updateOthers(moveMade);
                 return moveMade;
             } else {
                 Move movemade = new Move();
-                update(moveMade);
+                updateOthers(moveMade);
                 return makeMove;
             }
 
         }
     }
 
+    /**
+     * help method
+     * @param hamPlay whether the player has the hammer
+     * @param ramdomResPos picked position for the resource
+     * @return move made
+     */
     private Move noBuilding(boolean hamPlay, Position randomResPos){
         if(hamPlay){
             Move moveMade = new Move(hammerRes.getName(), randomResPos);
-            update(moveMade);
+            updateOthers(moveMade);
             return moveMade;
         } else {
             Move moveMade = new Move(randomResPos);
-            update(moveMade);
+            updateOthers(moveMade);
             return moveMade;
         }
     }
 
-
-    private void update(Move moveMade){
+    /**
+     * updates the other players
+     * @param moveMade the move made by that player
+     */
+    private void updateOthers(Move moveMade){
         allBoards[playerid].makeMove(moveMade);
         for(int i = 0; i < players.length; i++){
             if(i != playerid) players[i].allBoards[playerid].update(moveMade);

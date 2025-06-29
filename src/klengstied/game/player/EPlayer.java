@@ -16,21 +16,43 @@ public abstract class EPlayer implements Player {
     public EPlayer[] players;
 
 
+    /**
+     * constructor
+     * @param gameConfigurationXML the game config
+     * @param numplayers how many players are playing
+     * @param playerid ID of the player
+     * @param allBoards the start setup each board has
+     * @param name Playername
+     */
     public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name){
         this.allBoards = allBoards;
         this.name = name;
         init(gameConfigurationXML, numPlayers, playerid);
     }
 
-    public void getPlayers(EPlayer[] players){
+    /**
+     * passes on all players
+     * @param players array with all players sorted by playerID
+     */
+    public void setPlayers(EPlayer[] players){
         this.players = players;
     }
 
+    /**
+     * returns name
+     * @return Player name
+     */
     @Override
     public String getName() throws Exception{
         return name;
     }
 
+    /**
+     * initialiser, throws Exception if invalid initialisation
+     * @param gameConfigurationXML the game config
+     * @param numplayers Number of players
+     * @param playerid the player id
+     */
     @Override
     public void init(Reader gameConfigurationXML, int numplayers, int playerid) throws Exception{
         if(numplayers < 1 || playerid > numplayers) throw new Exception("Invalid initialisation!");
@@ -39,17 +61,32 @@ public abstract class EPlayer implements Player {
         Config parser = new Config(gameConfigurationXML);
     }
 
-
+    /**
+     * requests Move from player
+     * @return Move made
+     */
     public abstract Move request();
 
+    /**
+     * updates the move made by the current player on the board saved by this player
+     * @param opponentMove move made by opponent
+     */
     public void update(Move opponentMove) throws Exception {
         allBoards[getCurrentPlayer].makeMove(opponentMove);
     }
 
+    /**
+     * returns Score
+     * @param Score
+     */
     public int getScore() throws Exception{
         return allBoards[playerId].calculatePointsForPlayer();
     }
 
+    /**
+     * verifies game: checks whether all saved scores match the scores passed to it, throws Exception if not
+     * @param scores the scores to compare
+     */
     public void verifyGame(ImmutableList<Integer> scores) throws Exception{
         for(int i = 0; i<allBoards.length; i++){
             int givenScore = scores.get(i);

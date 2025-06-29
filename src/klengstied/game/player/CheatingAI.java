@@ -8,11 +8,23 @@ import java.io.Reader;
 
 
 public class CheatingAI extends RandomAI {
-
+    /**
+     * constructor 
+     * @param gameConfigurationXML the game config
+     * @param numplayers number of players
+     * @param playerid ID of this player
+     * @param allBoards start setup of each board sorted by playerIDs
+     * @param name Playername
+     * @param gui the gui
+     */
     public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res, Resource hammerRes){
         super(gameConfigurationXML, numplayers, playerid, allBoards, name, res, hammerRes);
     }
 
+    /**
+     * requests player to make a move, with 80% chance the move is random and legal, with 20% chance the move is random and might be illegal
+     * @return the move made
+     */
     public Move request(){
         int r = rand.nextInt(5);
         if(r<4) return super.request();
@@ -24,7 +36,11 @@ public class CheatingAI extends RandomAI {
         int rx = rand.nextInt(allBoards.getGrid().length);
         int ry = rand.nextInt(allBoards.getGrid().length);
         Position p = new Position(rx,ry);
-        if(hamPlay) return Move(hammerRes, p);
-        return Move(p);
+        if(hamPlay){
+            super.updateOthers(new Move(hammerRes, p));
+            return new Move(hammerRes, p);
+        }
+        super.updateOthers(new Move(p));
+        return new Move(p);
     }
 }
