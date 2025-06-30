@@ -45,7 +45,12 @@ public class GUI implements PlayerGUIAccess {
     public Building selectedBui = null;
     public Position selectedBuiPos = null;
     private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+<<<<<<< HEAD
     public int player;
+=======
+    private int getCurrentPlayer;
+    private int getHammerPlayer;
+>>>>>>> 9589dd5 (added boxes to show hammer and current player)
 
     protected Object sync = new Object();
     private GGroup group;
@@ -80,7 +85,7 @@ public class GUI implements PlayerGUIAccess {
         //Spielbretter
         GUIBoards = new GUIBoard[boards.length];
         for(int i = 0; i < boards.length; i++){
-            GUIBoards[i] = new GUIBoard(boards[i], (int)(0.2*screen.height),i, this);
+            GUIBoards[i] = new GUIBoard(boards[i], (int)(0.2*screen.height), i, this);
             group.addChild(GUIBoards[i]);
         }
         switch(boards.length) {
@@ -134,7 +139,7 @@ public class GUI implements PlayerGUIAccess {
      * @param boardNr the number of the board the field was clicked on
      */
     public synchronized void FieldClicked(Position pos, int boardNr){
-        if(pickedRes!=null && boardNr == getCurrentPlayer){                     //woher weiß ich den aktuellen Spieler?
+        if(pickedRes!=null && boardNr == getCurrentPlayer){                  
             selectedRes = pickedRes;
             selectedResPos = pos;
             player = boardNr;
@@ -166,7 +171,7 @@ public class GUI implements PlayerGUIAccess {
         synchronized(sync){
             sync.wait();
         }
-        if(getCurrentPlayer == getHammerPlayer){                        //Woher welcher Spieler hammer hat?
+        if(getCurrentPlayer == getHammerPlayer){        
             if(selectedBui != null) {
                 List<Position> positions = boards[getCurrentPlayer].getPlacementOption(selectedBui, selectedBuiPos);
                 if(positions!= null) return new Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, positions); 
@@ -180,5 +185,53 @@ public class GUI implements PlayerGUIAccess {
                 return new Move(selectedResPos);
         }
         return new Move(selectedResPos);
+    }
+
+    public void updateCurrentPlayer(int playerid){
+        this.getCurrentPlayer = playerid;
+        GRect curPla = new GRect(0f, 0f, (float)(screen.height*0.22), (float)(screen.height*0.22), true);
+        curPla.setOpacity(1);
+        curPla.setStroke(new Color(220,25,47), (float)(screen.width*0.3));
+        if(getCurrentPlayer == 1) curPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
+        else{
+            switch (boards.length){
+                case 1:
+                    curPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
+                    break;
+                case 2:
+                    curPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                case 3:
+                    if(getCurrentPlayer == 2) curPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                    else curPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                case 4:
+                    if(getCurrentPlayer == 2) curPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                    else if(getCurrentPlayer == 3) curPla.setPosition((float)(-screen.width*0.5+screen.width*0.21),0f);
+                    else curPla.setPosition(0f,(float)(screen.width*0.5-screen.width*0.21));
+            }
+        }
+    }
+
+    public void updateHammerPlayer(int playerid){
+        this.getHammerPlayer = playerid;
+        GRect hamPla = new GRect(0f, 0f, (float)(screen.height*0.21), (float)(screen.height*0.21), true);
+        hamPla.setOpacity(1);
+        hamPlay.setStroke(new Color(21,171,225), (float)(screen.width*0.3));
+        if(getHammerPlayer == 1) hamPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
+        else{
+            switch (boards.length){
+                case 1:
+                    hamPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
+                    break;
+                case 2:
+                    hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                case 3:
+                    if(getCurrentPlayer == 2) hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                    else hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                case 4:
+                    if(getCurrentPlayer == 2) hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                    else if(getCurrentPlayer == 3) hamPla.setPosition((float)(-screen.width*0.5+screen.width*0.21),0f);
+                    else hamPla.setPosition(0f,(float)(screen.width*0.5-screen.width*0.21));
+            }
+        }
     }
 }
