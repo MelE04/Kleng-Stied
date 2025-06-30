@@ -6,6 +6,7 @@ import klengstied.game.Building;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
 import klengstied.game.gui.GUIBoard;
+import klengstied.game.players.*;
 import sag.*;
 import sag.elements.GText;
 import sag.elements.GTextBlock;
@@ -45,12 +46,10 @@ public class GUI implements PlayerGUIAccess {
     public Building selectedBui = null;
     public Position selectedBuiPos = null;
     private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-<<<<<<< HEAD
-    public int player;
-=======
+
     private int getCurrentPlayer;
     private int getHammerPlayer;
->>>>>>> 9589dd5 (added boxes to show hammer and current player)
+    private EPlayer[] players;
 
     protected Object sync = new Object();
     private GGroup group;
@@ -65,6 +64,7 @@ public class GUI implements PlayerGUIAccess {
         this.resources = res;
         this.buildings = buil;
         this.boards = boards;
+        this.players = players;
 
         resCards = new GUIResourceCard[res.length];
         buiCards = new GUIBuildingCard[buil.length];
@@ -189,6 +189,9 @@ public class GUI implements PlayerGUIAccess {
 
     public void updateCurrentPlayer(int playerid){
         this.getCurrentPlayer = playerid;
+        for(EPlayer p: players){
+            p.setCurrentPlayer(playerid);
+        }
         GRect curPla = new GRect(0f, 0f, (float)(screen.height*0.22), (float)(screen.height*0.22), true);
         curPla.setOpacity(1);
         curPla.setStroke(new Color(220,25,47), (float)(screen.width*0.3));
@@ -218,7 +221,7 @@ public class GUI implements PlayerGUIAccess {
         }
         GRect hamPla = new GRect(0f, 0f, (float)(screen.height*0.21), (float)(screen.height*0.21), true);
         hamPla.setOpacity(1);
-        hamPlay.setStroke(new Color(21,171,225), (float)(screen.width*0.3));
+        hamPla.setStroke(new Color(21,171,225), (float)(screen.width*0.3));
         if(getHammerPlayer == 1) hamPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
         else{
             switch (boards.length){

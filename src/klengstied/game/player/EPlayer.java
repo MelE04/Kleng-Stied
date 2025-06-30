@@ -2,6 +2,7 @@ package klengstied.game.players;
 
 import kleinestaedte.preset.*;
 import klengstied.game.GameBoard;
+import klengstied.config.Config;
 
 
 import java.util.List;
@@ -9,12 +10,13 @@ import java.io.Reader;
 
 public abstract class EPlayer implements Player {
     private final String name;
-    private int playerId;
+    public int playerid;
     private int numPlayers;
     private int score;
     public GameBoard[] allBoards;
     public EPlayer[] players;
     protected int getHammerPlayer = 0;
+    protected int getCurrentPlayer = 0;
 
 
     /**
@@ -48,6 +50,14 @@ public abstract class EPlayer implements Player {
     }
 
     /**
+     * sets current player
+     * @param idCurPlayer id of the current player
+     */
+    public void setCurrentPlayer(int idCurPlayer){
+        this.getCurrentPlayer = idCurPlayer;
+    }
+
+    /**
      * returns name
      * @return Player name
      */
@@ -66,7 +76,7 @@ public abstract class EPlayer implements Player {
     public void init(Reader gameConfigurationXML, int numplayers, int playerid) throws Exception{
         if(numplayers < 1 || playerid > numplayers) throw new Exception("Invalid initialisation!");
         this.numPlayers = numplayers;
-        this.playerId = playerid;
+        this.playerid = playerid;
         Config parser = new Config(gameConfigurationXML);
     }
 
@@ -89,7 +99,7 @@ public abstract class EPlayer implements Player {
      * @param Score
      */
     public int getScore() throws Exception{
-        return allBoards[playerId].calculatePointsForPlayer();
+        return allBoards[playerid].calculatePointsForPlayer();
     }
 
     /**

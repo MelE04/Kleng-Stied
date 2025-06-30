@@ -3,16 +3,24 @@ package klengstied.game.players;
 import kleinestaedte.preset.*;
 import klengstied.game.gui.GUI;
 import klengstied.game.GameBoard;
+import klengstied.game.Resource;
+import klengstied.game.Building;
+import klengstied.game.PlacementOption;
+import klengstied.game.Blueprint;
+import klengstied.game.ResourceAt;
 
 import java.io.Reader;
 import java.util.Random;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.List;
 
 
 public class RandomAI extends EPlayer {
-    private Resource[] res;
-    private Random rand = new Random();
-    private Resource hammerRes;
-    private Building[] bui;
+    public Resource[] res;
+    public Random rand = new Random();
+    public Resource hammerRes;
+    public Building[] bui;
 
     /**
      * constructor 
@@ -42,28 +50,28 @@ public class RandomAI extends EPlayer {
             int randomRes = rand.nextInt(res.length);
             hammerRes = res[randomRes];
         }
-        int randResPos = rand.nextInt(emptyFields.length);
-        Position randomResPos = emptyFields.get(randomResPos);
+        int randResPos = rand.nextInt(emptyFields.size());
+        Position randomResPos = emptyFields.get(randResPos);
 
         //Building
         int r = rand.nextInt(1);
         if(r == 0){
-            return noBuilding();
+            return noBuilding(hamPlay, randomResPos);
         } else {
-            Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2;
-            if(two.length == 0) return noBuilding(hamPlay, randomResPos);
+            Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2();
+            if(two.isEmpty()) return noBuilding(hamPlay, randomResPos);
             List<Building> buildings = new ArrayList<>(two.keySet());
             Building randomBui = buildings.get(rand.nextInt(buildings.size()));
-            List<PlacementOption> option = two.get(randomBuiNum);
+            List<PlacementOption> option = two.get(randomBui);
             PlacementOption pickedPlacementBui = option.get(rand.nextInt(option.size()));
             if(hamPlay){
-                Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui, pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
+                Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
                 updateOthers(moveMade);
                 return moveMade;
             } else {
-                Move movemade = new Move(randomResPos, randomBui, pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
+                Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
                 updateOthers(moveMade);
-                return makeMove;
+                return moveMade;
             }
 
         }
@@ -80,9 +88,10 @@ public class RandomAI extends EPlayer {
         Blueprint bluepr = placement.getBlueprint();
         List<Position> end = new ArrayList<>();
 
-        for(Position p: bluepr){
-            int x = p.x;
-            int y = p.y;
+        for(ResourceAt ra: bluepr.getRequiredResources()){
+            Position p = ra.getPosition(); 
+            int x = p.getX();
+            int y = p.getY();
             int rx = 0;
             int ry = 0;
             switch(rotation){
@@ -130,10 +139,10 @@ public class RandomAI extends EPlayer {
      * updates the other players
      * @param moveMade the move made by that player
      */
-    private void updateOthers(Move moveMade){
+    protected Move updateOthers(Move moveMade){
         allBoards[playerid].makeMove(moveMade);
         for(int i = 0; i < players.length; i++){
-            if(i != playerid) players[i].allBoards[playerid].update(moveMade);
+            if(i != playerid) players[i].update(moveMade);
         }
         return moveMade;
     }
