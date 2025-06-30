@@ -61,7 +61,7 @@ public class GUI implements PlayerGUIAccess {
      * @param buil Buildings
      * @param boards Playerboards of all players
      */
-    public GUI(Resource[] res, Building[] buil, GameBoard[] boards, Player[] players){
+    public GUI(Resource[] res, Building[] buil, GameBoard[] boards, EPlayer[] players){
         this.resources = res;
         this.buildings = buil;
         this.boards = boards;
@@ -213,6 +213,9 @@ public class GUI implements PlayerGUIAccess {
 
     public void updateHammerPlayer(int playerid){
         this.getHammerPlayer = playerid;
+        for(EPlayer p: players){
+            p.setHammerPlayer(playerid);
+        }
         GRect hamPla = new GRect(0f, 0f, (float)(screen.height*0.21), (float)(screen.height*0.21), true);
         hamPla.setOpacity(1);
         hamPlay.setStroke(new Color(21,171,225), (float)(screen.width*0.3));

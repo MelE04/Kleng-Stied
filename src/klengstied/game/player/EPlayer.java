@@ -14,6 +14,7 @@ public abstract class EPlayer implements Player {
     private int score;
     public GameBoard[] allBoards;
     public EPlayer[] players;
+    protected int getHammerPlayer = 0;
 
 
     /**
@@ -36,6 +37,14 @@ public abstract class EPlayer implements Player {
      */
     public void setPlayers(EPlayer[] players){
         this.players = players;
+    }
+
+    /**
+     * sets hammer player
+     * @param idHammerPlayer the id of the player with the hammer
+     */
+    public void setHammerPlayer(int idHammerPlayer){
+        this.getHammerPlayer = idHammerPlayer;
     }
 
     /**

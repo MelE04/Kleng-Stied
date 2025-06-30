@@ -14,7 +14,7 @@ public class RandomAI extends EPlayer {
     private Resource hammerRes;
     private Building[] bui;
 
-        /**
+    /**
      * constructor 
      * @param gameConfigurationXML the game config
      * @param numplayers number of players
@@ -50,21 +50,62 @@ public class RandomAI extends EPlayer {
         if(r == 0){
             return noBuilding();
         } else {
-            List<PlacementOption> two = allBoards[playerid].validMoves2;
+            Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2;
             if(two.length == 0) return noBuilding(hamPlay, randomResPos);
-            int randomBuiNum = rand.nextInt(two.length);
-            PlacementOption buil = two[randomBuiNum];
+            List<Building> buildings = new ArrayList<>(two.keySet());
+            Building randomBui = buildings.get(rand.nextInt(buildings.size()));
+            List<PlacementOption> option = two.get(randomBuiNum);
+            PlacementOption pickedPlacementBui = option.get(rand.nextInt(option.size()));
             if(hamPlay){
-                Move moveMade = new Move(hammerRes.getName(), randomResPos, );
+                Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui, pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
                 updateOthers(moveMade);
                 return moveMade;
             } else {
-                Move movemade = new Move();
+                Move movemade = new Move(randomResPos, randomBui, pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
                 updateOthers(moveMade);
                 return makeMove;
             }
 
         }
+    }
+
+    /**
+     * Help method
+     * @param placement the placement of a building
+     * @return the fields needed for that
+     */
+    private List<Position> getPositions(PlacementOption placement){
+        Position anchor = placement.getAnchor();
+        int rotation = placement.getRotation();
+        Blueprint bluepr = placement.getBlueprint();
+        List<Position> end = new ArrayList<>();
+
+        for(Position p: bluepr){
+            int x = p.x;
+            int y = p.y;
+            int rx = 0;
+            int ry = 0;
+            switch(rotation){
+                case 0:
+                    rx = x;
+                    ry = y;
+                    break;
+                case 1:
+                    rx = -y;
+                    ry = x;
+                    break;
+                case 2:
+                    rx = -x;
+                    ry = -y;
+                    break;
+                case 3:
+                    rx = y;
+                    ry = -x;
+                    break;
+            }
+            end.add(new Position(anchor.getX()+rx, anchor.getY() + ry));
+        }
+        return end;
     }
 
     /**
