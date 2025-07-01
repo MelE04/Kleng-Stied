@@ -1,7 +1,7 @@
 package klengstied.config;
 
 import java.awt.Color;
-import java.io.File;
+import java.io.Reader;
 import java.io.IOException;
 import java.util.List;
 import java.util.ArrayList;
@@ -17,6 +17,7 @@ import javax.xml.parsers.ParserConfigurationException;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
+import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
 import kleinestaedte.preset.Logger;
@@ -37,7 +38,7 @@ import sag.EmojiNotFoundException;
 import sag.elements.GEmoji;
 
 /**
- * Config class responsible for parsing and validating game configuration XML files.
+ * Config class responsible for parsing and validating game configuration XML.
  * <p>
  * This class handles the complete lifecycle of game configuration loading, including:
  * <ul>
@@ -79,28 +80,28 @@ public class Config {
     private BoardSetup boardSetup;
 
     /**
-     * Constructs a Config object by parsing the provided game configuration XML file.
+     * Constructs a Config object by parsing the provided game configuration XML.
      * This constructor loads and validates all configuration sections (description, resources,
      * buildings, board setup) and ensures the configuration is consistent and correct.
      *
-     * @param gameConfigurationFile the file containing the game configuration
+     * @param reader the reader containing the game configuration
      * @throws InvalidConfigException if the configuration is invalid
      * @throws ParserConfigurationException if the XML parser configuration is invalid
      * @throws IOException if an I/O error occurs
      * @throws SAXException if a parsing error occurs
      */
-    public Config(File gameConfigurationFile) throws InvalidConfigException, ParserConfigurationException, SAXException, IOException {
-        if (gameConfigurationFile == null) {
-            throw new InvalidConfigException("Game configuration file not provided.");
+    public Config(Reader reader) throws InvalidConfigException, ParserConfigurationException, SAXException, IOException {
+        if (reader == null) {
+            throw new InvalidConfigException("Game configuration reader not provided.");
         }
 
-        Logger.info("Loading game configuration from " + gameConfigurationFile);
+        Logger.info("Loading game configuration from reader");
 
         this.resources = new HashMap<>();
         this.buildings = new HashMap<>();
 
         // Parse and normalize the XML document
-        Document document = parseDocument(gameConfigurationFile);
+        Document document = parseDocument(reader);
         Element root = document.getDocumentElement();
         root.normalize();
 
@@ -131,19 +132,24 @@ public class Config {
     }
 
     /**
-     * Parses the XML configuration file into a Document object.
+     * Parses the XML configuration into a Document object.
      *
-     * @param file the XML file to parse
+     * @param reader the reader containing the XML to parse
      * @return the parsed Document
      * @throws ParserConfigurationException if the parser is misconfigured
      * @throws SAXException if parsing fails
      * @throws IOException if an I/O error occurs
      */
-    private Document parseDocument(File file) throws ParserConfigurationException, SAXException, IOException {
+    private Document parseDocument(Reader reader) throws ParserConfigurationException, SAXException, IOException {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
         DocumentBuilder builder = factory.newDocumentBuilder();
-        Document document = builder.parse(file);
+
+        // Create an InputSource from the Reader
+        InputSource inputSource = new InputSource(reader);
+        Document document = builder.parse(inputSource);
+
+        // Validate encoding and XML version
         String encoding = document.getInputEncoding();
         if (encoding == null || !encoding.equals("UTF-8")) {
             throw new InvalidConfigException("Encoding must be UTF-8. Found: " + encoding);
@@ -152,6 +158,7 @@ public class Config {
         if (xmlVersion == null || !xmlVersion.equals("1.0")) {
             throw new InvalidConfigException("XML version must be 1.0. Found: " + xmlVersion);
         }
+
         return document;
     }
 
