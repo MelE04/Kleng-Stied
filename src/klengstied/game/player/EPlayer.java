@@ -1,0 +1,116 @@
+package klengstied.game.players;
+
+import kleinestaedte.preset.*;
+import klengstied.game.GameBoard;
+import klengstied.config.Config;
+
+
+import java.util.List;
+import java.io.Reader;
+
+public abstract class EPlayer implements Player {
+    private final String name;
+    public int playerid;
+    private int numPlayers;
+    private int score;
+    public GameBoard[] allBoards;
+    public EPlayer[] players;
+    protected int getHammerPlayer = 0;
+    protected int getCurrentPlayer = 0;
+
+
+    /**
+     * constructor
+     * @param gameConfigurationXML the game config
+     * @param numplayers how many players are playing
+     * @param playerid ID of the player
+     * @param allBoards the start setup each board has
+     * @param name Playername
+     */
+    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name){
+        this.allBoards = allBoards;
+        this.name = name;
+        init(gameConfigurationXML, numPlayers, playerid);
+    }
+
+    /**
+     * passes on all players
+     * @param players array with all players sorted by playerID
+     */
+    public void setPlayers(EPlayer[] players){
+        this.players = players;
+    }
+
+    /**
+     * sets hammer player
+     * @param idHammerPlayer the id of the player with the hammer
+     */
+    public void setHammerPlayer(int idHammerPlayer){
+        this.getHammerPlayer = idHammerPlayer;
+    }
+
+    /**
+     * sets current player
+     * @param idCurPlayer id of the current player
+     */
+    public void setCurrentPlayer(int idCurPlayer){
+        this.getCurrentPlayer = idCurPlayer;
+    }
+
+    /**
+     * returns name
+     * @return Player name
+     */
+    @Override
+    public String getName() throws Exception{
+        return name;
+    }
+
+    /**
+     * initialiser, throws Exception if invalid initialisation
+     * @param gameConfigurationXML the game config
+     * @param numplayers Number of players
+     * @param playerid the player id
+     */
+    @Override
+    public void init(Reader gameConfigurationXML, int numplayers, int playerid) throws Exception{
+        if(numplayers < 1 || playerid > numplayers) throw new Exception("Invalid initialisation!");
+        this.numPlayers = numplayers;
+        this.playerid = playerid;
+        Config parser = new Config(gameConfigurationXML);
+    }
+
+    /**
+     * requests Move from player
+     * @return Move made
+     */
+    public abstract Move request();
+
+    /**
+     * updates the move made by the current player on the board saved by this player
+     * @param opponentMove move made by opponent
+     */
+    public void update(Move opponentMove) throws Exception {
+        allBoards[getCurrentPlayer].makeMove(opponentMove);
+    }
+
+    /**
+     * returns Score
+     * @param Score
+     */
+    public int getScore() throws Exception{
+        return allBoards[playerid].calculatePointsForPlayer();
+    }
+
+    /**
+     * verifies game: checks whether all saved scores match the scores passed to it, throws Exception if not
+     * @param scores the scores to compare
+     */
+    public void verifyGame(ImmutableList<Integer> scores) throws Exception{
+        for(int i = 0; i<allBoards.length; i++){
+            int givenScore = scores.get(i);
+            int trackedScore = allBoards[i].calculatePointsForPlayer();
+            if(givenScore != trackedScore) throw new Exception("Tracked score does not equal given score!");
+        }
+    }
+}

@@ -7,6 +7,9 @@ import sag.elements.GEmoji;
 import sag.elements.GText;
 import sag.elements.GTextBlock;
 
+import kleinestaedte.preset.effects.Effect;
+import kleinestaedte.preset.Position;
+
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
