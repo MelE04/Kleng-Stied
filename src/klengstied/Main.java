@@ -1,7 +1,6 @@
 package klengstied;
 
 import java.util.Arrays;
-import java.util.List;
 import java.io.IOException;
 import javax.xml.parsers.ParserConfigurationException;
 import org.xml.sax.SAXException;
@@ -97,7 +96,7 @@ public class Main {
 
 		ImmutableList<Integer> scores = null;
 
-		for ( Player player : players ) {
+		for ( EPlayer player : players ) {
 			try {
 				player.verifyGame(scores);
 			} catch (Exception e) {

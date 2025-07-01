@@ -1,4 +1,4 @@
-package klengstied.game.players;
+package klengstied.game.player;
 
 import kleinestaedte.preset.*;
 import klengstied.game.gui.GUI;
