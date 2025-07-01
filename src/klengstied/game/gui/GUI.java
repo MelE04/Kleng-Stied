@@ -6,7 +6,7 @@ import klengstied.game.Building;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
 import klengstied.game.gui.GUIBoard;
-import klengstied.game.players.*;
+import klengstied.game.player.*;
 import sag.*;
 import sag.elements.GText;
 import sag.elements.GTextBlock;
@@ -15,14 +15,9 @@ import sag.elements.shapes.GCircle;
 import sag.elements.shapes.GRect;
 import sag.elements.*;
 import sag.elements.shapes.*;
-import sag.elements.*;
-import sag.elements.shapes.*;
 import sag.elements.GEmoji;
 import sag.events.*;
 import sag.elements.GElement;
-
-import klengstied.game.GameBoard;
-
 
 import java.awt.Dimension;
 import java.awt.Toolkit;

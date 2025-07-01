@@ -17,7 +17,7 @@ import klengstied.game.GameBoard;
 import klengstied.game.Resource;
 import klengstied.game.BoardSetup;
 import klengstied.game.Building;
-import kleinestaedte.preset.Player;
+import klengstied.game.player.EPlayer;
 
 public class Main {
 
@@ -41,7 +41,7 @@ public class Main {
 		int playerCount = settings.playerTypes.size();
 
 		GameBoard[] boards = new GameBoard[playerCount];
-		Player[] players = new Player[playerCount];
+		EPlayer[] players = new EPlayer[playerCount];
 
 		BoardSetup boardSetup = gameConfig.getBoardSetup();
 

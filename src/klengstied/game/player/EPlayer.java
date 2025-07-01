@@ -1,4 +1,4 @@
-package klengstied.game.players;
+package klengstied.game.player;
 
 import kleinestaedte.preset.*;
 import klengstied.game.GameBoard;
@@ -73,7 +73,7 @@ public abstract class EPlayer implements Player {
      * @param playerid the player id
      */
     @Override
-    public void init(Reader gameConfigurationXML, int numplayers, int playerid) throws Exception{
+    public void init(Reader gameConfigurationXML, int numplayers, int playerid) throws Exception {
         if(numplayers < 1 || playerid > numplayers) throw new Exception("Invalid initialisation!");
         this.numPlayers = numplayers;
         this.playerid = playerid;

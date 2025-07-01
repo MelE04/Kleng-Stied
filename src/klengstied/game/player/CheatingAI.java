@@ -1,7 +1,6 @@
-package klengstied.game.players;
+package klengstied.game.player;
 
 import kleinestaedte.preset.*;
-import klengstied.game.gui.GUI;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
 
@@ -34,8 +33,8 @@ public class CheatingAI extends RandomAI {
             int randomRes = rand.nextInt(res.length);
             hammerRes = res[randomRes];
         }
-        int rx = rand.nextInt(allBoards.getGrid().length);
-        int ry = rand.nextInt(allBoards.getGrid().length);
+        int rx = rand.nextInt(allBoards[playerid].getGrid().length);
+        int ry = rand.nextInt(allBoards[playerid].getGrid().length);
         Position p = new Position(rx,ry);
         if(hamPlay){
             super.updateOthers(new Move(hammerRes.getName(), p));

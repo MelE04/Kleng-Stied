@@ -1,9 +1,12 @@
 package klengstied.game;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import kleinestaedte.preset.ImmutableList;
+import kleinestaedte.preset.Move;
 import kleinestaedte.preset.Position;
 
 import kleinestaedte.preset.effects.*;
