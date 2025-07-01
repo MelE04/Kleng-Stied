@@ -67,6 +67,14 @@ public class GUI implements PlayerGUIAccess {
     }
 
     /**
+     * sets Players
+     * @param players array with players
+     */
+    public void setPlayers(EPlayer[] players){
+        this.players = players;
+    }
+
+    /**
      * Help for drawing
      */
     private synchronized void draw(){
