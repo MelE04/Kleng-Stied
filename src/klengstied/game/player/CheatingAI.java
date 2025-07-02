@@ -17,7 +17,7 @@ public class CheatingAI extends RandomAI {
      * @param name Playername
      * @param gui the gui
      */
-    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res, Resource hammerRes){
+    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res, Resource hammerRes) throws Exception{
         super(gameConfigurationXML, numplayers, playerid, allBoards, name, res, hammerRes);
     }
 

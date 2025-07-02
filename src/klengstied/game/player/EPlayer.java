@@ -27,7 +27,7 @@ public abstract class EPlayer implements Player {
      * @param allBoards the start setup each board has
      * @param name Playername
      */
-    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name){
+    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name) throws Exception{
         this.allBoards = allBoards;
         this.name = name;
         init(gameConfigurationXML, numPlayers, playerid);
@@ -83,8 +83,9 @@ public abstract class EPlayer implements Player {
     /**
      * requests Move from player
      * @return Move made
+     * @throws Exception
      */
-    public abstract Move request();
+    public abstract Move request() throws Exception;
 
     /**
      * updates the move made by the current player on the board saved by this player

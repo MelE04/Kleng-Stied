@@ -68,7 +68,12 @@ public class Main {
 		for (int i = 0 ; i < playerCount ; i++) {
 			switch (settings.playerTypes.get(i)) {
 				case PlayerType.HUMAN:
-					players[i] = new HumanPlayer(gameConfigReader, playerCount, i, boards, settings.playerNames.get(i), gui);
+					try {
+						players[i] = new HumanPlayer(gameConfigReader, playerCount, i, boards, settings.playerNames.get(i), gui);
+					} catch (Exception e) {
+						Logger.error(e);
+						System.exit(1);
+					}
 					break;
 				case PlayerType.RANDOM_AI:
 					// TODO: players[i] = new RandomAI(gameConfigReader, playerCount, i, boards, settings.playerNames.get(i));

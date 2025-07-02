@@ -19,7 +19,7 @@ public class HumanPlayer extends EPlayer {
      * @param name Playername
      * @param gui the gui
      */
-    public HumanPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui){
+    public HumanPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui) throws Exception{
         super(gameConfigurationXML, numplayers, playerid, allBoards, name);
         this.gui = gui;
     }
@@ -28,7 +28,7 @@ public class HumanPlayer extends EPlayer {
      * requests the player to make a move
      * @return the move made
      */
-    public Move request(){
+    public Move request() throws Exception{
         Move moveMade = gui.requestMoveFromCurrentHumanPlayer();
         allBoards[playerid].makeMove(moveMade);
         for(int i = 0; i < players.length; i++){
