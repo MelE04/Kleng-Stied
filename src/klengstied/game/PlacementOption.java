@@ -21,6 +21,7 @@ public class PlacementOption {
 
     /**
      * Constructs a PlacementOption with the given blueprint and anchor point.
+     * The rotation is set to 0 (no rotation).
      *
      * @param blueprint the blueprint used for placement
      * @param anchor the anchor point where the building is placed

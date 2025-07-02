@@ -3,6 +3,7 @@ package klengstied.game;
 import java.util.ArrayList;
 import java.util.List;
 
+import kleinestaedte.preset.ImmutableList;
 import kleinestaedte.preset.Position;
 import klengstied.util.Pair;
 
@@ -43,6 +44,19 @@ public class Blueprint {
      */
     public List<ResourceAt> getRequiredResources() {
         return this.requiredResources;
+    }
+
+    /**
+     * Gets the list of positions of the required resources.
+     *
+     * @return List of positions
+     */
+    public ImmutableList<Position> getPositions() {
+        ImmutableList<Position> positions = new ImmutableList<>();
+        for (ResourceAt resourceAt : requiredResources) {
+            positions.add(resourceAt.getPosition());
+        }
+        return positions;
     }
 
     /**

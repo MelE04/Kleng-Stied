@@ -55,11 +55,11 @@ public class GUI implements PlayerGUIAccess {
      * @param buil Buildings
      * @param boards Playerboards of all players
      */
-    public GUI(Resource[] res, Building[] buil, GameBoard[] boards, EPlayer[] players){
+    public GUI(Resource[] res, Building[] buil, GameBoard[] boards, int playerCount){
         this.resources = res;
         this.buildings = buil;
         this.boards = boards;
-        this.players = players;
+        this.players = new EPlayer[playerCount];
 
         resCards = new GUIResourceCard[res.length];
         buiCards = new GUIBuildingCard[buil.length];

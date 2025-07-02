@@ -3,24 +3,7 @@ package klengstied.game.gui;
 import kleinestaedte.preset.*;
 import klengstied.game.Field;
 import klengstied.game.GameBoard;
-import sag.*;
-import sag.elements.GText;
-import sag.elements.GTextBlock;
-import sag.elements.shapes.GLine;
-import sag.elements.shapes.GCircle;
-import sag.elements.shapes.GRect;
-import sag.elements.*;
-import sag.elements.shapes.*;
-import sag.elements.*;
-import sag.elements.shapes.*;
-import sag.elements.GEmoji;
-import sag.events.*;
-import sag.elements.GElement;
-
-import java.awt.Color;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.util.ArrayList;
+import sag.elements.GGroup;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;

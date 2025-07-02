@@ -11,13 +11,7 @@ import kleinestaedte.preset.effects.Effect;
 import kleinestaedte.preset.Position;
 
 import java.awt.Color;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 import java.util.List;
-
-import kleinestaedte.preset.effects.Effect;
-import kleinestaedte.preset.Position;
 
 import klengstied.game.Building;
 import klengstied.game.Resource;

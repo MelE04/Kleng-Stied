@@ -19,6 +19,7 @@ import klengstied.game.Resource;
 import klengstied.game.BoardSetup;
 import klengstied.game.Building;
 import klengstied.game.player.EPlayer;
+import klengstied.game.player.HumanPlayer;
 
 public class Main {
 
@@ -31,11 +32,11 @@ public class Main {
 			Arrays.asList()
 		);
 
-		Reader reader = null;
+		Reader gameConfigReader = null;
 		Config gameConfig = null;
 		try {
-			reader = new FileReader(settings.gameConfigurationFile);
-			gameConfig = new Config(reader);
+			gameConfigReader = new FileReader(settings.gameConfigurationFile);
+			gameConfig = new Config(gameConfigReader);
 		} catch (InvalidConfigException | ParserConfigurationException | SAXException | IOException e) {
 			Logger.error(e);
 			System.exit(1);
@@ -45,6 +46,16 @@ public class Main {
 
 		GameBoard[] boards = new GameBoard[playerCount];
 		EPlayer[] players = new EPlayer[playerCount];
+
+		GUI gui = null;
+		if ( settings.showGUI || settings.playerTypes.contains(PlayerType.HUMAN) ) {
+			gui = new GUI(
+				gameConfig.getResources().values().toArray(new Resource[0]), // TODO: Is this really the way to do this?
+				gameConfig.getBuildings().values().toArray(new Building[0]),
+				boards,
+				playerCount
+			);
+		}
 
 		BoardSetup boardSetup = gameConfig.getBoardSetup();
 
@@ -57,13 +68,17 @@ public class Main {
 		for (int i = 0 ; i < playerCount ; i++) {
 			switch (settings.playerTypes.get(i)) {
 				case PlayerType.HUMAN:
-					// TODO: players[i] = new HumanPlayer(boards);
+					players[i] = new HumanPlayer(gameConfigReader, playerCount, i, boards, settings.playerNames.get(i), gui);
 					break;
 				case PlayerType.RANDOM_AI:
-					// TODO: players[i] = new RandomAIPlayer(boards);
+					// TODO: players[i] = new RandomAI(gameConfigReader, playerCount, i, boards, settings.playerNames.get(i));
 					break;
 				case PlayerType.CHEATING_AI:
-					// TODO: players[i] = new CheatingAIPlayer(boards);
+					// TODO: players[i] = new CheatingAI(gameConfigReader, playerCount, i, boards, settings.playerNames.get(i));
+					break;
+				case PlayerType.SIMPLE_AI:
+					Logger.error("Simple AI player type not supported");
+					System.exit(1);
 					break;
 				case PlayerType.ADVANCED_AI:
 					Logger.error("Advanced AI player type not supported");
@@ -79,14 +94,8 @@ public class Main {
 			}
 		}
 
-		GUI gui = null;
 		if ( settings.showGUI || settings.playerTypes.contains(PlayerType.HUMAN) ) {
-			gui = new GUI(
-				gameConfig.getResources().values().toArray(new Resource[0]), // TODO: Is this really the way to do this?
-				gameConfig.getBuildings().values().toArray(new Building[0]),
-				boards,
-				players
-			);
+			gui.setPlayers(players);
 		}
 
 		boolean gameFinished = false;
