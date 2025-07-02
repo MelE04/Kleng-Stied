@@ -42,11 +42,22 @@ public class Pair<T1, T2> {
         return second;
     }
 
+    /**
+     * Returns a string representation of the pair.
+     *
+     * @return a string representation of the pair
+     */
     @Override
     public String toString() {
         return "Pair{" + "first=" + first + ", second=" + second + '}';
     }
 
+    /**
+     * Compares this pair with the specified object for equality.
+     *
+     * @param o the object to compare with
+     * @return true if the objects are equal, false otherwise
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -55,6 +66,11 @@ public class Pair<T1, T2> {
         return Objects.equals(first, pair.getFirst()) && Objects.equals(second, pair.getSecond());
     }
 
+    /**
+     * Returns a hash code value for the pair.
+     *
+     * @return a hash code value for the pair
+     */
     @Override
     public int hashCode() {
         return Objects.hash(first, second);
