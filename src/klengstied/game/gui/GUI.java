@@ -5,26 +5,14 @@ import kleinestaedte.preset.Move;
 import klengstied.game.Building;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
-import klengstied.game.gui.GUIBoard;
 import klengstied.game.player.*;
 import sag.*;
 import sag.elements.GText;
-import sag.elements.GTextBlock;
-import sag.elements.shapes.GLine;
-import sag.elements.shapes.GCircle;
 import sag.elements.shapes.GRect;
 import sag.elements.*;
-import sag.elements.shapes.*;
-import sag.elements.GEmoji;
-import sag.events.*;
-import sag.elements.GElement;
-
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.Color;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 import java.util.List;
 
 public class GUI implements PlayerGUIAccess {
@@ -42,6 +30,7 @@ public class GUI implements PlayerGUIAccess {
     public Position selectedBuiPos = null;
     private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 
+    public int player; // TODO: Braucht es diesen? Oder Relikt von merge.
     private int getCurrentPlayer;
     private int getHammerPlayer;
     private EPlayer[] players;
@@ -172,7 +161,11 @@ public class GUI implements PlayerGUIAccess {
      */
     public Move requestMoveFromCurrentHumanPlayer() {
         synchronized(sync){
-            sync.wait();
+            try {
+                sync.wait();
+            } catch (InterruptedException e) {
+                Logger.error(e);
+            }
         }
         if(getCurrentPlayer == getHammerPlayer){        
             if(selectedBui != null) {
