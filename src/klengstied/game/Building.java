@@ -1,6 +1,7 @@
 package klengstied.game;
 
 import java.awt.Color;
+import java.util.HashMap;
 import java.util.List;
 
 import kleinestaedte.preset.effects.Effect;
@@ -12,6 +13,11 @@ import sag.elements.GEmoji;
  * and a list of effects that it provides when built.
  */
 public class Building {
+
+    /**
+     * A map of all buildings, indexed by their names.
+     */
+    private static HashMap<String, Building> buildings = new HashMap<>();
 
     /**
      * The name of the building, used for identification and display purposes.
@@ -50,6 +56,29 @@ public class Building {
         this.color = color;
         this.blueprint = blueprint;
         this.effects = effects;
+        if (buildings.containsKey(name)) {
+            throw new IllegalArgumentException("Building " + name + " already exists.");
+        }
+        buildings.put(name, this);
+    }
+
+    /**
+     * Returns the building with the given name.
+     *
+     * @param name the name of the building
+     * @return the building with the given name
+     */
+    public static Building of(String name) {
+        return buildings.get(name);
+    }
+
+    /**
+     * Returns all buildings.
+     *
+     * @return a map of all buildings
+     */
+    public static HashMap<String, Building> getBuildings() {
+        return buildings;
     }
 
     /**

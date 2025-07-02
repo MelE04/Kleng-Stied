@@ -1,6 +1,7 @@
 package klengstied.game;
 
 import java.awt.Color;
+import java.util.HashMap;
 
 import sag.elements.GEmoji;
 
@@ -8,6 +9,11 @@ import sag.elements.GEmoji;
  * Represents a resource in the game.
  */
 public class Resource {
+
+    /**
+     * A map of all resources, indexed by their names.
+     */
+    private static HashMap<String, Resource> resources = new HashMap<>();
     
     /**
      * The name of the resource.
@@ -35,6 +41,29 @@ public class Resource {
         this.name = name;
         this.emoji = emoji;
         this.color = color;
+        if (resources.containsKey(name)) {
+            throw new IllegalArgumentException("Resource " + name + " already exists.");
+        }
+        resources.put(name, this);
+    }
+
+    /**
+     * Returns the resource with the given name.
+     *
+     * @param name the name of the resource
+     * @return the resource with the given name
+     */
+    public static Resource of(String name) {
+        return resources.get(name);
+    }
+
+    /**
+     * Returns all resources.
+     *
+     * @return a map of all resources
+     */
+    public static HashMap<String, Resource> getResources() {
+        return resources;
     }
 
     /**
