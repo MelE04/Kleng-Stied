@@ -58,7 +58,11 @@ public class RandomAI extends EPlayer {
         if(r == 0){
             return noBuilding(hamPlay, randomResPos);
         } else {
-            Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2();
+            List<Blueprint> blueprints = new ArrayList<>();
+            for(Building b: bui){
+                blueprints.add(b.getBlueprint());
+            }
+            Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2(blueprints);
             if(two.isEmpty()) return noBuilding(hamPlay, randomResPos);
             List<Building> buildings = new ArrayList<>(two.keySet());
             Building randomBui = buildings.get(rand.nextInt(buildings.size()));
