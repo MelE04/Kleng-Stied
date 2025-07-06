@@ -1,0 +1,653 @@
+<KleineStaedteGameConfiguration version="1">
+	<Description>Nachahmung des Minecraft Crafting Systems. KEIN OFFIZIELLES MINECRAFT PRODUKT. NICHT GENEHMIGT VON ODER VERBUNDEN MIT MOJANG ODER MICROSOFT. (Diese Spielkonfiguration beinhaltet viele Ressourcen und Gebäude und muss deshalb nicht zwangsweise von Ihrer GUI korrekt dargestellt werden.)</Description>
+
+	<!-- Ressourcen -->
+	<Resource name="Stick" emoji="chopsticks" color="#866425"/>
+	<Resource name="Cobblestone" emoji="rock" color="#7f7f7f"/>
+	<Resource name="Planks" emoji="brick" color="#9a7d4f"/>
+	<Resource name="Iron Ingot" emoji="butter" color="#d8d8d8"/>
+	<Resource name="Gold Ingot" emoji="butter" color="#feff80"/>
+	<Resource name="Diamond" emoji="gem stone" color="#8cf4e2"/>
+	<Resource name="Leather" emoji="handbag" color="#bb6341"/>
+	<Resource name="Redstone" emoji="high voltage" color="#d4230a"/>
+	<Resource name="Paper" emoji="page facing up" color="#f7f7f7"/>
+	<Resource name="Wool" emoji="ice" color="#f7f7f7"/>
+	<Resource name="String" emoji="spider web" color="#f7f7f7"/>
+
+	<!-- Gebäude -->
+	<Building name="Wooden Sword" emoji="🗡️" color="#866526">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Planks"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Wooden Pickaxe" emoji="⛏️" color="#866526">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="-1" resource="Planks"/>
+			<ResourceAt x="1" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Wooden Axe" emoji="" color="#866526">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="-1" resource="Planks"/>
+			<ResourceAt x="-1" y="0" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Wooden Shovel" emoji="" color="#866526">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Stone Sword" emoji="🗡️" color="#7f7f7f">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Cobblestone"/>
+			<ResourceAt x="0" y="0" resource="Cobblestone"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Stone Pickaxe" emoji="⛏️" color="#7f7f7f">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Cobblestone"/>
+			<ResourceAt x="0" y="-1" resource="Cobblestone"/>
+			<ResourceAt x="1" y="-1" resource="Cobblestone"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Stone Axe" emoji="" color="#7f7f7f">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Cobblestone"/>
+			<ResourceAt x="0" y="-1" resource="Cobblestone"/>
+			<ResourceAt x="-1" y="0" resource="Cobblestone"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Stone Shovel" emoji="" color="#7f7f7f">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Cobblestone"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Iron Sword" emoji="🗡️" color="#dddddd">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Iron Pickaxe" emoji="⛏️" color="#dddddd">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="1" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Iron Axe" emoji="" color="#dddddd">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="-1" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Iron Shovel" emoji="" color="#dddddd">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Iron Helmet" emoji="🪖" color="#dddddd">
+		<Blueprint>
+			<ResourceAt x="-1" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="1" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="-1" y="1" resource="Iron Ingot"/>
+			<ResourceAt x="1" y="1" resource="Iron Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Iron Chestplate" emoji="👕" color="#dddddd">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="-1" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="-1" y="1" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="1" resource="Iron Ingot"/>
+			<ResourceAt x="1" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="1" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="1" y="1" resource="Iron Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Iron Leggings" emoji="👖" color="#dddddd">
+		<Blueprint>
+			<ResourceAt x="1" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="-1" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="-1" y="1" resource="Iron Ingot"/>
+			<ResourceAt x="1" y="1" resource="Iron Ingot"/>
+			<ResourceAt x="-1" y="2" resource="Iron Ingot"/>
+			<ResourceAt x="1" y="2" resource="Iron Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Iron Boots" emoji="🥾" color="#dddddd">
+		<Blueprint>
+			<ResourceAt x="2" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="2" y="1" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="1" resource="Iron Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Golden Sword" emoji="🗡️" color="#fdf55f">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Golden Pickaxe" emoji="⛏️" color="#fdf55f">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="-1" resource="Gold Ingot"/>
+			<ResourceAt x="1" y="-1" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Golden Axe" emoji="" color="#fdf55f">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="-1" resource="Gold Ingot"/>
+			<ResourceAt x="-1" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Golden Shovel" emoji="" color="#fdf55f">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Golden Helmet" emoji="👑" color="#fdf55f">
+		<Blueprint>
+			<ResourceAt x="-1" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="1" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="-1" y="1" resource="Gold Ingot"/>
+			<ResourceAt x="1" y="1" resource="Gold Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Golden Chestplate" emoji="👕" color="#fdf55f">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Gold Ingot"/>
+			<ResourceAt x="-1" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="-1" y="1" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="1" resource="Gold Ingot"/>
+			<ResourceAt x="1" y="-1" resource="Gold Ingot"/>
+			<ResourceAt x="1" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="1" y="1" resource="Gold Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Golden Leggings" emoji="👖" color="#fdf55f">
+		<Blueprint>
+			<ResourceAt x="1" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="-1" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="-1" y="1" resource="Gold Ingot"/>
+			<ResourceAt x="1" y="1" resource="Gold Ingot"/>
+			<ResourceAt x="-1" y="2" resource="Gold Ingot"/>
+			<ResourceAt x="1" y="2" resource="Gold Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Golden Boots" emoji="🥾" color="#fdf55f">
+		<Blueprint>
+			<ResourceAt x="2" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="2" y="1" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="1" resource="Gold Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Diamond Sword" emoji="🗡️" color="#8cf4e2">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Diamond"/>
+			<ResourceAt x="0" y="0" resource="Diamond"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Diamond Pickaxe" emoji="⛏️" color="#8cf4e2">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Diamond"/>
+			<ResourceAt x="0" y="-1" resource="Diamond"/>
+			<ResourceAt x="1" y="-1" resource="Diamond"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Diamond Axe" emoji="" color="#8cf4e2">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Diamond"/>
+			<ResourceAt x="0" y="-1" resource="Diamond"/>
+			<ResourceAt x="-1" y="0" resource="Diamond"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Diamond Shovel" emoji="" color="#8cf4e2">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Diamond"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Diamond Helmet" emoji="🪖" color="#8cf4e2">
+		<Blueprint>
+			<ResourceAt x="-1" y="0" resource="Diamond"/>
+			<ResourceAt x="0" y="0" resource="Diamond"/>
+			<ResourceAt x="1" y="0" resource="Diamond"/>
+			<ResourceAt x="-1" y="1" resource="Diamond"/>
+			<ResourceAt x="1" y="1" resource="Diamond"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Diamond Chestplate" emoji="👕" color="#8cf4e2">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Diamond"/>
+			<ResourceAt x="-1" y="0" resource="Diamond"/>
+			<ResourceAt x="-1" y="1" resource="Diamond"/>
+			<ResourceAt x="0" y="0" resource="Diamond"/>
+			<ResourceAt x="0" y="1" resource="Diamond"/>
+			<ResourceAt x="1" y="-1" resource="Diamond"/>
+			<ResourceAt x="1" y="0" resource="Diamond"/>
+			<ResourceAt x="1" y="1" resource="Diamond"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Diamond Leggings" emoji="👖" color="#8cf4e2">
+		<Blueprint>
+			<ResourceAt x="1" y="0" resource="Diamond"/>
+			<ResourceAt x="0" y="0" resource="Diamond"/>
+			<ResourceAt x="-1" y="0" resource="Diamond"/>
+			<ResourceAt x="-1" y="1" resource="Diamond"/>
+			<ResourceAt x="1" y="1" resource="Diamond"/>
+			<ResourceAt x="-1" y="2" resource="Diamond"/>
+			<ResourceAt x="1" y="2" resource="Diamond"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Diamond Boots" emoji="🥾" color="#8cf4e2">
+		<Blueprint>
+			<ResourceAt x="2" y="0" resource="Diamond"/>
+			<ResourceAt x="2" y="1" resource="Diamond"/>
+			<ResourceAt x="0" y="0" resource="Diamond"/>
+			<ResourceAt x="0" y="1" resource="Diamond"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Leather Helmet" emoji="🪖" color="#bb6341">
+		<Blueprint>
+			<ResourceAt x="-1" y="0" resource="Leather"/>
+			<ResourceAt x="0" y="0" resource="Leather"/>
+			<ResourceAt x="1" y="0" resource="Leather"/>
+			<ResourceAt x="-1" y="1" resource="Leather"/>
+			<ResourceAt x="1" y="1" resource="Leather"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Leather Chestplate" emoji="👕" color="#bb6341">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Leather"/>
+			<ResourceAt x="-1" y="0" resource="Leather"/>
+			<ResourceAt x="-1" y="1" resource="Leather"/>
+			<ResourceAt x="0" y="0" resource="Leather"/>
+			<ResourceAt x="0" y="1" resource="Leather"/>
+			<ResourceAt x="1" y="-1" resource="Leather"/>
+			<ResourceAt x="1" y="0" resource="Leather"/>
+			<ResourceAt x="1" y="1" resource="Leather"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Leather Leggings" emoji="👖" color="#bb6341">
+		<Blueprint>
+			<ResourceAt x="1" y="0" resource="Leather"/>
+			<ResourceAt x="0" y="0" resource="Leather"/>
+			<ResourceAt x="-1" y="0" resource="Leather"/>
+			<ResourceAt x="-1" y="1" resource="Leather"/>
+			<ResourceAt x="1" y="1" resource="Leather"/>
+			<ResourceAt x="-1" y="2" resource="Leather"/>
+			<ResourceAt x="1" y="2" resource="Leather"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Leather Boots" emoji="🥾" color="#bb6341">
+		<Blueprint>
+			<ResourceAt x="2" y="0" resource="Leather"/>
+			<ResourceAt x="2" y="1" resource="Leather"/>
+			<ResourceAt x="0" y="0" resource="Leather"/>
+			<ResourceAt x="0" y="1" resource="Leather"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Fishing Rod" emoji="🎣" color="#866425">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="-1" y="1" resource="Stick"/>
+			<ResourceAt x="1" y="-1" resource="Stick"/>
+			<ResourceAt x="1" y="0" resource="String"/>
+			<ResourceAt x="1" y="1" resource="String"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Shears" emoji="✂️" color="#d8d8d8">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="-1" y="1" resource="Iron Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Bucket" emoji="🪣" color="#d8d8d8">
+		<Blueprint>
+			<ResourceAt x="1" y="-1" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="-1" y="-1" resource="Iron Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Compass" emoji="🧭" color="#d8d8d8">
+		<Blueprint>
+			<ResourceAt x="-1" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="0" resource="Redstone"/>
+			<ResourceAt x="1" y="0" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="1" resource="Iron Ingot"/>
+			<ResourceAt x="0" y="-1" resource="Iron Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Clock" emoji="⏱️" color="#feff80">
+		<Blueprint>
+			<ResourceAt x="-1" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="0" resource="Redstone"/>
+			<ResourceAt x="1" y="0" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="1" resource="Gold Ingot"/>
+			<ResourceAt x="0" y="-1" resource="Gold Ingot"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Book" emoji="📚️" color="#bb6341">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Paper"/>
+			<ResourceAt x="0" y="0" resource="Paper"/>
+			<ResourceAt x="0" y="1" resource="Paper"/>
+			<ResourceAt x="1" y="1" resource="Leather"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Item Frame" emoji="🖼️" color="#634534">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Stick"/>
+			<ResourceAt x="-1" y="0" resource="Stick"/>
+			<ResourceAt x="-1" y="1" resource="Stick"/>
+			<ResourceAt x="1" y="-1" resource="Stick"/>
+			<ResourceAt x="1" y="0" resource="Stick"/>
+			<ResourceAt x="1" y="1" resource="Stick"/>
+			<ResourceAt x="0" y="-1" resource="Stick"/>
+			<ResourceAt x="0" y="0" resource="Leather"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Painting" emoji="🖼️" color="#b5b5b5">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Stick"/>
+			<ResourceAt x="-1" y="0" resource="Stick"/>
+			<ResourceAt x="-1" y="1" resource="Stick"/>
+			<ResourceAt x="1" y="-1" resource="Stick"/>
+			<ResourceAt x="1" y="0" resource="Stick"/>
+			<ResourceAt x="1" y="1" resource="Stick"/>
+			<ResourceAt x="0" y="-1" resource="Stick"/>
+			<ResourceAt x="0" y="0" resource="Wool"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Furnace" emoji="" color="#7f7f7f">
+		<Blueprint>
+			<ResourceAt x="1" y="2" resource="Cobblestone"/>
+			<ResourceAt x="2" y="0" resource="Cobblestone"/>
+			<ResourceAt x="2" y="1" resource="Cobblestone"/>
+			<ResourceAt x="2" y="2" resource="Cobblestone"/>
+			<ResourceAt x="0" y="0" resource="Cobblestone"/>
+			<ResourceAt x="0" y="1" resource="Cobblestone"/>
+			<ResourceAt x="0" y="2" resource="Cobblestone"/>
+			<ResourceAt x="1" y="0" resource="Cobblestone"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Chest" emoji="📦️" color="#9a7d4f">
+		<Blueprint>
+			<ResourceAt x="1" y="2" resource="Planks"/>
+			<ResourceAt x="2" y="0" resource="Planks"/>
+			<ResourceAt x="2" y="1" resource="Planks"/>
+			<ResourceAt x="2" y="2" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Planks"/>
+			<ResourceAt x="0" y="1" resource="Planks"/>
+			<ResourceAt x="0" y="2" resource="Planks"/>
+			<ResourceAt x="1" y="0" resource="Planks"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Crafting Table" emoji="🔧" color="#9a7d4f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="Planks"/>
+			<ResourceAt x="0" y="1" resource="Planks"/>
+			<ResourceAt x="1" y="0" resource="Planks"/>
+			<ResourceAt x="1" y="1" resource="Planks"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Bed" emoji="🛏️" color="#f7f7f7">
+		<Blueprint>
+			<ResourceAt x="1" y="-1" resource="Wool"/>
+			<ResourceAt x="1" y="0" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Planks"/>
+			<ResourceAt x="-1" y="0" resource="Planks"/>
+			<ResourceAt x="-1" y="-1" resource="Wool"/>
+			<ResourceAt x="0" y="-1" resource="Wool"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Ladder" emoji="🪜" color="#9a7d4f">
+		<Blueprint>
+			<ResourceAt x="1" y="-1" resource="Stick"/>
+			<ResourceAt x="1" y="0" resource="Stick"/>
+			<ResourceAt x="0" y="0" resource="Stick"/>
+			<ResourceAt x="-1" y="-1" resource="Stick"/>
+			<ResourceAt x="-1" y="0" resource="Stick"/>
+			<ResourceAt x="-1" y="1" resource="Stick"/>
+			<ResourceAt x="1" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Door" emoji="🚪" color="#9a7d4f">
+		<Blueprint>
+			<ResourceAt x="1" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Planks"/>
+			<ResourceAt x="0" y="1" resource="Planks"/>
+			<ResourceAt x="1" y="0" resource="Planks"/>
+			<ResourceAt x="1" y="1" resource="Planks"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Sign" emoji="" color="#9a7d4f">
+		<Blueprint>
+			<ResourceAt x="1" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Planks"/>
+			<ResourceAt x="1" y="0" resource="Planks"/>
+			<ResourceAt x="-1" y="0" resource="Planks"/>
+			<ResourceAt x="-1" y="-1" resource="Planks"/>
+			<ResourceAt x="0" y="1" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Note Block" emoji="🎵" color="#9a7d4f">
+		<Blueprint>
+			<ResourceAt x="0" y="2" resource="Planks"/>
+			<ResourceAt x="2" y="0" resource="Planks"/>
+			<ResourceAt x="2" y="1" resource="Planks"/>
+			<ResourceAt x="2" y="2" resource="Planks"/>
+			<ResourceAt x="1" y="0" resource="Planks"/>
+			<ResourceAt x="1" y="1" resource="Redstone"/>
+			<ResourceAt x="1" y="2" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Planks"/>
+			<ResourceAt x="0" y="1" resource="Planks"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Jukebox" emoji="🎵" color="#8cf4e2">
+		<Blueprint>
+			<ResourceAt x="0" y="2" resource="Planks"/>
+			<ResourceAt x="2" y="0" resource="Planks"/>
+			<ResourceAt x="2" y="1" resource="Planks"/>
+			<ResourceAt x="2" y="2" resource="Planks"/>
+			<ResourceAt x="1" y="0" resource="Planks"/>
+			<ResourceAt x="1" y="1" resource="Diamond"/>
+			<ResourceAt x="1" y="2" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Planks"/>
+			<ResourceAt x="0" y="1" resource="Planks"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Boat" emoji="🛶" color="#9a7d4f">
+		<Blueprint>
+			<ResourceAt x="-1" y="-1" resource="Planks"/>
+			<ResourceAt x="-1" y="0" resource="Planks"/>
+			<ResourceAt x="0" y="0" resource="Planks"/>
+			<ResourceAt x="1" y="0" resource="Planks"/>
+			<ResourceAt x="1" y="-1" resource="Planks"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Bow" emoji="🏹" color="#9a7d4f">
+		<Blueprint>
+			<ResourceAt x="1" y="-1" resource="Stick"/>
+			<ResourceAt x="0" y="-1" resource="String"/>
+			<ResourceAt x="0" y="0" resource="String"/>
+			<ResourceAt x="0" y="1" resource="String"/>
+			<ResourceAt x="1" y="1" resource="Stick"/>
+			<ResourceAt x="2" y="0" resource="Stick"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+	<Building name="Lever" emoji="" color="#9a7d4f">
+		<Blueprint>
+			<ResourceAt x="0" y="-1" resource="Stick"/>
+			<ResourceAt x="0" y="0" resource="Cobblestone"/>
+		</Blueprint>
+		<Effects>
+		</Effects>
+	</Building>
+
+	<!-- Anfangszustand der Spielbretter -->
+	<Board width="3" height="3">
+	</Board>
+</KleineStaedteGameConfiguration>

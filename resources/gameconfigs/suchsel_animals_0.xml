@@ -1,0 +1,1393 @@
+<KleineStaedteGameConfiguration version="1">
+	<Description>Suchsel mit Tieren. (Diese Spielkonfiguration beinhaltet viele Ressourcen und Gebäude und muss deshalb nicht zwangsweise von Ihrer GUI korrekt dargestellt werden.)</Description>
+
+	<!-- Ressourcen -->
+	<Resource name="A" emoji="regional indicator A" color="#ffffff"/>
+	<Resource name="B" emoji="regional indicator B" color="#ffffff"/>
+	<Resource name="C" emoji="regional indicator C" color="#ffffff"/>
+	<Resource name="D" emoji="regional indicator D" color="#ffffff"/>
+	<Resource name="E" emoji="regional indicator E" color="#ffffff"/>
+	<Resource name="F" emoji="regional indicator F" color="#ffffff"/>
+	<Resource name="G" emoji="regional indicator G" color="#ffffff"/>
+	<Resource name="H" emoji="regional indicator H" color="#ffffff"/>
+	<Resource name="I" emoji="regional indicator I" color="#ffffff"/>
+	<Resource name="J" emoji="regional indicator J" color="#ffffff"/>
+	<Resource name="K" emoji="regional indicator K" color="#ffffff"/>
+	<Resource name="L" emoji="regional indicator L" color="#ffffff"/>
+	<Resource name="M" emoji="regional indicator M" color="#ffffff"/>
+	<Resource name="N" emoji="regional indicator N" color="#ffffff"/>
+	<Resource name="O" emoji="regional indicator O" color="#ffffff"/>
+	<Resource name="P" emoji="regional indicator P" color="#ffffff"/>
+	<Resource name="Q" emoji="regional indicator Q" color="#ffffff"/>
+	<Resource name="R" emoji="regional indicator R" color="#ffffff"/>
+	<Resource name="S" emoji="regional indicator S" color="#ffffff"/>
+	<Resource name="T" emoji="regional indicator T" color="#ffffff"/>
+	<Resource name="U" emoji="regional indicator U" color="#ffffff"/>
+	<Resource name="V" emoji="regional indicator V" color="#ffffff"/>
+	<Resource name="W" emoji="regional indicator W" color="#ffffff"/>
+	<Resource name="X" emoji="regional indicator X" color="#ffffff"/>
+	<Resource name="Y" emoji="regional indicator Y" color="#ffffff"/>
+	<Resource name="Z" emoji="regional indicator Z" color="#ffffff"/>
+
+	<!-- Gebäude -->
+	<Building name="ant" emoji="🐜" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="A"/>
+			<ResourceAt x="1" y="0" resource="N"/>
+			<ResourceAt x="2" y="0" resource="T"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="3"/>
+		</Effects>
+	</Building>
+	<Building name="badger" emoji="🦡" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="D"/>
+			<ResourceAt x="3" y="0" resource="G"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+			<ResourceAt x="5" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="10"/>
+		</Effects>
+	</Building>
+	<Building name="bat" emoji="🦇" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="T"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="5"/>
+		</Effects>
+	</Building>
+	<Building name="bear" emoji="🐻" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="beaver" emoji="🦫" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="V"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+			<ResourceAt x="5" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="11"/>
+		</Effects>
+	</Building>
+	<Building name="beetle" emoji="🪲" color="#186648">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="E"/>
+			<ResourceAt x="3" y="0" resource="T"/>
+			<ResourceAt x="4" y="0" resource="L"/>
+			<ResourceAt x="5" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="beluga" emoji="" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="L"/>
+			<ResourceAt x="3" y="0" resource="U"/>
+			<ResourceAt x="4" y="0" resource="G"/>
+			<ResourceAt x="5" y="0" resource="A"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="bird" emoji="🐦️" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="D"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="7"/>
+		</Effects>
+	</Building>
+	<Building name="bison" emoji="🦬" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="S"/>
+			<ResourceAt x="3" y="0" resource="O"/>
+			<ResourceAt x="4" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="7"/>
+		</Effects>
+	</Building>
+	<Building name="blowfish" emoji="🐡" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="L"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="W"/>
+			<ResourceAt x="4" y="0" resource="F"/>
+			<ResourceAt x="5" y="0" resource="I"/>
+			<ResourceAt x="6" y="0" resource="S"/>
+			<ResourceAt x="7" y="0" resource="H"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="19"/>
+		</Effects>
+	</Building>
+	<Building name="boar" emoji="🐗" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="bug" emoji="🐛" color="#5c9e31">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="U"/>
+			<ResourceAt x="2" y="0" resource="G"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="butterfly" emoji="🦋" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="B"/>
+			<ResourceAt x="1" y="0" resource="U"/>
+			<ResourceAt x="2" y="0" resource="T"/>
+			<ResourceAt x="3" y="0" resource="T"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+			<ResourceAt x="5" y="0" resource="R"/>
+			<ResourceAt x="6" y="0" resource="F"/>
+			<ResourceAt x="7" y="0" resource="L"/>
+			<ResourceAt x="8" y="0" resource="Y"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="17"/>
+		</Effects>
+	</Building>
+	<Building name="camel" emoji="🐪" color="#e27022">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="C"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="M"/>
+			<ResourceAt x="3" y="0" resource="E"/>
+			<ResourceAt x="4" y="0" resource="L"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="cat" emoji="🐈️" color="#e27022">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="C"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="T"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="5"/>
+		</Effects>
+	</Building>
+	<Building name="chicken" emoji="🐔" color="#ea5a47">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="C"/>
+			<ResourceAt x="1" y="0" resource="H"/>
+			<ResourceAt x="2" y="0" resource="I"/>
+			<ResourceAt x="3" y="0" resource="C"/>
+			<ResourceAt x="4" y="0" resource="K"/>
+			<ResourceAt x="5" y="0" resource="E"/>
+			<ResourceAt x="6" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="18"/>
+		</Effects>
+	</Building>
+	<Building name="chipmunk" emoji="🐿️" color="#a57939">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="C"/>
+			<ResourceAt x="1" y="0" resource="H"/>
+			<ResourceAt x="2" y="0" resource="I"/>
+			<ResourceAt x="3" y="0" resource="P"/>
+			<ResourceAt x="4" y="0" resource="M"/>
+			<ResourceAt x="5" y="0" resource="U"/>
+			<ResourceAt x="6" y="0" resource="N"/>
+			<ResourceAt x="7" y="0" resource="K"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="21"/>
+		</Effects>
+	</Building>
+	<Building name="cockroach" emoji="🪳" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="C"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="C"/>
+			<ResourceAt x="3" y="0" resource="K"/>
+			<ResourceAt x="4" y="0" resource="R"/>
+			<ResourceAt x="5" y="0" resource="O"/>
+			<ResourceAt x="6" y="0" resource="A"/>
+			<ResourceAt x="7" y="0" resource="C"/>
+			<ResourceAt x="8" y="0" resource="H"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="22"/>
+		</Effects>
+	</Building>
+	<Building name="coral" emoji="🪸" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="C"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="A"/>
+			<ResourceAt x="4" y="0" resource="L"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="7"/>
+		</Effects>
+	</Building>
+	<Building name="cow" emoji="🐄" color="#a57939">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="C"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="W"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="cricket" emoji="🦗" color="#5c9e31">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="C"/>
+			<ResourceAt x="1" y="0" resource="R"/>
+			<ResourceAt x="2" y="0" resource="I"/>
+			<ResourceAt x="3" y="0" resource="C"/>
+			<ResourceAt x="4" y="0" resource="K"/>
+			<ResourceAt x="5" y="0" resource="E"/>
+			<ResourceAt x="6" y="0" resource="T"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="15"/>
+		</Effects>
+	</Building>
+	<Building name="crocodile" emoji="🐊" color="#5c9e31">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="C"/>
+			<ResourceAt x="1" y="0" resource="R"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="C"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="D"/>
+			<ResourceAt x="6" y="0" resource="I"/>
+			<ResourceAt x="7" y="0" resource="L"/>
+			<ResourceAt x="8" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="14"/>
+		</Effects>
+	</Building>
+	<Building name="deer" emoji="🦌" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="D"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="E"/>
+			<ResourceAt x="3" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="5"/>
+		</Effects>
+	</Building>
+	<Building name="dodo" emoji="🦤" color="#92d3f5">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="D"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="D"/>
+			<ResourceAt x="3" y="0" resource="O"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="doe" emoji="" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="D"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="4"/>
+		</Effects>
+	</Building>
+	<Building name="dog" emoji="🐕️" color="#e27022">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="D"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="G"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="5"/>
+		</Effects>
+	</Building>
+	<Building name="dolphin" emoji="🐬" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="D"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="L"/>
+			<ResourceAt x="3" y="0" resource="P"/>
+			<ResourceAt x="4" y="0" resource="H"/>
+			<ResourceAt x="5" y="0" resource="I"/>
+			<ResourceAt x="6" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="13"/>
+		</Effects>
+	</Building>
+	<Building name="donkey" emoji="" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="D"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="N"/>
+			<ResourceAt x="3" y="0" resource="K"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+			<ResourceAt x="5" y="0" resource="Y"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="14"/>
+		</Effects>
+	</Building>
+	<Building name="dove" emoji="🕊️" color="#d0cfce">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="D"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="V"/>
+			<ResourceAt x="3" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="dragon" emoji="🐉" color="#b1cc33">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="D"/>
+			<ResourceAt x="1" y="0" resource="R"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="G"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="duck" emoji="🦆" color="#5c9e31">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="D"/>
+			<ResourceAt x="1" y="0" resource="U"/>
+			<ResourceAt x="2" y="0" resource="C"/>
+			<ResourceAt x="3" y="0" resource="K"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="11"/>
+		</Effects>
+	</Building>
+	<Building name="eagle" emoji="🦅" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="E"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="G"/>
+			<ResourceAt x="3" y="0" resource="L"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="elephant" emoji="🐘" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="E"/>
+			<ResourceAt x="1" y="0" resource="L"/>
+			<ResourceAt x="2" y="0" resource="E"/>
+			<ResourceAt x="3" y="0" resource="P"/>
+			<ResourceAt x="4" y="0" resource="H"/>
+			<ResourceAt x="5" y="0" resource="A"/>
+			<ResourceAt x="6" y="0" resource="N"/>
+			<ResourceAt x="7" y="0" resource="T"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="13"/>
+		</Effects>
+	</Building>
+	<Building name="ewe" emoji="🐑" color="#d0cfce">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="E"/>
+			<ResourceAt x="1" y="0" resource="W"/>
+			<ResourceAt x="2" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="feather" emoji="🪶" color="#61b2e4">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="F"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="T"/>
+			<ResourceAt x="4" y="0" resource="H"/>
+			<ResourceAt x="5" y="0" resource="E"/>
+			<ResourceAt x="6" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="13"/>
+		</Effects>
+	</Building>
+	<Building name="fish" emoji="🐟️" color="#61b2e4">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="F"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="S"/>
+			<ResourceAt x="3" y="0" resource="H"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="10"/>
+		</Effects>
+	</Building>
+	<Building name="flamingo" emoji="🦩" color="#ffa7c0">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="F"/>
+			<ResourceAt x="1" y="0" resource="L"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="M"/>
+			<ResourceAt x="4" y="0" resource="I"/>
+			<ResourceAt x="5" y="0" resource="N"/>
+			<ResourceAt x="6" y="0" resource="G"/>
+			<ResourceAt x="7" y="0" resource="O"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="14"/>
+		</Effects>
+	</Building>
+	<Building name="fly" emoji="🪰" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="F"/>
+			<ResourceAt x="1" y="0" resource="L"/>
+			<ResourceAt x="2" y="0" resource="Y"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="fox" emoji="🦊" color="#d0cfce">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="F"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="X"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="13"/>
+		</Effects>
+	</Building>
+	<Building name="frog" emoji="🐸" color="#b1cc33">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="F"/>
+			<ResourceAt x="1" y="0" resource="R"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="G"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="giraffe" emoji="🦒" color="#f4aa41">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="G"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="A"/>
+			<ResourceAt x="4" y="0" resource="F"/>
+			<ResourceAt x="5" y="0" resource="F"/>
+			<ResourceAt x="6" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="14"/>
+		</Effects>
+	</Building>
+	<Building name="goat" emoji="🐐" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="G"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="T"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="5"/>
+		</Effects>
+	</Building>
+	<Building name="goldfish" emoji="" color="#e27022">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="G"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="L"/>
+			<ResourceAt x="3" y="0" resource="D"/>
+			<ResourceAt x="4" y="0" resource="F"/>
+			<ResourceAt x="5" y="0" resource="I"/>
+			<ResourceAt x="6" y="0" resource="S"/>
+			<ResourceAt x="7" y="0" resource="H"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="16"/>
+		</Effects>
+	</Building>
+	<Building name="goose" emoji="🪿" color="#e27022">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="G"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="S"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="gorilla" emoji="🦍" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="G"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="I"/>
+			<ResourceAt x="4" y="0" resource="L"/>
+			<ResourceAt x="5" y="0" resource="L"/>
+			<ResourceAt x="6" y="0" resource="A"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="hamster" emoji="🐹" color="#ea5a47">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="H"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="M"/>
+			<ResourceAt x="3" y="0" resource="S"/>
+			<ResourceAt x="4" y="0" resource="T"/>
+			<ResourceAt x="5" y="0" resource="E"/>
+			<ResourceAt x="6" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="12"/>
+		</Effects>
+	</Building>
+	<Building name="hedgehog" emoji="🦔" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="H"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="D"/>
+			<ResourceAt x="3" y="0" resource="G"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+			<ResourceAt x="5" y="0" resource="H"/>
+			<ResourceAt x="6" y="0" resource="O"/>
+			<ResourceAt x="7" y="0" resource="G"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="17"/>
+		</Effects>
+	</Building>
+	<Building name="honeybee" emoji="🐝" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="H"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="N"/>
+			<ResourceAt x="3" y="0" resource="E"/>
+			<ResourceAt x="4" y="0" resource="Y"/>
+			<ResourceAt x="5" y="0" resource="B"/>
+			<ResourceAt x="6" y="0" resource="E"/>
+			<ResourceAt x="7" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="16"/>
+		</Effects>
+	</Building>
+	<Building name="horse" emoji="🐎" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="H"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="S"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="jellyfish" emoji="🪼" color="#8967aa">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="J"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="L"/>
+			<ResourceAt x="3" y="0" resource="L"/>
+			<ResourceAt x="4" y="0" resource="Y"/>
+			<ResourceAt x="5" y="0" resource="F"/>
+			<ResourceAt x="6" y="0" resource="I"/>
+			<ResourceAt x="7" y="0" resource="S"/>
+			<ResourceAt x="8" y="0" resource="H"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="25"/>
+		</Effects>
+	</Building>
+	<Building name="kangaroo" emoji="🦘" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="K"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="N"/>
+			<ResourceAt x="3" y="0" resource="G"/>
+			<ResourceAt x="4" y="0" resource="A"/>
+			<ResourceAt x="5" y="0" resource="R"/>
+			<ResourceAt x="6" y="0" resource="O"/>
+			<ResourceAt x="7" y="0" resource="O"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="13"/>
+		</Effects>
+	</Building>
+	<Building name="koala" emoji="🐨" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="K"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="L"/>
+			<ResourceAt x="4" y="0" resource="A"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="leopard" emoji="🐆" color="#f4aa41">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="L"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="P"/>
+			<ResourceAt x="4" y="0" resource="A"/>
+			<ResourceAt x="5" y="0" resource="R"/>
+			<ResourceAt x="6" y="0" resource="D"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="10"/>
+		</Effects>
+	</Building>
+	<Building name="lion" emoji="🦁" color="#a57939">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="L"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="4"/>
+		</Effects>
+	</Building>
+	<Building name="lizard" emoji="🦎" color="#b1cc33">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="L"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="Z"/>
+			<ResourceAt x="3" y="0" resource="A"/>
+			<ResourceAt x="4" y="0" resource="R"/>
+			<ResourceAt x="5" y="0" resource="D"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="16"/>
+		</Effects>
+	</Building>
+	<Building name="llama" emoji="🦙" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="L"/>
+			<ResourceAt x="1" y="0" resource="L"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="M"/>
+			<ResourceAt x="4" y="0" resource="A"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="7"/>
+		</Effects>
+	</Building>
+	<Building name="mammoth" emoji="🦣" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="M"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="M"/>
+			<ResourceAt x="3" y="0" resource="M"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="T"/>
+			<ResourceAt x="6" y="0" resource="H"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="16"/>
+		</Effects>
+	</Building>
+	<Building name="monkey" emoji="🐒" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="M"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="N"/>
+			<ResourceAt x="3" y="0" resource="K"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+			<ResourceAt x="5" y="0" resource="Y"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="15"/>
+		</Effects>
+	</Building>
+	<Building name="moose" emoji="🫎" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="M"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="S"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="7"/>
+		</Effects>
+	</Building>
+	<Building name="mosquito" emoji="🦟" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="M"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="S"/>
+			<ResourceAt x="3" y="0" resource="Q"/>
+			<ResourceAt x="4" y="0" resource="U"/>
+			<ResourceAt x="5" y="0" resource="I"/>
+			<ResourceAt x="6" y="0" resource="T"/>
+			<ResourceAt x="7" y="0" resource="O"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="19"/>
+		</Effects>
+	</Building>
+	<Building name="mouse" emoji="🐁" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="M"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="U"/>
+			<ResourceAt x="3" y="0" resource="S"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="7"/>
+		</Effects>
+	</Building>
+	<Building name="narwhal" emoji="" color="#d0cfce">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="N"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="W"/>
+			<ResourceAt x="4" y="0" resource="H"/>
+			<ResourceAt x="5" y="0" resource="A"/>
+			<ResourceAt x="6" y="0" resource="L"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="13"/>
+		</Effects>
+	</Building>
+	<Building name="octopus" emoji="🐙" color="#d22f27">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="O"/>
+			<ResourceAt x="1" y="0" resource="C"/>
+			<ResourceAt x="2" y="0" resource="T"/>
+			<ResourceAt x="3" y="0" resource="O"/>
+			<ResourceAt x="4" y="0" resource="P"/>
+			<ResourceAt x="5" y="0" resource="U"/>
+			<ResourceAt x="6" y="0" resource="S"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="11"/>
+		</Effects>
+	</Building>
+	<Building name="orangutan" emoji="🦧" color="#e27022">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="O"/>
+			<ResourceAt x="1" y="0" resource="R"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="N"/>
+			<ResourceAt x="4" y="0" resource="G"/>
+			<ResourceAt x="5" y="0" resource="U"/>
+			<ResourceAt x="6" y="0" resource="T"/>
+			<ResourceAt x="7" y="0" resource="A"/>
+			<ResourceAt x="8" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="10"/>
+		</Effects>
+	</Building>
+	<Building name="orca" emoji="" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="O"/>
+			<ResourceAt x="1" y="0" resource="R"/>
+			<ResourceAt x="2" y="0" resource="C"/>
+			<ResourceAt x="3" y="0" resource="A"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="otter" emoji="🦦" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="O"/>
+			<ResourceAt x="1" y="0" resource="T"/>
+			<ResourceAt x="2" y="0" resource="T"/>
+			<ResourceAt x="3" y="0" resource="E"/>
+			<ResourceAt x="4" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="5"/>
+		</Effects>
+	</Building>
+	<Building name="owl" emoji="🦉" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="O"/>
+			<ResourceAt x="1" y="0" resource="W"/>
+			<ResourceAt x="2" y="0" resource="L"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="ox" emoji="🐂" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="O"/>
+			<ResourceAt x="1" y="0" resource="X"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="panda" emoji="🐼" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="P"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="N"/>
+			<ResourceAt x="3" y="0" resource="D"/>
+			<ResourceAt x="4" y="0" resource="A"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="parrot" emoji="🦜" color="#1e50a0">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="P"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="R"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="T"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="peacock" emoji="🦚" color="#1e50a0">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="P"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="C"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="C"/>
+			<ResourceAt x="6" y="0" resource="K"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="17"/>
+		</Effects>
+	</Building>
+	<Building name="penguin" emoji="🐧" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="P"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="N"/>
+			<ResourceAt x="3" y="0" resource="G"/>
+			<ResourceAt x="4" y="0" resource="U"/>
+			<ResourceAt x="5" y="0" resource="I"/>
+			<ResourceAt x="6" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="10"/>
+		</Effects>
+	</Building>
+	<Building name="pig" emoji="🐖" color="#e67a94">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="P"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="G"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="pigeon" emoji="" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="P"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="G"/>
+			<ResourceAt x="3" y="0" resource="E"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="poodle" emoji="🐩" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="P"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="D"/>
+			<ResourceAt x="4" y="0" resource="L"/>
+			<ResourceAt x="5" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="rabbit" emoji="🐇" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="R"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="B"/>
+			<ResourceAt x="3" y="0" resource="B"/>
+			<ResourceAt x="4" y="0" resource="I"/>
+			<ResourceAt x="5" y="0" resource="T"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="10"/>
+		</Effects>
+	</Building>
+	<Building name="raccoon" emoji="🦝" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="R"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="C"/>
+			<ResourceAt x="3" y="0" resource="C"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="O"/>
+			<ResourceAt x="6" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="11"/>
+		</Effects>
+	</Building>
+	<Building name="ram" emoji="🐏" color="#a57939">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="R"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="M"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="5"/>
+		</Effects>
+	</Building>
+	<Building name="rat" emoji="🐀" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="R"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="T"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="3"/>
+		</Effects>
+	</Building>
+	<Building name="rhinoceros" emoji="🦏" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="R"/>
+			<ResourceAt x="1" y="0" resource="H"/>
+			<ResourceAt x="2" y="0" resource="I"/>
+			<ResourceAt x="3" y="0" resource="N"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="C"/>
+			<ResourceAt x="6" y="0" resource="E"/>
+			<ResourceAt x="7" y="0" resource="R"/>
+			<ResourceAt x="8" y="0" resource="O"/>
+			<ResourceAt x="9" y="0" resource="S"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="15"/>
+		</Effects>
+	</Building>
+	<Building name="rooster" emoji="🐓" color="#a57939">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="R"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="S"/>
+			<ResourceAt x="4" y="0" resource="T"/>
+			<ResourceAt x="5" y="0" resource="E"/>
+			<ResourceAt x="6" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="7"/>
+		</Effects>
+	</Building>
+	<Building name="sauropod" emoji="🦕" color="#a57939">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="A"/>
+			<ResourceAt x="2" y="0" resource="U"/>
+			<ResourceAt x="3" y="0" resource="R"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="P"/>
+			<ResourceAt x="6" y="0" resource="O"/>
+			<ResourceAt x="7" y="0" resource="D"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="11"/>
+		</Effects>
+	</Building>
+	<Building name="scorpion" emoji="🦂" color="#d22f27">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="C"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="R"/>
+			<ResourceAt x="4" y="0" resource="P"/>
+			<ResourceAt x="5" y="0" resource="I"/>
+			<ResourceAt x="6" y="0" resource="O"/>
+			<ResourceAt x="7" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="12"/>
+		</Effects>
+	</Building>
+	<Building name="seal" emoji="🦭" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="L"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="4"/>
+		</Effects>
+	</Building>
+	<Building name="shark" emoji="🦈" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="H"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="R"/>
+			<ResourceAt x="4" y="0" resource="K"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="12"/>
+		</Effects>
+	</Building>
+	<Building name="skunk" emoji="🦨" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="K"/>
+			<ResourceAt x="2" y="0" resource="U"/>
+			<ResourceAt x="3" y="0" resource="N"/>
+			<ResourceAt x="4" y="0" resource="K"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="13"/>
+		</Effects>
+	</Building>
+	<Building name="sloth" emoji="🦥" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="L"/>
+			<ResourceAt x="2" y="0" resource="O"/>
+			<ResourceAt x="3" y="0" resource="T"/>
+			<ResourceAt x="4" y="0" resource="H"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="snail" emoji="🐌" color="#6a462f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="N"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="I"/>
+			<ResourceAt x="4" y="0" resource="L"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="5"/>
+		</Effects>
+	</Building>
+	<Building name="snake" emoji="🐍" color="#5c9e31">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="N"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="K"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="spider" emoji="🕷️" color="#9b9b9a">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="P"/>
+			<ResourceAt x="2" y="0" resource="I"/>
+			<ResourceAt x="3" y="0" resource="D"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+			<ResourceAt x="5" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="swan" emoji="🦢" color="#f4aa41">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="S"/>
+			<ResourceAt x="1" y="0" resource="W"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="7"/>
+		</Effects>
+	</Building>
+	<Building name="tiger" emoji="🐅" color="#d0cfce">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="T"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="G"/>
+			<ResourceAt x="3" y="0" resource="E"/>
+			<ResourceAt x="4" y="0" resource="R"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="turkey" emoji="🦃" color="#a57939">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="T"/>
+			<ResourceAt x="1" y="0" resource="U"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="K"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+			<ResourceAt x="5" y="0" resource="Y"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="13"/>
+		</Effects>
+	</Building>
+	<Building name="turtle" emoji="🐢" color="#5c9e31">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="T"/>
+			<ResourceAt x="1" y="0" resource="U"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="T"/>
+			<ResourceAt x="4" y="0" resource="L"/>
+			<ResourceAt x="5" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="6"/>
+		</Effects>
+	</Building>
+	<Building name="unicorn" emoji="🦄" color="#61b2e4">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="U"/>
+			<ResourceAt x="1" y="0" resource="N"/>
+			<ResourceAt x="2" y="0" resource="I"/>
+			<ResourceAt x="3" y="0" resource="C"/>
+			<ResourceAt x="4" y="0" resource="O"/>
+			<ResourceAt x="5" y="0" resource="R"/>
+			<ResourceAt x="6" y="0" resource="N"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="whale" emoji="🐋" color="#61b2e4">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="W"/>
+			<ResourceAt x="1" y="0" resource="H"/>
+			<ResourceAt x="2" y="0" resource="A"/>
+			<ResourceAt x="3" y="0" resource="L"/>
+			<ResourceAt x="4" y="0" resource="E"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="11"/>
+		</Effects>
+	</Building>
+	<Building name="wing" emoji="🪽" color="#d0cfce">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="W"/>
+			<ResourceAt x="1" y="0" resource="I"/>
+			<ResourceAt x="2" y="0" resource="N"/>
+			<ResourceAt x="3" y="0" resource="G"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="8"/>
+		</Effects>
+	</Building>
+	<Building name="wolf" emoji="🐺" color="#3f3f3f">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="W"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="L"/>
+			<ResourceAt x="3" y="0" resource="F"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="10"/>
+		</Effects>
+	</Building>
+	<Building name="worm" emoji="🪱" color="#e67a94">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="W"/>
+			<ResourceAt x="1" y="0" resource="O"/>
+			<ResourceAt x="2" y="0" resource="R"/>
+			<ResourceAt x="3" y="0" resource="M"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="9"/>
+		</Effects>
+	</Building>
+	<Building name="zebra" emoji="🦓" color="#d0cfce">
+		<Blueprint>
+			<ResourceAt x="0" y="0" resource="Z"/>
+			<ResourceAt x="1" y="0" resource="E"/>
+			<ResourceAt x="2" y="0" resource="B"/>
+			<ResourceAt x="3" y="0" resource="R"/>
+			<ResourceAt x="4" y="0" resource="A"/>
+		</Blueprint>
+		<Effects>
+			<FlatPointsEffect points="16"/>
+		</Effects>
+	</Building>
+
+	<!-- Anfangszustand der Spielbretter -->
+	<Board width="10" height="10">
+		<ResourceAt x="0" y="0" resource="U"/>
+		<ResourceAt x="1" y="0" resource="H"/>
+		<ResourceAt x="2" y="0" resource="M"/>
+		<ResourceAt x="3" y="0" resource="C"/>
+		<ResourceAt x="4" y="0" resource="R"/>
+		<ResourceAt x="5" y="0" resource="A"/>
+		<ResourceAt x="6" y="0" resource="T"/>
+		<ResourceAt x="7" y="0" resource="E"/>
+		<ResourceAt x="8" y="0" resource="J"/>
+		<ResourceAt x="9" y="0" resource="J"/>
+		<ResourceAt x="0" y="1" resource="S"/>
+		<ResourceAt x="1" y="1" resource="G"/>
+		<ResourceAt x="2" y="1" resource="O"/>
+		<ResourceAt x="3" y="1" resource="L"/>
+		<ResourceAt x="4" y="1" resource="D"/>
+		<ResourceAt x="5" y="1" resource="F"/>
+		<ResourceAt x="6" y="1" resource="I"/>
+		<ResourceAt x="7" y="1" resource="S"/>
+		<ResourceAt x="8" y="1" resource="H"/>
+		<ResourceAt x="9" y="1" resource="M"/>
+		<ResourceAt x="0" y="2" resource="Y"/>
+		<ResourceAt x="1" y="2" resource="L"/>
+		<ResourceAt x="2" y="2" resource="F"/>
+		<ResourceAt x="3" y="2" resource="R"/>
+		<ResourceAt x="4" y="2" resource="E"/>
+		<ResourceAt x="5" y="2" resource="T"/>
+		<ResourceAt x="6" y="2" resource="T"/>
+		<ResourceAt x="7" y="2" resource="U"/>
+		<ResourceAt x="8" y="2" resource="B"/>
+		<ResourceAt x="9" y="2" resource="F"/>
+		<ResourceAt x="0" y="3" resource="B"/>
+		<ResourceAt x="1" y="3" resource="I"/>
+		<ResourceAt x="2" y="3" resource="L"/>
+		<ResourceAt x="3" y="3" resource="P"/>
+		<ResourceAt x="4" y="3" resource="S"/>
+		<ResourceAt x="5" y="3" resource="G"/>
+		<ResourceAt x="6" y="3" resource="G"/>
+		<ResourceAt x="7" y="3" resource="O"/>
+		<ResourceAt x="8" y="3" resource="U"/>
+		<ResourceAt x="9" y="3" resource="P"/>
+		<ResourceAt x="0" y="4" resource="R"/>
+		<ResourceAt x="1" y="4" resource="Z"/>
+		<ResourceAt x="2" y="4" resource="A"/>
+		<ResourceAt x="3" y="4" resource="E"/>
+		<ResourceAt x="4" y="4" resource="R"/>
+		<ResourceAt x="5" y="4" resource="I"/>
+		<ResourceAt x="6" y="4" resource="B"/>
+		<ResourceAt x="7" y="4" resource="M"/>
+		<ResourceAt x="8" y="4" resource="T"/>
+		<ResourceAt x="9" y="4" resource="D"/>
+		<ResourceAt x="0" y="5" resource="L"/>
+		<ResourceAt x="1" y="5" resource="A"/>
+		<ResourceAt x="2" y="5" resource="M"/>
+		<ResourceAt x="3" y="5" resource="M"/>
+		<ResourceAt x="4" y="5" resource="O"/>
+		<ResourceAt x="5" y="5" resource="P"/>
+		<ResourceAt x="6" y="5" resource="P"/>
+		<ResourceAt x="7" y="5" resource="W"/>
+		<ResourceAt x="8" y="5" resource="N"/>
+		<ResourceAt x="9" y="5" resource="U"/>
+		<ResourceAt x="0" y="6" resource="A"/>
+		<ResourceAt x="1" y="6" resource="R"/>
+		<ResourceAt x="2" y="6" resource="I"/>
+		<ResourceAt x="3" y="6" resource="S"/>
+		<ResourceAt x="4" y="6" resource="H"/>
+		<ResourceAt x="5" y="6" resource="A"/>
+		<ResourceAt x="6" y="6" resource="R"/>
+		<ResourceAt x="7" y="6" resource="K"/>
+		<ResourceAt x="8" y="6" resource="A"/>
+		<ResourceAt x="9" y="6" resource="C"/>
+		<ResourceAt x="0" y="7" resource="R"/>
+		<ResourceAt x="1" y="7" resource="D"/>
+		<ResourceAt x="2" y="7" resource="N"/>
+		<ResourceAt x="3" y="7" resource="Y"/>
+		<ResourceAt x="4" y="7" resource="L"/>
+		<ResourceAt x="5" y="7" resource="W"/>
+		<ResourceAt x="6" y="7" resource="O"/>
+		<ResourceAt x="7" y="7" resource="P"/>
+		<ResourceAt x="8" y="7" resource="W"/>
+		<ResourceAt x="9" y="7" resource="K"/>
+		<ResourceAt x="0" y="8" resource="O"/>
+		<ResourceAt x="1" y="8" resource="A"/>
+		<ResourceAt x="2" y="8" resource="G"/>
+		<ResourceAt x="3" y="8" resource="U"/>
+		<ResourceAt x="4" y="8" resource="L"/>
+		<ResourceAt x="5" y="8" resource="E"/>
+		<ResourceAt x="6" y="8" resource="B"/>
+		<ResourceAt x="7" y="8" resource="J"/>
+		<ResourceAt x="8" y="8" resource="S"/>
+		<ResourceAt x="9" y="8" resource="U"/>
+		<ResourceAt x="0" y="9" resource="C"/>
+		<ResourceAt x="1" y="9" resource="E"/>
+		<ResourceAt x="2" y="9" resource="O"/>
+		<ResourceAt x="3" y="9" resource="D"/>
+		<ResourceAt x="4" y="9" resource="X"/>
+		<ResourceAt x="5" y="9" resource="D"/>
+		<ResourceAt x="6" y="9" resource="W"/>
+		<ResourceAt x="7" y="9" resource="I"/>
+		<ResourceAt x="8" y="9" resource="N"/>
+	</Board>
+</KleineStaedteGameConfiguration>
