@@ -115,7 +115,7 @@ public class GameBoard {
      *
      * @throws IllegalStateException if the anchor cell is not empty or if a resource position is invalid
      */
-    public void placeBuilding(int x, int y, Building building, ImmutableList<Position> resources) {
+    public void placeBuilding(int x, int y, Building building, List<Position> resources) {
         if (!isInside(x, y)) {
             throw new IllegalArgumentException("Position is outside the board.");
         }
@@ -185,7 +185,7 @@ public class GameBoard {
 
         // ---------- Phase 1: Place resource ----------
         Position resPos = move.getPhaseOneResourcePlacementPosition();
-        String resName = move.getHammerSelectedResource();
+        String resName = move.getHammerSelectedResource();    // TODO: JavaDoc
 
         if (resPos == null || resName == null) {
             throw new IllegalArgumentException("Phase 1 data is missing in the move.");
@@ -235,18 +235,12 @@ public class GameBoard {
         return moves;
     }
 
-    /**
-     * Determines all possible building moves for phase 2:
-     * placing a new building by matching blueprints against the board.
-     *
-     * @param blueprints List of available blueprints.
-     * @return Map that links each possible Building to all of its valid PlacementOptions.
-     */
-    public Map<Building, List<PlacementOption>> validMoves2(List<Blueprint> blueprints) {
+    // TODO: JavaDoc
+    public Map<Building, List<PlacementOption>> validMoves2(List<Building> buildings) {
         Map<Building, List<PlacementOption>> moves = new HashMap<>();
-
-        for (Blueprint bp : blueprints) {
-            Building building = new Building(bp); 
+        
+        for (Building building : buildings) {
+            Blueprint bp = building.getBlueprint();
             Map<Position, List<PlacementOption>> matchMap = PatternMatching.findPatterns(this, bp);
             List<PlacementOption> placements = new ArrayList<>();
             for (Position anchor : matchMap.keySet()) {
@@ -256,9 +250,8 @@ public class GameBoard {
                 moves.put(building, placements);
             }
         }
-        return moves;
+	return moves;
     }
-
 
 
 
@@ -277,24 +270,25 @@ public class GameBoard {
             throw new IllegalArgumentException("Invalid move: position is not empty or out of range.");
         }
     }
+	
+    // TODO: JavaDoc
+    public void verifyMove2(Building building, PlacementOption pos, List<Building> buildings) {
+        boolean isValid = validMoves2(buildings).values().stream()
+            .anyMatch(list -> list.contains(pos));
 
-    /**
-     * Verifies if placing the given building at the specified placement option is valid
-     * and executes the move if valid.
-     *
-     * @param building The building to place.
-     * @param pos The placement option (blueprint + anchor point).
-     * @param blueprints List of blueprints to validate the move.
-     * @throws IllegalArgumentException if the move is invalid.
-     */
-    public void verifyMove2(Building building, PlacementOption pos, List<Blueprint> blueprints) {
-        if (validMoves2(blueprints).contains(pos)) {
-            placeBuilding(pos.getAnchor().getX(), pos.getAnchor().getY(), building, pos.getBlueprint());
+        if (isValid) {
+            placeBuilding(
+                pos.getAnchor().getX(),
+                pos.getAnchor().getY(),
+                building,
+                new ImmutableList<>()
+            );
         } else {
             throw new IllegalArgumentException("Invalid move: building placement not allowed at this position.");
         }
     }
     
+    // TODO: JavaDoc
     public List <Position> getPlacementOption(Building building, Position pos) {
         Blueprint blueprint = building.getBlueprint();
 
