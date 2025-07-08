@@ -32,11 +32,9 @@ public class Main {
 			Arrays.asList()
 		);
 
-		Reader gameConfigReader = null;
 		Config gameConfig = null;
 		try {
-			gameConfigReader = new FileReader(settings.gameConfigurationFile);
-			gameConfig = new Config(gameConfigReader);
+			gameConfig = new Config(new FileReader(settings.gameConfigurationFile));
 		} catch (InvalidConfigException | ParserConfigurationException | SAXException | IOException e) {
 			Logger.error(e);
 			System.exit(1);
@@ -68,17 +66,24 @@ public class Main {
 			switch (settings.playerTypes.get(i)) {
 				case PlayerType.HUMAN:
 					try {
-						players[i] = new HumanPlayer(gameConfigReader, playerCount, i, boards, settings.playerNames.get(i), gui);
+						players[i] = new HumanPlayer(
+							new FileReader(settings.gameConfigurationFile),
+							playerCount,
+							i,
+							boards,
+							settings.playerNames.get(i),
+							gui
+						);
 					} catch (Exception e) {
 						Logger.error(e);
 						System.exit(1);
 					}
 					break;
 				case PlayerType.RANDOM_AI:
-					// TODO: players[i] = new RandomAI(gameConfigReader, playerCount, i, boards, settings.playerNames.get(i));
+					// TODO: players[i] = new RandomAI(new FileReader(settings.gameConfigurationFile), playerCount, i, boards, settings.playerNames.get(i));
 					break;
 				case PlayerType.CHEATING_AI:
-					// TODO: players[i] = new CheatingAI(gameConfigReader, playerCount, i, boards, settings.playerNames.get(i));
+					// TODO: players[i] = new CheatingAI(new FileReader(settings.gameConfigurationFile), playerCount, i, boards, settings.playerNames.get(i));
 					break;
 				case PlayerType.SIMPLE_AI:
 					Logger.error("Simple AI player type not supported");

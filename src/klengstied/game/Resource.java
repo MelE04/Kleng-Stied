@@ -11,7 +11,7 @@ import sag.elements.GEmoji;
 public class Resource {
 
     /**
-     * A map of all resources, indexed by their names.
+     * A map of one instance of each resource, indexed by their names.
      */
     private static HashMap<String, Resource> resources = new HashMap<>();
 
@@ -48,10 +48,10 @@ public class Resource {
         this.name = name;
         this.emoji = emoji;
         this.color = color;
-        if (resources.containsKey(name)) {
-            throw new IllegalArgumentException("Resource " + name + " already exists.");
+
+        if (!resources.containsKey(name)) {
+            resources.put(name, this);
         }
-        resources.put(name, this);
     }
 
     /**

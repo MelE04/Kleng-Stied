@@ -15,7 +15,7 @@ import sag.elements.GEmoji;
 public class Building {
 
     /**
-     * A map of all buildings, indexed by their names.
+     * A map of one instance of each building, indexed by their names.
      */
     private static HashMap<String, Building> buildings = new HashMap<>();
 
@@ -63,10 +63,10 @@ public class Building {
         this.color = color;
         this.blueprint = blueprint;
         this.effects = effects;
-        if (buildings.containsKey(name)) {
-            throw new IllegalArgumentException("Building " + name + " already exists.");
+
+        if (!buildings.containsKey(name)) {
+            buildings.put(name, this);
         }
-        buildings.put(name, this);
     }
 
     /**
