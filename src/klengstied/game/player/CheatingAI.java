@@ -17,8 +17,8 @@ public class CheatingAI extends RandomAI {
      * @param name Playername
      * @param gui the gui
      */
-    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res, Resource hammerRes) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name, res, hammerRes);
+    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res) throws Exception{
+        super(gameConfigurationXML, numplayers, playerid, allBoards, name, res);
     }
 
     /**
@@ -31,14 +31,14 @@ public class CheatingAI extends RandomAI {
         boolean hamPlay = (super.getHammerPlayer == playerid);
         if(hamPlay){
             int randomRes = rand.nextInt(res.length);
-            hammerRes = res[randomRes];
+            super.hammerRes = res[randomRes];
         }
         int rx = rand.nextInt(allBoards[playerid].getGrid().length);
         int ry = rand.nextInt(allBoards[playerid].getGrid().length);
         Position p = new Position(rx,ry);
         if(hamPlay){
-            super.updateOthers(new Move(hammerRes.getName(), p));
-            return new Move(hammerRes.getName(), p);
+            super.updateOthers(new Move(super.hammerRes.getName(), p));
+            return new Move(super.hammerRes.getName(), p);
         }
         super.updateOthers(new Move(p));
         return new Move(p);
