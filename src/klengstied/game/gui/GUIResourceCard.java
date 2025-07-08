@@ -4,6 +4,7 @@ import sag.elements.GGroup;
 import sag.elements.shapes.GRect;
 import sag.elements.GEmoji;
 import sag.elements.GText;
+import sag.EmojiNotFoundException;
 
 import java.awt.Color;
 
@@ -22,10 +23,14 @@ public class GUIResourceCard extends GGroup {
         this.addChild(rect);
 
         //Bild der Ressource
-        GEmoji em = res.getEmoji();
-        em.setScale(1.2f);
-        em.setPosition(10,20);
-        this.addChild(em);
+        try{
+            GEmoji em = new GEmoji(res.getEmoji().toString());
+            em.setScale(1.2f);
+            em.setPosition(10,20);
+            this.addChild(em);
+        } catch (EmojiNotFoundException e){
+            System.err.println("Emoji not found: " + e.getMessage());
+        }
 
 
         //Name der Ressource

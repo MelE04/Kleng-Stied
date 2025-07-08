@@ -6,6 +6,7 @@ import sag.elements.shapes.GLine;
 import sag.elements.GEmoji;
 import sag.elements.GText;
 import sag.elements.GTextBlock;
+import sag.EmojiNotFoundException;
 
 import kleinestaedte.preset.effects.Effect;
 import kleinestaedte.preset.Position;
@@ -49,10 +50,14 @@ public class GUIBuildingCard extends GGroup {
             GRect resRect = new GRect(60+p.getX()*13, 60+p.getY()*13,13,13,true);
             resRect.setFill(r.getColor());
             this.addChild(resRect);
-            GEmoji emo = r.getEmoji();
-            emo.setScale(0.2f);
-            emo.setPosition((float)(60+p.getX()*13), (float)(60+p.getY()*13));
-            this.addChild(emo);
+            try{
+                GEmoji emo = new GEmoji(r.getEmoji().toString());
+                emo.setScale(0.2f);
+                emo.setPosition((float)(60+p.getX()*13), (float)(60+p.getY()*13));
+                this.addChild(emo);
+            } catch (EmojiNotFoundException e){
+                System.err.println("Emoji not found: " + e.getMessage());
+            }
         }
 
         //Trennlinie zum Text
