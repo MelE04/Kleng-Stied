@@ -149,11 +149,7 @@ public class Config {
         InputSource inputSource = new InputSource(reader);
         Document document = builder.parse(inputSource);
 
-        // Validate encoding and XML version
-        String encoding = document.getInputEncoding();
-        if (encoding == null || !encoding.equals("UTF-8")) {
-            throw new InvalidConfigException("Encoding must be UTF-8. Found: " + encoding);
-        }
+        // Validate XML version
         String xmlVersion = document.getXmlVersion();
         if (xmlVersion == null || !xmlVersion.equals("1.0")) {
             throw new InvalidConfigException("XML version must be 1.0. Found: " + xmlVersion);

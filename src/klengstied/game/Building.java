@@ -20,6 +20,13 @@ public class Building {
     private static HashMap<String, Building> buildings = new HashMap<>();
 
     /**
+     * Clears all static state in Building class for test isolation.
+     */
+    public static void clearStaticState() {
+        buildings.clear();
+    }
+
+    /**
      * The name of the building, used for identification and display purposes.
      */
     private String name;

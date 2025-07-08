@@ -101,6 +101,18 @@
         <delete dir="${build.dir}"/>
     </target>
 
+    <!-- run tests -->
+    <target name="test" depends="build">
+        <java classname="test.klengstied.MetaTestingSuite" fork="true">
+            <classpath>
+                <pathelement location="${build.dir}"/>
+                <fileset dir="${lib.dir}">
+                    <include name="*.jar"/>
+                </fileset>
+            </classpath>
+        </java>
+    </target>
+
     <!-- deploy generated documentation to public folder used for gitlab-pages, only used internal via pipeline -->
     <target name="deploy" depends="init-deploy,doc">
         <copy todir="${deploy.dir}">
