@@ -31,10 +31,9 @@ public class RandomAI extends EPlayer {
      * @param res all resources
      * @param hammerRes the resource picked by the hammer player
      */
-    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res, Resource hammerRes) throws Exception{
+    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res) throws Exception{
         super(gameConfigurationXML, numplayers, playerid, allBoards, name);
         this.res = res;
-        this.hammerRes = hammerRes;
     }
 
     /**
