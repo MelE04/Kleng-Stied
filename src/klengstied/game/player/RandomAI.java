@@ -58,11 +58,7 @@ public class RandomAI extends EPlayer {
         if(r == 0){
             return noBuilding(hamPlay, randomResPos);
         } else {
-            List<Blueprint> blueprints = new ArrayList<>();
-            for(Building b: bui){
-                blueprints.add(b.getBlueprint());
-            }
-            Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2(blueprints);
+            Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2(List.of(bui));
             if(two.isEmpty()) return noBuilding(hamPlay, randomResPos);
             List<Building> buildings = new ArrayList<>(two.keySet());
             Building randomBui = buildings.get(rand.nextInt(buildings.size()));
@@ -124,7 +120,7 @@ public class RandomAI extends EPlayer {
     /**
      * help method
      * @param hamPlay whether the player has the hammer
-     * @param ramdomResPos picked position for the resource
+     * @param randomResPos picked position for the resource
      * @return move made
      */
     private Move noBuilding(boolean hamPlay, Position randomResPos){
