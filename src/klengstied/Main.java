@@ -46,6 +46,13 @@ public class Main {
 
 		GameBoard[] boards = new GameBoard[playerCount];
 		EPlayer[] players = new EPlayer[playerCount];
+		BoardSetup boardSetup = gameConfig.getBoardSetup();
+
+		// Initialize boards before players so that all boards are available for the players
+		for (int i = 0 ; i < playerCount ; i++) {
+			boards[i] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
+			boards[i].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
+		}
 
 		GUI gui = null;
 		if ( settings.showGUI || settings.playerTypes.contains(PlayerType.HUMAN) ) {
@@ -55,14 +62,6 @@ public class Main {
 				boards,
 				playerCount
 			);
-		}
-
-		BoardSetup boardSetup = gameConfig.getBoardSetup();
-
-		// Initialize boards before players so that all boards are available for the players
-		for (int i = 0 ; i < playerCount ; i++) {
-			boards[i] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
-			boards[i].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
 		}
 
 		for (int i = 0 ; i < playerCount ; i++) {
@@ -112,7 +111,16 @@ public class Main {
 			currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
 		} while (!gameFinished);
 
-		ImmutableList<Integer> scores = null;
+		ImmutableList<Integer> scores = new ImmutableList<>();
+
+		for (int i = 0 ; i < playerCount ; i++) {
+			try {
+				scores.add(players[i].getScore());
+			} catch (Exception e) {
+				Logger.error(e);
+				System.exit(1);
+			}
+		}
 
 		for ( EPlayer player : players ) {
 			try {

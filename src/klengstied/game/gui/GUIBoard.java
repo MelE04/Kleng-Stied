@@ -21,6 +21,7 @@ public class GUIBoard extends GGroup {
     public GUIBoard(GameBoard board, int space, int player, GUI maingui){
         grid = board.getGrid();
         int size = grid.length;
+        drawGrid = new GUIField[size][size];
         for(int i = 0; i < size; i++){
             for(int j = 0; j < size; j++){
                 Field currentField = grid[i][j];
@@ -31,7 +32,6 @@ public class GUIBoard extends GGroup {
             }
         }
     }
-    
 
     /**
      * Returns GUIField
