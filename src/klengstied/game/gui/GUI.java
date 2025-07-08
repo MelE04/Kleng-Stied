@@ -117,9 +117,10 @@ public class GUI implements PlayerGUIAccess {
         //Gebäude
         for(int i = 0; i < buildings.length; i++){
             buiCards[i] = new GUIBuildingCard(buildings[i]);
-            buiCards[i].setScale((float)(screen.height*0.00082));
+            buiCards[i].setScale((float)(screen.height*0.0006));
             if (buiCards.length>6) buiCards[i].setScale((float)(screen.height*0.0045/buiCards.length));
-        	else buiCards[i].setScale((float)(screen.height*0.00082));
+        	else buiCards[i].setScale((float)(screen.height*0.00062));
+            buiCards[i].setPosition((float)(screen.width*(-0.16)+screen.width*i*0.035*(9.2/resCards.length)),(float)(screen.height*0.5-screen.height*0.45));
             buiCards[i].setMouseEventListener(new BuildingCardListener(this, i));
             group.addChild(buiCards[i]);
         }

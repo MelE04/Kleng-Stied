@@ -19,7 +19,8 @@ public class GUIResourceCard extends GGroup {
     public GUIResourceCard(Resource res){
         GRect rect = new GRect(0,0,100,150,true);
         rect.setStroke(new Color(0,0,0), 5); 
-        rect.setFill(new Color(255,242,211));
+        rect.setFill(res.getColor());
+        rect.setOpacity(0.3f);
         this.addChild(rect);
 
         //Bild der Ressource

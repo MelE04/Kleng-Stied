@@ -33,13 +33,13 @@ public class GUIBuildingCard extends GGroup {
         //Name des Gebäudes
         GText name = new GText(building.getName());
         name.setFontSize(10);
-        name.setPosition(5,10);
+        name.setPosition(-30f,-60f);
         this.addChild(name);
 
         //Bild vom Gebäude
         GEmoji em = building.getEmoji();
         em.setScale(0.8f);
-        em.setPosition(7.5f,20f);
+        em.setPosition(0f,-40f);
         this.addChild(em);
 
         //Bild vom Bauplan
@@ -47,13 +47,13 @@ public class GUIBuildingCard extends GGroup {
         for (ResourceAt res : plan){
             Resource r = res.getResource();
             Position p = res.getPosition();
-            GRect resRect = new GRect(60+p.getX()*13, 60+p.getY()*13,13,13,true);
+            GRect resRect = new GRect(p.getX()*13, p.getY()*13,13,13,true);
             resRect.setFill(r.getColor());
             this.addChild(resRect);
             try{
                 GEmoji emo = new GEmoji(r.getEmoji().toString());
                 emo.setScale(0.2f);
-                emo.setPosition((float)(60+p.getX()*13), (float)(60+p.getY()*13));
+                emo.setPosition((float)(p.getX()*13), (float)(p.getY()*13));
                 this.addChild(emo);
             } catch (EmojiNotFoundException e){
                 System.err.println("Emoji not found: " + e.getMessage());
@@ -61,19 +61,22 @@ public class GUIBuildingCard extends GGroup {
         }
 
         //Trennlinie zum Text
-        GLine line = new GLine(10,70,90,70);
+        GLine line = new GLine(-40f,30f,40f,30f);
+        line.setStroke(new Color(200,200,200),4f);
         this.addChild(line);
 
         //Beschreibung
         List<Effect> effects = building.getEffects();
-        GTextBlock textBlock = new GTextBlock(1, 1, 130);
+        GTextBlock textBlock = new GTextBlock(0, 0, 130);
         String e = "";
         for(Effect ef : effects){
             e += ef.toString() + "\n";
         }
-        GText descri = new GText(e);
-        descri.setFontSize(8);
-        descri.setPosition(5,70);
+        GText deText = new GText(e);
+        GTextBlock descri = new GTextBlock(18f,5f,200f);
+        descri.appendText(deText);
+        descri.setPosition(-40f,50f);
+        this.addChild(descri);
 
         
     }
