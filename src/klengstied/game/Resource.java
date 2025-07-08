@@ -14,6 +14,13 @@ public class Resource {
      * A map of all resources, indexed by their names.
      */
     private static HashMap<String, Resource> resources = new HashMap<>();
+
+    /**
+     * Clears all static state in Resource class for test isolation.
+     */
+    public static void clearStaticState() {
+        resources.clear();
+    }
     
     /**
      * The name of the resource.

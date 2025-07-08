@@ -97,6 +97,10 @@ public class ConfigTest extends TestCase {
                 System.err.println("\n=== Test failed for: " + configFile.getName() + " ===\n");
                 System.err.println("Error: " + e.getMessage());
                 throw e;
+            } finally {
+                // Clear static state in resource and building classes
+                Resource.clearStaticState();
+                Building.clearStaticState();
             }
         }
     }
