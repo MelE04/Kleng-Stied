@@ -30,7 +30,7 @@ public class GUI implements PlayerGUIAccess {
     public Position selectedBuiPos = null;
     private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 
-    public int player; // TODO: Braucht es diesen? Oder Relikt von merge.
+    public int player;
     private int getCurrentPlayer;
     private int getHammerPlayer;
     private EPlayer[] players;
@@ -82,22 +82,22 @@ public class GUI implements PlayerGUIAccess {
         }
         switch(boards.length) {
             case 1:
-                GUIBoards[0].setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
+                GUIBoards[0].setPosition((float)(0-0.1*screen.height),(float)(screen.height*0.5-screen.height*0.25));
                 break;
             case 2:
-                GUIBoards[0].setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
-                GUIBoards[1].setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
+                GUIBoards[0].setPosition((float)(0-0.1*screen.height),(float)(screen.height*0.5-screen.height*0.33));
+                GUIBoards[1].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
                 break;
             case 3:
-                GUIBoards[0].setPosition((float)(screen.height*0.5-screen.height*0.25),0f);
-                GUIBoards[1].setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                GUIBoards[2].setPosition((float)(-screen.width*0.5+screen.width*0.21),0f);
+                GUIBoards[0].setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.1*screen.height));
+                GUIBoards[1].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
+                GUIBoards[2].setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(0-0.1*screen.height));
                 break;
             case 4:
-                GUIBoards[0].setPosition((float)(screen.height*0.5-screen.height*0.25),0f);
-                GUIBoards[1].setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                GUIBoards[2].setPosition((float)(-screen.width*0.5+screen.width*0.21),0f);
-                GUIBoards[3].setPosition(0f,(float)(screen.width*0.5-screen.width*0.21));
+                GUIBoards[0].setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.1*screen.height));
+                GUIBoards[1].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
+                GUIBoards[2].setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(0-0.1*screen.height));
+                GUIBoards[3].setPosition((float)(0-0.1*screen.height),(float)(screen.height*0.5-screen.height*0.33));
                 break;
             default:
                 System.exit(1);

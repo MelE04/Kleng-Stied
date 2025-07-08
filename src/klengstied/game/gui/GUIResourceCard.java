@@ -26,7 +26,7 @@ public class GUIResourceCard extends GGroup {
         try{
             GEmoji em = new GEmoji(res.getEmoji().toString());
             em.setScale(1.2f);
-            em.setPosition(10,20);
+            em.setPosition(0f,20f);
             this.addChild(em);
         } catch (EmojiNotFoundException e){
             System.err.println("Emoji not found: " + e.getMessage());
@@ -36,7 +36,7 @@ public class GUIResourceCard extends GGroup {
         //Name der Ressource
         GText name = new GText(res.getName());
         name.setFontSize(15);
-        name.setPosition(5,10);
+        name.setPosition(-30f,-20f);
         this.addChild(name);
        
     }

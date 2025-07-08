@@ -27,7 +27,9 @@ public class GUIField extends GGroup {
         this.addChild(rect);
         try {
             if (res != null) {
-                this.addChild(new GRect((float)(size * 0.2), (float)(size * 0.2), (float)(size * 0.6), (float)(size * 0.6), true));
+                GRect r = new GRect( 0f, 0f, (float)(size * 0.6), (float)(size * 0.6), true);
+                r.setFill(new Color(120,120,120));
+                this.addChild(r);
                 this.addChild(new GEmoji(res.getEmoji().toString())); 
             } else if (bui != null) {
                 this.addChild(new GEmoji(bui.getEmoji().toString())); 
