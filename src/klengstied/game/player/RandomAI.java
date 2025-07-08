@@ -1,7 +1,6 @@
 package klengstied.game.player;
 
 import kleinestaedte.preset.*;
-import klengstied.game.gui.GUI;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
 import klengstied.game.Building;

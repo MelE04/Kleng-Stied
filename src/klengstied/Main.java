@@ -2,7 +2,6 @@ package klengstied;
 
 import java.util.Arrays;
 import java.io.FileReader;
-import java.io.Reader;
 import java.io.IOException;
 import javax.xml.parsers.ParserConfigurationException;
 import org.xml.sax.SAXException;
