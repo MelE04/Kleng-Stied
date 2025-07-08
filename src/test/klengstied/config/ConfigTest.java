@@ -1,6 +1,7 @@
 package test.klengstied.config;
 
 import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -83,7 +84,7 @@ public class ConfigTest extends TestCase {
             
             incrementTotalTests();
             try {
-                Config config = new Config(configFile);
+                Config config = new Config(new FileReader(configFile));
                 testGameDescription(config);
                 testResources(config);
                 testBuildings(config);
@@ -321,7 +322,7 @@ public class ConfigTest extends TestCase {
     private void testMissingFile() {
         incrementTotalTests();
         try {
-            new Config(new File("nonexistent.xml"));
+            new Config(new FileReader("nonexistent.xml"));
             throw new AssertionError("Should have thrown exception for missing file");
         } catch (IOException e) {
             incrementPassedTests();
@@ -410,7 +411,7 @@ public class ConfigTest extends TestCase {
         }
 
         try {
-            new Config(tempFile);
+            new Config(new FileReader(tempFile));
             throw new AssertionError("Should have thrown exception for " + testName);
         } catch (IOException e) {
             System.out.println("[PASSED] " + testName);
