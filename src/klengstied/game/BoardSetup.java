@@ -1,8 +1,6 @@
 package klengstied.game;
 
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * Represents the initial setup of the game board, containing all buildings and resources

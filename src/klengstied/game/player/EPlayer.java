@@ -4,8 +4,6 @@ import kleinestaedte.preset.*;
 import klengstied.game.GameBoard;
 import klengstied.config.Config;
 
-
-import java.util.List;
 import java.io.Reader;
 
 public abstract class EPlayer implements Player {
