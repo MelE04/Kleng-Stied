@@ -25,7 +25,7 @@ public class CheatingAI extends RandomAI {
      * requests player to make a move, with 80% chance the move is random and legal, with 20% chance the move is random and might be illegal
      * @return the move made
      */
-    public Move request(){
+    public Move request() throws Exception{
         int r = rand.nextInt(5);
         if(r<4) return super.request();
         boolean hamPlay = (super.getHammerPlayer == playerid);

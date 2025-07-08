@@ -42,7 +42,7 @@ public class RandomAI extends EPlayer {
      * requests player to make move
      * @return random legal move
      */
-    public Move request(){
+    public Move request() throws Exception{
         //Resource
         List<Position> emptyFields = allBoards[playerid].validMoves1();
         boolean hamPlay = (getHammerPlayer == playerid);
@@ -123,7 +123,7 @@ public class RandomAI extends EPlayer {
      * @param randomResPos picked position for the resource
      * @return move made
      */
-    private Move noBuilding(boolean hamPlay, Position randomResPos){
+    private Move noBuilding(boolean hamPlay, Position randomResPos) throws Exception{
         if(hamPlay){
             Move moveMade = new Move(hammerRes.getName(), randomResPos);
             updateOthers(moveMade);
@@ -139,7 +139,7 @@ public class RandomAI extends EPlayer {
      * updates the other players
      * @param moveMade the move made by that player
      */
-    protected Move updateOthers(Move moveMade){
+    protected Move updateOthers(Move moveMade) throws Exception{
         allBoards[playerid].makeMove(moveMade);
         for(int i = 0; i < players.length; i++){
             if(i != playerid) players[i].update(moveMade);
