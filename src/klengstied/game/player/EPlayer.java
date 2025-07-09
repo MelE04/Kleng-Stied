@@ -11,6 +11,7 @@ public abstract class EPlayer implements Player {
     public int playerid;
     private int numPlayers;
     private int score;
+    protected Config config;
     public GameBoard[] allBoards;
     public EPlayer[] players;
     protected int getHammerPlayer = 0;
@@ -75,7 +76,7 @@ public abstract class EPlayer implements Player {
         if(numplayers < 1 || playerid > numplayers) throw new Exception("Invalid initialisation in EPlayer!, numpl: " + numplayers + ", playerid: " + playerid);
         this.numPlayers = numplayers;
         this.playerid = playerid;
-        Config parser = new Config(gameConfigurationXML);
+        this.config = new Config(gameConfigurationXML);
     }
 
     /**

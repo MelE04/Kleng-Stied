@@ -16,10 +16,10 @@ import java.util.List;
 
 
 public class RandomAI extends EPlayer {
-    public Resource[] res;
     public Random rand = new Random();
     public Resource hammerRes;
-    public Building[] bui;
+    public List<Resource> res;
+    public List<Building> bui;
 
     /**
      * constructor 
@@ -28,12 +28,11 @@ public class RandomAI extends EPlayer {
      * @param playerid ID of this player
      * @param allBoards start setup of each board sorted by playerIDs
      * @param name Playername
-     * @param res all resources
-     * @param hammerRes the resource picked by the hammer player
      */
-    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res) throws Exception{
+    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name) throws Exception{
         super(gameConfigurationXML, numplayers, playerid, allBoards, name);
-        this.res = res;
+        this.res = new ArrayList<>(this.config.getResources().values());
+        this.bui = new ArrayList<>(this.config.getBuildings().values());
     }
 
     /**
@@ -45,8 +44,8 @@ public class RandomAI extends EPlayer {
         List<Position> emptyFields = allBoards[playerid].validMoves1();
         boolean hamPlay = (getHammerPlayer == playerid);
         if(hamPlay){
-            int randomRes = rand.nextInt(res.length);
-            hammerRes = res[randomRes];
+            int randomRes = rand.nextInt(res.size());
+            hammerRes = res.get(randomRes);
         }
         int randResPos = rand.nextInt(emptyFields.size());
         Position randomResPos = emptyFields.get(randResPos);
@@ -56,7 +55,7 @@ public class RandomAI extends EPlayer {
         if(r == 0){
             return noBuilding(hamPlay, randomResPos);
         } else {
-            Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2(List.of(bui));
+            Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2(bui);
             if(two.isEmpty()) return noBuilding(hamPlay, randomResPos);
             List<Building> buildings = new ArrayList<>(two.keySet());
             Building randomBui = buildings.get(rand.nextInt(buildings.size()));

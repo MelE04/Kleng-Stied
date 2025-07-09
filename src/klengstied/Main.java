@@ -17,8 +17,10 @@ import klengstied.game.GameBoard;
 import klengstied.game.Resource;
 import klengstied.game.BoardSetup;
 import klengstied.game.Building;
+import klengstied.game.player.CheatingAI;
 import klengstied.game.player.EPlayer;
 import klengstied.game.player.HumanPlayer;
+import klengstied.game.player.RandomAI;
 
 public class Main {
 
@@ -79,10 +81,32 @@ public class Main {
 					}
 					break;
 				case PlayerType.RANDOM_AI:
-					// TODO: players[i] = new RandomAI(new FileReader(settings.gameConfigurationFile), playerCount, i, boards, settings.playerNames.get(i));
+					try {
+						players[i] = new RandomAI(
+							new FileReader(settings.gameConfigurationFile),
+							playerCount,
+							i,
+							boards,
+							settings.playerNames.get(i)
+						);
+					} catch (Exception e) {
+						Logger.error(e);
+						System.exit(1);
+					}
 					break;
 				case PlayerType.CHEATING_AI:
-					// TODO: players[i] = new CheatingAI(new FileReader(settings.gameConfigurationFile), playerCount, i, boards, settings.playerNames.get(i));
+					try {
+						players[i] = new CheatingAI(
+							new FileReader(settings.gameConfigurationFile),
+							playerCount,
+							i,
+							boards,
+							settings.playerNames.get(i)
+						);
+					} catch (Exception e) {
+						Logger.error(e);
+						System.exit(1);
+					}
 					break;
 				case PlayerType.SIMPLE_AI:
 					Logger.error("Simple AI player type not supported");

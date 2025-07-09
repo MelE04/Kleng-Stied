@@ -2,7 +2,6 @@ package klengstied.game.player;
 
 import kleinestaedte.preset.*;
 import klengstied.game.GameBoard;
-import klengstied.game.Resource;
 
 import java.io.Reader;
 
@@ -17,8 +16,8 @@ public class CheatingAI extends RandomAI {
      * @param name Playername
      * @param gui the gui
      */
-    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, Resource[] res) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name, res);
+    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name) throws Exception{
+        super(gameConfigurationXML, numplayers, playerid, allBoards, name);
     }
 
     /**
@@ -30,8 +29,8 @@ public class CheatingAI extends RandomAI {
         if(r<4) return super.request();
         boolean hamPlay = (super.getHammerPlayer == playerid);
         if(hamPlay){
-            int randomRes = rand.nextInt(res.length);
-            super.hammerRes = res[randomRes];
+            int randomRes = rand.nextInt(res.size());
+            super.hammerRes = res.get(randomRes);
         }
         int rx = rand.nextInt(allBoards[playerid].getGrid().length);
         int ry = rand.nextInt(allBoards[playerid].getGrid().length);
