@@ -63,7 +63,7 @@
 
             <fileset dir="${src.dir}" defaultexcludes="yes">
                 <include name="**/*.java"/>
-                <exclude name="**/Tests/"/>
+                <exclude name="**/test/"/>
             </fileset>
         </javadoc>
     </target>
@@ -90,7 +90,7 @@
 
     <!-- create prod jar archive from compiled source, excludes Tests, includes icon -->
     <target name="prod" depends="init-export,build">
-        <jar destfile="${dest.dir}/klengstied.jar" basedir="${build.dir}" excludes="**/Tests/">
+        <jar destfile="${dest.dir}/klengstied.jar" basedir="${build.dir}" excludes="**/test/">
             <zipgroupfileset dir="${lib.dir}" includes="**/*.jar"/>
             <fileset dir="." includes="${img.dir}/icons/*"/>
             <manifest>
