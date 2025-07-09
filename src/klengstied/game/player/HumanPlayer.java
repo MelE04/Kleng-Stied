@@ -31,9 +31,6 @@ public class HumanPlayer extends EPlayer {
     public Move request() throws Exception{
         Move moveMade = gui.requestMoveFromCurrentHumanPlayer();
         allBoards[playerid].makeMove(moveMade);
-        for(int i = 0; i < players.length; i++){
-            if(i != playerid) players[i].update(moveMade);
-        }
         return moveMade;
     }
 }
