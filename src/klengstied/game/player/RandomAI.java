@@ -63,11 +63,11 @@ public class RandomAI extends EPlayer {
             PlacementOption pickedPlacementBui = option.get(rand.nextInt(option.size()));
             if(hamPlay){
                 Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
-                updateOthers(moveMade);
+                allBoards[playerid].makeMove(moveMade);
                 return moveMade;
             } else {
                 Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
-                updateOthers(moveMade);
+                allBoards[playerid].makeMove(moveMade);
                 return moveMade;
             }
 
@@ -123,24 +123,12 @@ public class RandomAI extends EPlayer {
     private Move noBuilding(boolean hamPlay, Position randomResPos) throws Exception{
         if(hamPlay){
             Move moveMade = new Move(hammerRes.getName(), randomResPos);
-            updateOthers(moveMade);
+            allBoards[playerid].makeMove(moveMade);
             return moveMade;
         } else {
             Move moveMade = new Move(randomResPos);
-            updateOthers(moveMade);
+            allBoards[playerid].makeMove(moveMade);
             return moveMade;
         }
-    }
-
-    /**
-     * updates the other players
-     * @param moveMade the move made by that player
-     */
-    protected Move updateOthers(Move moveMade) throws Exception{
-        allBoards[playerid].makeMove(moveMade);
-        for(int i = 0; i < players.length; i++){
-            if(i != playerid) players[i].update(moveMade);
-        }
-        return moveMade;
     }
 }

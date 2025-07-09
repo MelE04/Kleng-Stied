@@ -12,6 +12,7 @@ import klengstied.config.Config;
 import klengstied.config.InvalidConfigException;
 import klengstied.game.gui.GUI;
 import kleinestaedte.preset.Logger;
+import kleinestaedte.preset.Move;
 import kleinestaedte.preset.PlayerType;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
@@ -42,6 +43,7 @@ public class Main {
 		}
 
 		int playerCount = settings.playerTypes.size();
+		Logger.info("Starting game with " + playerCount + " players");
 
 		GameBoard[] boards = new GameBoard[playerCount];
 		EPlayer[] players = new EPlayer[playerCount];
@@ -126,17 +128,61 @@ public class Main {
 			}
 		}
 
-		if ( settings.showGUI || settings.playerTypes.contains(PlayerType.HUMAN) ) {
+		if ( gui != null ) {
 			gui.setPlayers(players);
 		}
 
 		boolean gameFinished = false;
-		int currentPlayerWithHammer = 0;
+		int currentPlayerWithHammerID = 0;
 
+		// Game loop
 		do {
-			// Game loop
+			Logger.debug("Player " + currentPlayerWithHammerID + " has the hammer");
 
-			currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
+			for (int i = 0 ; i < playerCount ; i++) {
+				players[i].setHammerPlayer(currentPlayerWithHammerID);
+			}
+			if ( gui != null ) {
+				gui.updateHammerPlayer(currentPlayerWithHammerID);
+			}
+
+			for (int i = 0 ; i < playerCount ; i++) {
+				for (int j = 0 ; j < playerCount ; j++) {
+					players[j].setCurrentPlayer(i);
+				}
+				if ( gui != null ) {
+					gui.updateCurrentPlayer(i);
+				}
+
+				Move move = null;
+				try {
+					move = players[i].request();
+				} catch (Exception e) {
+					Logger.error(e);
+					return;
+				}
+
+				for (int j = 0 ; j < playerCount ; j++) {
+					if ( j != i ) {
+						try {
+							players[j].update(move);
+						} catch (Exception e) {
+							Logger.error(e);
+							return;
+						}
+					}
+				}
+
+				if (!(players[i] instanceof HumanPlayer)) {
+					try {
+						Thread.sleep(settings.delay);
+					} catch (InterruptedException e) {
+						Logger.warn(e);
+					}
+				}
+			}
+
+			currentPlayerWithHammerID = (currentPlayerWithHammerID + 1) % playerCount;
 		} while (!gameFinished);
 
 		ImmutableList<Integer> scores = new ImmutableList<>();
@@ -146,7 +192,7 @@ public class Main {
 				scores.add(players[i].getScore());
 			} catch (Exception e) {
 				Logger.error(e);
-				System.exit(1);
+				return;
 			}
 		}
 
@@ -155,7 +201,7 @@ public class Main {
 				player.verifyGame(scores);
 			} catch (Exception e) {
 				Logger.error(e);
-				System.exit(1);
+				return;
 			}
 		}
 	}

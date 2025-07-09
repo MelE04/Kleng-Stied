@@ -36,10 +36,10 @@ public class CheatingAI extends RandomAI {
         int ry = rand.nextInt(allBoards[playerid].getGrid().length);
         Position p = new Position(rx,ry);
         if(hamPlay){
-            super.updateOthers(new Move(super.hammerRes.getName(), p));
+            allBoards[playerid].makeMove(new Move(super.hammerRes.getName(), p));
             return new Move(super.hammerRes.getName(), p);
         }
-        super.updateOthers(new Move(p));
+        allBoards[playerid].makeMove(new Move(p));
         return new Move(p);
     }
 }
