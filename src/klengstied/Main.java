@@ -133,37 +133,40 @@ public class Main {
 		}
 
 		boolean gameFinished = false;
-		int currentPlayerWithHammerID = 0;
+		int currentPlayerWithHammer = 0;
+		int currentPlayer = 0;
 
 		// Game loop
 		do {
-			Logger.debug("Player " + currentPlayerWithHammerID + " has the hammer");
+			Logger.debug("Player " + currentPlayerWithHammer + " has the hammer");
 
 			for (int i = 0 ; i < playerCount ; i++) {
-				players[i].setHammerPlayer(currentPlayerWithHammerID);
+				players[i].setHammerPlayer(currentPlayerWithHammer);
 			}
 			if ( gui != null ) {
-				gui.updateHammerPlayer(currentPlayerWithHammerID);
+				gui.updateHammerPlayer(currentPlayerWithHammer);
 			}
 
 			for (int i = 0 ; i < playerCount ; i++) {
+				currentPlayer = currentPlayerWithHammer + i % playerCount;
+
 				for (int j = 0 ; j < playerCount ; j++) {
-					players[j].setCurrentPlayer(i);
+					players[j].setCurrentPlayer(currentPlayer);
 				}
 				if ( gui != null ) {
-					gui.updateCurrentPlayer(i);
+					gui.updateCurrentPlayer(currentPlayer);
 				}
 
 				Move move = null;
 				try {
-					move = players[i].request();
+					move = players[currentPlayer].request();
 				} catch (Exception e) {
 					Logger.error(e);
 					return;
 				}
 
 				for (int j = 0 ; j < playerCount ; j++) {
-					if ( j != i ) {
+					if ( j != currentPlayer ) {
 						try {
 							players[j].update(move);
 						} catch (Exception e) {
@@ -173,7 +176,7 @@ public class Main {
 					}
 				}
 
-				if (!(players[i] instanceof HumanPlayer)) {
+				if (!(players[currentPlayer] instanceof HumanPlayer)) {
 					try {
 						Thread.sleep(settings.delay);
 					} catch (InterruptedException e) {
@@ -182,7 +185,7 @@ public class Main {
 				}
 			}
 
-			currentPlayerWithHammerID = (currentPlayerWithHammerID + 1) % playerCount;
+			currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
 		} while (!gameFinished);
 
 		ImmutableList<Integer> scores = new ImmutableList<>();
