@@ -38,6 +38,9 @@ public class GUI implements PlayerGUIAccess {
     protected Object sync = new Object();
     private GGroup group;
 
+    private GRect curPla = null;
+    private GEmoji hamPla = null;
+
     /**
      * Constructor
      * @param res Resourcen
@@ -132,13 +135,27 @@ public class GUI implements PlayerGUIAccess {
      * @param boardNr the number of the board the field was clicked on
      */
     public synchronized void FieldClicked(Position pos, int boardNr){
-        if(pickedRes!=null && boardNr == getCurrentPlayer){                  
+        if(getHammerPlayer == getCurrentPlayer && pickedRes!=null && boardNr == getCurrentPlayer){  
+            System.out.println("got here");                
             selectedRes = pickedRes;
             selectedResPos = pos;
             player = boardNr;
-            GRect next = new GRect(0,0,100,150,true);
+            GRect next = new GRect(0,0,150,100,true);
             next.setFill(new Color(20,25,47));
-            next.setPosition((float)(screen.height*0.5-200), (float)(screen.width*0.5-300));
+            next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
+            group.addChild(next);
+            synchronized(sync){
+                next.setMouseEventListener(new NextListener(this));
+            }
+            GText textNext = new GText("No Building");
+            textNext.setPosition((float)(screen.height*0.5-200), (float)(screen.width*0.5-300));
+            group.addChild(textNext);
+        } else if(boardNr == getCurrentPlayer){
+            selectedResPos = pos;
+            player = boardNr;
+            GRect next = new GRect(0,0,150,100,true);
+            next.setFill(new Color(20,25,47));
+            next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
             group.addChild(next);
             synchronized(sync){
                 next.setMouseEventListener(new NextListener(this));
@@ -184,16 +201,32 @@ public class GUI implements PlayerGUIAccess {
         return new Move(selectedResPos);
     }
 
+    /**
+     * updates the grafics of a game board
+     * @param gameBoardNr the game board nr of the game board that needs update
+     * @param board the new board
+     */
+    public void updateGameBoard(int gameBoardNr, GameBoard board){
+        GUIBoards[gameBoardNr] = new GUIBoard(boards[i], (int)(0.2*screen.height), i, this);
+    }
+
+    /**
+     * updates the box showing the current player
+     * @param playerid the id of the current player
+     */
     public void updateCurrentPlayer(int playerid){
         this.getCurrentPlayer = playerid;
-        System.out.println("Current: " + playerid);
         for(EPlayer p: players){
             p.setCurrentPlayer(playerid);
         }
-        GRect curPla = new GRect(0f, 0f, (float)(screen.height*0.03), (float)(screen.height*0.03), true);
-        curPla.setFill(new Color(0,0,0));
-        curPla.setOpacity(0.5f);
-        curPla.setStroke(new Color(220,25,47), 5f);
+        if(curPla==null){
+            curPla = new GRect(0f, 0f, (float)(screen.height*0.03), (float)(screen.height*0.03), true);
+            curPla.setFill(new Color(0,0,0));
+            curPla.setOpacity(0.5f);
+            curPla.setStroke(new Color(220,25,47), 5f);
+            group.addChild(curPla);
+        }
+        
         switch (getCurrentPlayer){
             case 0:
                 curPla.setPosition((float)(0.13*screen.height),(float)(screen.height*0.5-screen.height*0.33));
@@ -209,21 +242,26 @@ public class GUI implements PlayerGUIAccess {
                 break;
 
         }
-        group.addChild(curPla);
+        
     }
-
+    /**
+     * updates the hammer showing the hammer player
+     * @param playerid the id of the hammer player
+     */
     public void updateHammerPlayer(int playerid){
         this.getHammerPlayer = playerid;
-        System.out.println("Hammer: " + playerid);
         for(EPlayer p: players){
             p.setHammerPlayer(playerid);
         }
-        GEmoji hamPla = null;
-        try{
-            hamPla = new GEmoji("hammer");
-        } catch (EmojiNotFoundException e){
-            System.err.println("Emoji not found: " + e.getMessage());
+        if(hamPla == null){
+            try{
+                hamPla = new GEmoji("hammer");
+            } catch (EmojiNotFoundException e){
+                System.err.println("Emoji not found: " + e.getMessage());
+            }
+            group.addChild(hamPla);
         }
+        
         switch (getHammerPlayer){
             case 0:
                 hamPla.setPosition((float)(0.13*screen.height),(float)(screen.height*0.5-screen.height*0.33));
@@ -237,8 +275,7 @@ public class GUI implements PlayerGUIAccess {
             case 3:
                 hamPla.setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(-0.17*screen.height));
                 break;
-
         }
-        group.addChild(hamPla);
+        
     }
 }
