@@ -82,22 +82,22 @@ public class GUI implements PlayerGUIAccess {
         }
         switch(boards.length) {
             case 1:
-                GUIBoards[0].setPosition((float)(0-0.1*screen.height),(float)(screen.height*0.5-screen.height*0.25));
+                GUIBoards[0].setPosition((float)(0-0.1*screen.height),(float)(screen.height*0.5-screen.height*0.33));
                 break;
             case 2:
                 GUIBoards[0].setPosition((float)(0-0.1*screen.height),(float)(screen.height*0.5-screen.height*0.33));
-                GUIBoards[1].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
+                GUIBoards[1].setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.1*screen.height));
                 break;
             case 3:
-                GUIBoards[0].setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.1*screen.height));
-                GUIBoards[1].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
-                GUIBoards[2].setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(0-0.1*screen.height));
+                GUIBoards[0].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5-screen.height*0.33));
+                GUIBoards[2].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
+                GUIBoards[1].setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.1*screen.height));
                 break;
             case 4:
-                GUIBoards[0].setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.1*screen.height));
-                GUIBoards[1].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
-                GUIBoards[2].setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(0-0.1*screen.height));
-                GUIBoards[3].setPosition((float)(0-0.1*screen.height),(float)(screen.height*0.5-screen.height*0.33));
+                GUIBoards[0].setPosition((float)(0-0.1*screen.height),(float)(screen.height*0.5-screen.height*0.33));
+                GUIBoards[2].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
+                GUIBoards[1].setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.1*screen.height));
+                GUIBoards[3].setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(0-0.1*screen.height));
                 break;
             default:
                 System.exit(1);
@@ -186,51 +186,52 @@ public class GUI implements PlayerGUIAccess {
 
     public void updateCurrentPlayer(int playerid){
         this.getCurrentPlayer = playerid;
+        System.out.println("Current: " + playerid);
         for(EPlayer p: players){
             p.setCurrentPlayer(playerid);
         }
-        GRect curPla = new GRect(0f, 0f, (float)(screen.height*0.22), (float)(screen.height*0.22), true);
-        curPla.setOpacity(1);
-        curPla.setStroke(new Color(220,25,47), (float)(screen.width*0.3));
-        if(getCurrentPlayer == 1) curPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
-        else{
-            switch (boards.length){
-                case 1:
-                    curPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
-                    break;
-                case 2:
-                    curPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                case 3:
-                    if(getCurrentPlayer == 2) curPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                    else curPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                case 4:
-                    if(getCurrentPlayer == 2) curPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                    else if(getCurrentPlayer == 3) curPla.setPosition((float)(-screen.width*0.5+screen.width*0.21),0f);
-                    else curPla.setPosition(0f,(float)(screen.width*0.5-screen.width*0.21));
-            }
+        GRect curPla = new GRect(0f, 0f, (float)(screen.height*0.03), (float)(screen.height*0.03), true);
+        curPla.setFill(new Color(0,0,0));
+        curPla.setStroke(new Color(220,25,47), 5f);
+        switch (getCurrentPlayer){
+            case 0:
+                curPla.setPosition((float)(0.13*screen.height),(float)(screen.height*0.5-screen.height*0.33));
+                break;
+            case 2:
+                curPla.setPosition((float)(0.11*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
+                break;
+            case 1:
+                curPla.setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.17*screen.height));
+                break;
+            case 3:
+                curPla.setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(-0.17*screen.height));
+                break;
+
         }
+        group.addChild(curPla);
     }
 
     public void updateHammerPlayer(int playerid){
         this.getHammerPlayer = playerid;
+        System.out.println("Hammer: " + playerid);
         for(EPlayer p: players){
             p.setHammerPlayer(playerid);
         }
         GRect hamPla = new GRect(0f, 0f, (float)(screen.height*0.21), (float)(screen.height*0.21), true);
-        hamPla.setOpacity(1);
+        hamPla.setOpacity(0.5f);
         hamPla.setStroke(new Color(21,171,225), (float)(screen.width*0.3));
-        if(getHammerPlayer == 1) hamPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
+        if(getHammerPlayer == 0) hamPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
         else{
             switch (boards.length){
-                case 1:
+                case 0:
                     hamPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
                     break;
-                case 2:
+                case 1:
                     hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                case 3:
+                case 2:
                     if(getCurrentPlayer == 2) hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
                     else hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                case 4:
+                case 3:
                     if(getCurrentPlayer == 2) hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
                     else if(getCurrentPlayer == 3) hamPla.setPosition((float)(-screen.width*0.5+screen.width*0.21),0f);
                     else hamPla.setPosition(0f,(float)(screen.width*0.5-screen.width*0.21));

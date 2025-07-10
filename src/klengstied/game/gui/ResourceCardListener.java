@@ -15,7 +15,6 @@ public class ResourceCardListener implements MouseEventListener{
     public ResourceCardListener(GUI mainGui, int i){
         this.mainGui = mainGui;
         this.i = i;
-        System.out.println("ResCardListener für " + i);
     }
     /**
      * when clicked, updates pickedRes in mainGui
