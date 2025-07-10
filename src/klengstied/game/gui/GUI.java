@@ -192,6 +192,7 @@ public class GUI implements PlayerGUIAccess {
         }
         GRect curPla = new GRect(0f, 0f, (float)(screen.height*0.03), (float)(screen.height*0.03), true);
         curPla.setFill(new Color(0,0,0));
+        curPla.setOpacity(0.5f);
         curPla.setStroke(new Color(220,25,47), 5f);
         switch (getCurrentPlayer){
             case 0:
@@ -217,25 +218,27 @@ public class GUI implements PlayerGUIAccess {
         for(EPlayer p: players){
             p.setHammerPlayer(playerid);
         }
-        GRect hamPla = new GRect(0f, 0f, (float)(screen.height*0.21), (float)(screen.height*0.21), true);
-        hamPla.setOpacity(0.5f);
-        hamPla.setStroke(new Color(21,171,225), (float)(screen.width*0.3));
-        if(getHammerPlayer == 0) hamPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
-        else{
-            switch (boards.length){
-                case 0:
-                    hamPla.setPosition(0f,(float)(screen.height*0.5-screen.height*0.25));
-                    break;
-                case 1:
-                    hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                case 2:
-                    if(getCurrentPlayer == 2) hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                    else hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                case 3:
-                    if(getCurrentPlayer == 2) hamPla.setPosition(0f,(float)(-screen.height*0.5+screen.height*0.25));
-                    else if(getCurrentPlayer == 3) hamPla.setPosition((float)(-screen.width*0.5+screen.width*0.21),0f);
-                    else hamPla.setPosition(0f,(float)(screen.width*0.5-screen.width*0.21));
-            }
+        GEmoji hamPla = null;
+        try{
+            hamPla = new GEmoji("hammer");
+        } catch (EmojiNotFoundException e){
+            System.err.println("Emoji not found: " + e.getMessage());
         }
+        switch (getHammerPlayer){
+            case 0:
+                hamPla.setPosition((float)(0.13*screen.height),(float)(screen.height*0.5-screen.height*0.33));
+                break;
+            case 2:
+                hamPla.setPosition((float)(0.11*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
+                break;
+            case 1:
+                hamPla.setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.17*screen.height));
+                break;
+            case 3:
+                hamPla.setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(-0.17*screen.height));
+                break;
+
+        }
+        group.addChild(hamPla);
     }
 }
