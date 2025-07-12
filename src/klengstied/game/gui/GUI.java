@@ -207,7 +207,8 @@ public class GUI implements PlayerGUIAccess {
      * @param board the new board
      */
     public void updateGameBoard(int gameBoardNr, GameBoard board){
-        GUIBoards[gameBoardNr] = new GUIBoard(boards[i], (int)(0.2*screen.height), i, this);
+        boards[gameBoardNr] = board;
+        GUIBoards[gameBoardNr] = new GUIBoard(board, (int)(0.2*screen.height), gameBoardNr, this);
     }
 
     /**
