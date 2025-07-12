@@ -100,7 +100,7 @@ public class GUI implements PlayerGUIAccess {
                 GUIBoards[0].setPosition((float)(0-0.1*screen.height),(float)(screen.height*0.5-screen.height*0.33));
                 GUIBoards[2].setPosition((float)(0-0.1*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
                 GUIBoards[1].setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.1*screen.height));
-                GUIBoards[3].setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(0-0.1*screen.height));
+                GUIBoards[3].setPosition((float)(-screen.height*0.5+screen.height*0.02),(float)(0-0.1*screen.height));
                 break;
             default:
                 System.exit(1);
@@ -239,7 +239,7 @@ public class GUI implements PlayerGUIAccess {
                 curPla.setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.17*screen.height));
                 break;
             case 3:
-                curPla.setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(-0.17*screen.height));
+                curPla.setPosition((float)(-screen.height*0.5+screen.height*0.17),(float)(-0.17*screen.height));
                 break;
 
         }
@@ -258,7 +258,7 @@ public class GUI implements PlayerGUIAccess {
             try{
                 hamPla = new GEmoji("hammer");
             } catch (EmojiNotFoundException e){
-                System.err.println("Emoji not found: " + e.getMessage());
+                System.err.println("Emoji hammer not found: " + e.getMessage());
             }
             group.addChild(hamPla);
         }
@@ -274,9 +274,45 @@ public class GUI implements PlayerGUIAccess {
                 hamPla.setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.17*screen.height));
                 break;
             case 3:
-                hamPla.setPosition((float)(-screen.width*0.5+screen.width*0.17),(float)(-0.17*screen.height));
+                hamPla.setPosition((float)(-screen.height*0.5+screen.height*0.17),(float)(-0.17*screen.height));
                 break;
         }
+    }
+
+    /**
+     * shows winning player and points
+     * @param winner playerid of the winner
+     * @param points points the winner has achieved at the end
+     */
+    public void gameEnded(int winner, int points){
+        GEmoji w = null;
+        GText p = new GText("P: "+points);
+        try{
+            w = new GEmoji("crown");
+        } catch (EmojiNotFoundException e){
+            System.out.println("Emoji crown not found" + e.getMessage());
+        }
+        switch (winner){
+            case 0:
+                w.setPosition((float)(0-0.15*screen.height),(float)(screen.height*0.5-screen.height*0.33));
+                p.setPosition((float)(0-0.19*screen.height),(float)(screen.height*0.5-screen.height*0.31));
+                break;
+            case 1:
+                w.setPosition((float)(screen.height*0.5-screen.height*0.19),(float)(0-0.1*screen.height));
+                p.setPosition((float)(screen.height*0.5-screen.height*0.23),(float)(0-0.08*screen.height));
+                break;
+            case 2:
+                w.setPosition((float)(0-0.15*screen.height),(float)(-screen.height*0.5+screen.height*0.2));
+                p.setPosition((float)(0-0.19*screen.height),(float)(-screen.height*0.5+screen.height*0.22));
+                break;
+            case 3:
+                w.setPosition((float)(-screen.height*0.5+screen.height*0.16),(float)(0-0.1*screen.height));
+                p.setPosition((float)(-screen.height*0.5+screen.height*0.12),(float)(0-0.08*screen.height));
+                break;
+        }
+        w.setScale(4f);
+        group.addChild(w);
+        group.addChild(p);
         
     }
 }
