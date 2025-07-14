@@ -1,13 +1,11 @@
 package klengstied.game.gui;
 
 import kleinestaedte.preset.*;
-import kleinestaedte.preset.Move;
 import klengstied.game.Building;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
 import klengstied.game.player.*;
 import sag.*;
-import sag.elements.GText;
 import sag.elements.shapes.GRect;
 import sag.elements.*;
 import java.awt.Dimension;
@@ -208,7 +206,7 @@ public class GUI implements PlayerGUIAccess {
      */
     public void updateGameBoard(int player, Move move){
         boards[player].makeMove(move);
-        GUIBoards[player] = new GUIBoard(boards[player], (int)((screen.height*0.2)/boards[player].getGrid().length), player, this);
+        GUIBoards[player] = new GUIBoard(boards[player], (int)(0.2*screen.height), player, this);
     }
 
     /**
