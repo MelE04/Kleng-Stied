@@ -176,6 +176,10 @@ public class Main {
 					}
 				}
 
+				if ( gui != null ) {
+					gui.updateGameBoard(currentPlayer, move);
+				}
+
 				if (!(players[currentPlayer] instanceof HumanPlayer)) {
 					try {
 						Thread.sleep(settings.delay);
