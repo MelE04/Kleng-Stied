@@ -204,15 +204,9 @@ public class GUI implements PlayerGUIAccess {
      * @param player the player that made the move
      * @param move the move that was made
      */
-<<<<<<< HEAD
-    public void updateGameBoard(int gameBoardNr, GameBoard board){
-        boards[gameBoardNr] = board;
-        GUIBoards[gameBoardNr] = new GUIBoard(board, (int)(0.2*screen.height), gameBoardNr, this);
-=======
     public void updateGameBoard(int player, Move move){
         boards[player].makeMove(move);
         GUIBoards[player] = new GUIBoard(boards[player], (int)(0.2*screen.height), player, this);
->>>>>>> 29ad569991e1114fc386a9c11fdf30dcf65ce526
     }
 
     /**
