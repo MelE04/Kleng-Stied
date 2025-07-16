@@ -11,7 +11,10 @@ import java.awt.Toolkit;
 public class GUIBoard extends GGroup {
     private Field[][] grid;
     private GUIField[][] drawGrid;
-    Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+    private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+    private int size;
+    private int player;
+    private GUI maingui;
 
     /**
      * Constructor
@@ -20,7 +23,17 @@ public class GUIBoard extends GGroup {
      */
     public GUIBoard(GameBoard board, int space, int player, GUI maingui){
         grid = board.getGrid();
-        int size = grid.length;
+        size = grid.length;
+        this.player = player;
+        this.maingui = maingui;
+        draw(board);
+    }
+
+    /**
+     * zeichnet Board, Hilfsmethode
+     * @param board das Board, das gezeichnet werden soll
+     */
+    public void draw(GameBoard board){
         drawGrid = new GUIField[size][size];
         for(int i = 0; i < size; i++){
             for(int j = 0; j < size; j++){

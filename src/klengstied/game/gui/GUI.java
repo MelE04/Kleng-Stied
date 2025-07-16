@@ -206,7 +206,7 @@ public class GUI implements PlayerGUIAccess {
      */
     public void updateGameBoard(int player, Move move){
         boards[player].makeMove(move);
-        GUIBoards[player] = new GUIBoard(boards[player], (int)(0.2*screen.height), player, this);
+        GUIBoards[player].draw(boards[player]);
     }
 
     /**
