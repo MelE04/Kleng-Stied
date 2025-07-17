@@ -37,6 +37,15 @@ public class Blueprint {
     }
 
     /**
+     * Adds a list of required resources to the blueprint.
+     *
+     * @param resources The resources to add, including their positions
+     */
+    public void addResources(List<ResourceAt> resources) {
+        this.requiredResources.addAll(resources);
+    }
+
+    /**
      * Gets the list of required resources for construction.
      * Each resource includes its position information.
      *
@@ -140,11 +149,9 @@ public class Blueprint {
      */
     @Override
     public Object clone() {
-        try {
-            return super.clone();
-        } catch (CloneNotSupportedException e) {
-            throw new AssertionError();
-        }
+        Object clone = new Blueprint();
+        ((Blueprint) clone).addResources(this.requiredResources);
+        return clone;
     }
 
     /**
