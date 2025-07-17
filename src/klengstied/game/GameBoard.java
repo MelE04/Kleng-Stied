@@ -10,6 +10,7 @@ import kleinestaedte.preset.Move;
 import kleinestaedte.preset.Position;
 
 import kleinestaedte.preset.effects.*;
+import klengstied.Main;
 import klengstied.util.PatternMatching;
 
 /**
@@ -196,14 +197,17 @@ public class GameBoard {
 
         // ---------- Phase 1: Place resource ----------
         Position resPos = move.getPhaseOneResourcePlacementPosition();
-        String resName = move.getHammerSelectedResource();    // TODO: JavaDoc
+        String resName = move.getHammerSelectedResource();
+        if ( resName == null ) {
+            resName = Main.resName;
+        }
 
         if (resPos == null || resName == null) {
             throw new IllegalArgumentException("Phase 1 data is missing in the move.");
         }
 
         // Create Resource instance from string (adjust if using a factory)
-        Resource resource = Resource.of(resName);  // or new Resource(resName), depending on your implementation
+        Resource resource = Resource.of(resName);
         placeResource(resPos.getX(), resPos.getY(), resource);
 
 
@@ -219,7 +223,7 @@ public class GameBoard {
             }
 
             // Create Building instance from string (adjust if using a factory)
-            Building building = Building.of(buildingName);  // or new Building(buildingName)
+            Building building = Building.of(buildingName);
             placeBuilding(buildingPos.getX(), buildingPos.getY(), building, usedRes);
         }
     }
