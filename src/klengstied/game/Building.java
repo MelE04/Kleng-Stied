@@ -29,24 +29,24 @@ public class Building {
     /**
      * The name of the building, used for identification and display purposes.
      */
-    private String name;
+    private final String name;
     /**
      * The emoji representation of the building, used for visual display in the game.
      */
-    private GEmoji emoji;
+    private final GEmoji emoji;
     /**
      * The color of the building, used for visual representation in the game.
      */
-    private Color color;
+    private final Color color;
     
     /**
      * The blueprint required to construct this building, containing construction requirements.
      */
-    private Blueprint blueprint;
+    private final Blueprint blueprint;
     /**
      * List of effects that this building provides when constructed.
      */
-    private List<Effect> effects;
+    private final List<Effect> effects;
 
     /**
      * Creates a new Building object with the specified properties.

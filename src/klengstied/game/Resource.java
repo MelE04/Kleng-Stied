@@ -25,17 +25,17 @@ public class Resource {
     /**
      * The name of the resource.
      */
-    private String name;
+    private final String name;
     
     /**
      * The emoji displaying the resource.
      */
-    private GEmoji emoji;
+    private final GEmoji emoji;
     
     /**
      * The color of the resource.
      */
-    private Color color;
+    private final Color color;
 
     /**
      * Constructs a new Resource object with the given name, emoji, and color.
