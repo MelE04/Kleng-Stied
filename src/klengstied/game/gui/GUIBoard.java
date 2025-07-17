@@ -12,7 +12,6 @@ public class GUIBoard extends GGroup {
     private Field[][] grid;
     private GUIField[][] drawGrid;
     private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-    private int size;
     private int player;
     private GUI maingui;
 
@@ -23,7 +22,6 @@ public class GUIBoard extends GGroup {
      */
     public GUIBoard(GameBoard board, int space, int player, GUI maingui){
         grid = board.getGrid();
-        size = grid.length;
         this.player = player;
         this.maingui = maingui;
         draw(board);
@@ -34,12 +32,14 @@ public class GUIBoard extends GGroup {
      * @param board das Board, das gezeichnet werden soll
      */
     public void draw(GameBoard board){
-        drawGrid = new GUIField[size][size];
-        for(int i = 0; i < size; i++){
-            for(int j = 0; j < size; j++){
+        int sizeX = board.getGrid().length;
+        int sizeY = board.getGrid()[0].length;
+        drawGrid = new GUIField[sizeX][sizeY];
+        for(int i = 0; i < sizeX; i++){
+            for(int j = 0; j < sizeY; j++){
                 Field currentField = grid[i][j];
                 drawGrid[i][j] = new GUIField(currentField.getResource(), currentField.getBuilding(), (int)((screen.height*0.2)/grid.length));
-                drawGrid[i][j].setPosition((int)((screen.height*0.2)/grid.length)*i, (int)((screen.height*0.2)/grid.length)*j);
+                drawGrid[i][j].setPosition((int)((screen.height*0.2)/sizeX)*i, (int)((screen.height*0.2)/sizeY)*j);
                 drawGrid[i][j].setMouseEventListener(new FieldListener(maingui, new Position(i,j), player));    
                 this.addChild(drawGrid[i][j]);
             }

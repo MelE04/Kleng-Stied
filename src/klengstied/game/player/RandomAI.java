@@ -51,7 +51,7 @@ public class RandomAI extends EPlayer {
         Position randomResPos = emptyFields.get(randResPos);
 
         //Building
-        int r = rand.nextInt(1);
+        int r = rand.nextInt(2);
         if(r == 0){
             return noBuilding(hamPlay, randomResPos);
         } else {
