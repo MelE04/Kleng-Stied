@@ -60,7 +60,7 @@ public class Main {
 		GUI gui = null;
 		if ( settings.showGUI || settings.playerTypes.contains(PlayerType.HUMAN) ) {
 			gui = new GUI(
-				gameConfig.getResources().values().toArray(new Resource[0]), // TODO: Is this really the way to do this?
+				gameConfig.getResources().values().toArray(new Resource[0]),
 				gameConfig.getBuildings().values().toArray(new Building[0]),
 				boards,
 				playerCount
