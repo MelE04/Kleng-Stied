@@ -25,8 +25,6 @@ import klengstied.game.player.RandomAI;
 
 public class Main {
 
-	public static String resName = null;
-
 	public static void main(String[] args) {
 		ArgumentParser settings = new ArgumentParser(
 			args,
@@ -168,11 +166,6 @@ public class Main {
 				} catch (Exception e) {
 					Logger.error(e);
 					return;
-				}
-
-				if ( i == 0 ) {
-					resName = move.getHammerSelectedResource();
-					Logger.debug("Storing selected resource: " + resName);
 				}
 
 				for (int j = 0 ; j < playerCount ; j++) {

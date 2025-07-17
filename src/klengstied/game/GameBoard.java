@@ -10,7 +10,6 @@ import kleinestaedte.preset.Move;
 import kleinestaedte.preset.Position;
 
 import kleinestaedte.preset.effects.*;
-import klengstied.Main;
 import klengstied.util.PatternMatching;
 
 /**
@@ -21,6 +20,7 @@ public class GameBoard {
     private Field[][] grid;
     private int width;
     private int height;
+    private Resource hammerResource;
 
     /**
      * Gets the grid.
@@ -47,6 +47,15 @@ public class GameBoard {
      */
     public int getHeight() {
         return this.height;
+    }
+
+    /**
+     * Sets the resource that is currently selected by the hammer.
+     *
+     * @param resource The resource to set
+     */
+    public void setHammerResource(Resource resource) {
+        this.hammerResource = resource;
     }
 
     /**
@@ -197,19 +206,10 @@ public class GameBoard {
 
         // ---------- Phase 1: Place resource ----------
         Position resPos = move.getPhaseOneResourcePlacementPosition();
-        String resName = move.getHammerSelectedResource();
-        if ( resName == null ) {
-            resName = Main.resName;
-        }
-
-        if (resPos == null || resName == null) {
+        if (resPos == null || hammerResource == null) {
             throw new IllegalArgumentException("Phase 1 data is missing in the move.");
         }
-
-        // Create Resource instance from string (adjust if using a factory)
-        Resource resource = Resource.of(resName);
-        placeResource(resPos.getX(), resPos.getY(), resource);
-
+        placeResource(resPos.getX(), resPos.getY(), hammerResource);
 
         // ---------- Phase 2: Place building (optional) ----------
         String buildingName = move.getPhaseTwoBuilding();

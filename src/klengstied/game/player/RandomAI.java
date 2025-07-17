@@ -53,7 +53,9 @@ public class RandomAI extends EPlayer {
         //Building
         int r = rand.nextInt(2);
         if(r == 0){
-            return noBuilding(hamPlay, randomResPos);
+            Move moveMade = noBuilding(hamPlay, randomResPos);
+            updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
+            return moveMade;
         } else {
             Map<Building, List<PlacementOption>> two = allBoards[playerid].validMoves2(bui);
             if(two.isEmpty()) return noBuilding(hamPlay, randomResPos);
@@ -64,13 +66,14 @@ public class RandomAI extends EPlayer {
             if(hamPlay){
                 Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
                 allBoards[playerid].makeMove(moveMade);
+                updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 return moveMade;
             } else {
                 Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
                 allBoards[playerid].makeMove(moveMade);
+                updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 return moveMade;
             }
-
         }
     }
 

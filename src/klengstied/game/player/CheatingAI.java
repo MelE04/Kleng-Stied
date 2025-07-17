@@ -2,6 +2,7 @@ package klengstied.game.player;
 
 import kleinestaedte.preset.*;
 import klengstied.game.GameBoard;
+import klengstied.game.Resource;
 
 import java.io.Reader;
 
@@ -39,7 +40,9 @@ public class CheatingAI extends RandomAI {
             allBoards[playerid].makeMove(new Move(super.hammerRes.getName(), p));
             return new Move(super.hammerRes.getName(), p);
         }
-        allBoards[playerid].makeMove(new Move(p));
-        return new Move(p);
+        Move moveMade = new Move(p);
+        allBoards[playerid].makeMove(moveMade);
+        updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
+        return moveMade;
     }
 }

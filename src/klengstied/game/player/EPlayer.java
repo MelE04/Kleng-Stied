@@ -2,6 +2,7 @@ package klengstied.game.player;
 
 import kleinestaedte.preset.*;
 import klengstied.game.GameBoard;
+import klengstied.game.Resource;
 import klengstied.config.Config;
 
 import java.io.Reader;
@@ -91,7 +92,20 @@ public abstract class EPlayer implements Player {
      * @param opponentMove move made by opponent
      */
     public void update(Move opponentMove) throws Exception {
+        updateHammerResourceOnAllBoards(opponentMove.getHammerSelectedResource());
         allBoards[getCurrentPlayer].makeMove(opponentMove);
+    }
+
+    /**
+     * updates the hammer resource on all boards if it is not null
+     * @param resName the name of the resource to update
+     */
+    protected void updateHammerResourceOnAllBoards(String resName) throws Exception {
+        if (resName != null) {
+            for (int i = 0; i < numPlayers; i++) {
+                allBoards[i].setHammerResource(Resource.of(resName));
+            }
+        }
     }
 
     /**
