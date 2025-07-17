@@ -190,23 +190,4 @@ public class Blueprint {
         }
         return new Pair<>(fields, anchor);
     }
-
-    /**
-     * Prints the blueprint to the console for debugging purposes.
-     * TODO: can likely be removed once we are done with the project
-     */
-    public void printBlueprint() {
-        Pair<Field[][], Position> pair = toFieldArray();
-        Field[][] fields = pair.getFirst();
-        for (int y = 0; y < getHeight(); y++) {
-            for (int x = 0; x < getWidth(); x++) {
-                if (fields[x][y] == null) {
-                    System.out.print("  ");
-                } else {
-                    System.out.print(fields[x][y].toString());
-                }
-            }
-            System.out.println();
-        }
-    }
 }
