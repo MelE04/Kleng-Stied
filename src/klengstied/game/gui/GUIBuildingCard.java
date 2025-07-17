@@ -67,10 +67,6 @@ public class GUIBuildingCard extends GGroup {
 
         //Beschreibung
         List<Effect> effects = building.getEffects();
-        String e = "";
-        for(Effect ef : effects){
-            e += ef.toString() + "\n";
-        }
         GEffectText textEffects = new GEffectText(effects, 8f, 90f);
         textEffects.setPosition(-45f,30f);
         this.addChild(textEffects);

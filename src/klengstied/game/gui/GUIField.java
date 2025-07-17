@@ -32,7 +32,9 @@ public class GUIField extends GGroup {
                 this.addChild(r);
                 this.addChild(new GEmoji(res.getEmoji().toString())); 
             } else if (bui != null) {
-                this.addChild(new GEmoji(bui.getEmoji().toString())); 
+                GEmoji em = new GEmoji(bui.getEmoji().toString());
+                em.setScale((float)(size*0.7/40),(float)(size*0.7/40));
+                this.addChild(em); 
             }
         } catch (EmojiNotFoundException e) {
             System.err.println("Emoji not found: " + e.getMessage());
