@@ -71,15 +71,6 @@ public class GUIBuildingCard extends GGroup {
         for(Effect ef : effects){
             e += ef.toString() + "\n";
         }
-        /*
-        GEffectText deText = new GText("Dies ist ein sehr langer Text mit mehreren Wörtern die automatisch umbrechen sollten");   //e);
-        deText.setFontSize(6f);
-        GTextBlock descri = new GTextBlock(0f,200f,20f);
-        descri.appendText(deText);
-        descri.setPosition(-40f,50f);
-        this.addChild(descri);
-        descri.realignTextLater();
-        */
         GEffectText textEffects = new GEffectText(effects, 8f, 90f);
         textEffects.setPosition(-45f,30f);
         this.addChild(textEffects);
