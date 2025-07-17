@@ -144,9 +144,11 @@ public class Main {
 
 			for (int i = 0 ; i < playerCount ; i++) {
 				players[i].setHammerPlayer(currentPlayerWithHammer);
+				Logger.debug("Setting hammer player for player " + i + " to " + currentPlayerWithHammer);
 			}
 			if ( gui != null ) {
 				gui.updateHammerPlayer(currentPlayerWithHammer);
+				Logger.debug("Updating GUI hammer player to " + currentPlayerWithHammer);
 			}
 
 			for (int i = 0 ; i < playerCount ; i++) {
@@ -162,6 +164,7 @@ public class Main {
 				Move move = null;
 				try {
 					move = players[currentPlayer].request();
+					Logger.debug("Player " + currentPlayer + " made move: " + move);
 				} catch (Exception e) {
 					Logger.error(e);
 					return;
@@ -169,12 +172,14 @@ public class Main {
 
 				if ( i == 0 ) {
 					resName = move.getHammerSelectedResource();
+					Logger.debug("Storing selected resource: " + resName);
 				}
 
 				for (int j = 0 ; j < playerCount ; j++) {
 					if ( j != currentPlayer ) {
 						try {
 							players[j].update(move);
+							Logger.debug("Updating player " + j + " with move: " + move);
 						} catch (Exception e) {
 							Logger.error(e);
 							return;
@@ -184,6 +189,7 @@ public class Main {
 
 				if ( gui != null ) {
 					gui.updateGameBoard(currentPlayer, move);
+					Logger.debug("Updating GUI for player " + currentPlayer + " with move: " + move);
 				}
 
 				if (!(players[currentPlayer] instanceof HumanPlayer)) {
