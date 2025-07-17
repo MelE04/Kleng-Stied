@@ -148,7 +148,7 @@ public class Main {
 			}
 
 			for (int i = 0 ; i < playerCount ; i++) {
-				currentPlayer = currentPlayerWithHammer + i % playerCount;
+				currentPlayer = (currentPlayerWithHammer + i) % playerCount;
 
 				for (int j = 0 ; j < playerCount ; j++) {
 					players[j].setCurrentPlayer(currentPlayer);
