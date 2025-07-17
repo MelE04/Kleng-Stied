@@ -38,7 +38,7 @@ public class GUIBoard extends GGroup {
         for(int i = 0; i < sizeX; i++){
             for(int j = 0; j < sizeY; j++){
                 Field currentField = grid[i][j];
-                drawGrid[i][j] = new GUIField(currentField.getResource(), currentField.getBuilding(), (int)((screen.height*0.2)/grid.length));
+                drawGrid[i][j] = new GUIField(currentField.getResource(), currentField.getBuilding(), (int)((screen.height*0.2)/sizeX), (int)((screen.height*0.2)/sizeY));
                 drawGrid[i][j].setPosition((int)((screen.height*0.2)/sizeX)*i, (int)((screen.height*0.2)/sizeY)*j);
                 drawGrid[i][j].setMouseEventListener(new FieldListener(maingui, new Position(i,j), player));    
                 this.addChild(drawGrid[i][j]);
@@ -53,16 +53,4 @@ public class GUIBoard extends GGroup {
     public GUIField[][] getGUIField(){
         return drawGrid;
     }
-
-    /**
-     * Updates a field on the gameboard
-     * @param x x-Coordinate
-     * @param y y-Coordinate
-     * @param newField new field it is updated on
-     */
-    public void updateField(int x, int y, Field newField){
-        drawGrid[x][y] = new GUIField(newField.getResource(), newField.getBuilding(), (int)((screen.height*0.2)/grid.length));
-        this.addChild(drawGrid[x][y]);
-    }
-
 }
