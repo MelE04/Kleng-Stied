@@ -5,7 +5,7 @@ import sag.elements.shapes.GRect;
 import sag.elements.shapes.GLine;
 import sag.elements.GEmoji;
 import sag.elements.GText;
-import sag.elements.GTextBlock;
+import kleinestaedte.preset.effects.GEffectText;
 import sag.EmojiNotFoundException;
 
 import kleinestaedte.preset.effects.Effect;
@@ -67,18 +67,22 @@ public class GUIBuildingCard extends GGroup {
 
         //Beschreibung
         List<Effect> effects = building.getEffects();
-        GTextBlock textBlock = new GTextBlock(0, 0, 130);
         String e = "";
         for(Effect ef : effects){
             e += ef.toString() + "\n";
         }
-        GText deText = new GText("Dies ist ein sehr langer Text mit mehreren Wörtern die automatisch umbrechen sollten");   //e);
+        /*
+        GEffectText deText = new GText("Dies ist ein sehr langer Text mit mehreren Wörtern die automatisch umbrechen sollten");   //e);
         deText.setFontSize(6f);
         GTextBlock descri = new GTextBlock(0f,200f,20f);
         descri.appendText(deText);
         descri.setPosition(-40f,50f);
         this.addChild(descri);
         descri.realignTextLater();
+        */
+        GEffectText textEffects = new GEffectText(effects, 8f, 90f);
+        textEffects.setPosition(-45f,30f);
+        this.addChild(textEffects);
         
     }
 

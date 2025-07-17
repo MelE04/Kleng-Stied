@@ -105,7 +105,7 @@ public class GUI implements PlayerGUIAccess {
                 System.exit(1);
         }
 
-        //Ressourcen
+        //Ressourcenkarten
         for(int i = 0; i < resources.length; i++){
             resCards[i] = new GUIResourceCard(resources[i]);
             if (resCards.length>7) resCards[i].setScale((float)(screen.height*0.005/resCards.length));
@@ -116,7 +116,7 @@ public class GUI implements PlayerGUIAccess {
             group.addChild(resCards[i]);
         }
 
-        //Gebäude
+        //Gebäudekarten
         for(int i = 0; i < buildings.length; i++){
             buiCards[i] = new GUIBuildingCard(buildings[i]);
             buiCards[i].setScale((float)(screen.height*0.0006));
