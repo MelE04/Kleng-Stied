@@ -22,6 +22,8 @@ import sag.events.*;
      */
     public void mouseClicked(MouseButtonEvent event, GElement self) {
         if(mainGui.pickedRes!=null) mainGui.pickedBui = mainGui.buildings[i];
+        System.out.println("MainGUI: " + mainGui.pickedRes!=null);
+        System.out.println("new b: " + mainGui.pickedBui.toString());
     }
 
     public void mousePressed(MouseButtonEvent event, GElement self) {}

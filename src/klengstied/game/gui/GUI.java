@@ -38,6 +38,7 @@ public class GUI implements PlayerGUIAccess {
 
     private GRect curPla = null;
     private GEmoji hamPla = null;
+    private GRect next = null;
 
     /**
      * Constructor
@@ -125,6 +126,7 @@ public class GUI implements PlayerGUIAccess {
             buiCards[i].setMouseEventListener(new BuildingCardListener(this, i));
             group.addChild(buiCards[i]);
         }
+
     }
 
     /**
@@ -133,35 +135,29 @@ public class GUI implements PlayerGUIAccess {
      * @param boardNr the number of the board the field was clicked on
      */
     public synchronized void FieldClicked(Position pos, int boardNr){
-        if(getHammerPlayer == getCurrentPlayer && pickedRes!=null && boardNr == getCurrentPlayer){  
-            System.out.println("got here");                
+        if(getHammerPlayer == getCurrentPlayer && pickedRes!=null && boardNr == getCurrentPlayer){                
             selectedRes = pickedRes;
             selectedResPos = pos;
             player = boardNr;
-            GRect next = new GRect(0,0,150,100,true);
+            next = new GRect(0,0,150,100,true);
             next.setFill(new Color(20,25,47));
             next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
             group.addChild(next);
             synchronized(sync){
                 next.setMouseEventListener(new NextListener(this));
             }
-            GText textNext = new GText("No Building");
-            textNext.setPosition((float)(screen.height*0.5-200), (float)(screen.width*0.5-300));
-            group.addChild(textNext);
         } else if(boardNr == getCurrentPlayer){
             selectedResPos = pos;
             player = boardNr;
-            GRect next = new GRect(0,0,150,100,true);
+            next = new GRect(0,0,150,100,true);
             next.setFill(new Color(20,25,47));
             next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
             group.addChild(next);
             synchronized(sync){
                 next.setMouseEventListener(new NextListener(this));
             }
-            GText textNext = new GText("No Building");
-            textNext.setPosition((float)(screen.height*0.5-200), (float)(screen.width*0.5-300));
-            group.addChild(textNext);
-        } else if(pickedBui!=null && boardNr == getCurrentPlayer){
+        }
+        if(pickedBui!=null && boardNr == getCurrentPlayer){
             player = boardNr;
             selectedBui = pickedBui;
             selectedBuiPos = pos;
@@ -182,6 +178,11 @@ public class GUI implements PlayerGUIAccess {
             } catch (InterruptedException e) {
                 Logger.error(e);
             }
+        }
+        System.out.println(next==null);
+        if(next != null){
+            System.out.println("hier");
+            group.removeChild(next);
         }
         if(getCurrentPlayer == getHammerPlayer){        
             if(selectedBui != null) {
