@@ -100,6 +100,27 @@ public class Resource {
         return color;
     }
 
+    /**
+     * Checks if this resource is equal to another object.
+     *
+     * @param obj the object to compare to
+     * @return true if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || obj.getClass() != this.getClass()) {
+            return false;
+        }
+        Resource other = (Resource) obj;
+        return this.name.equals(other.name);
+    }
+
+    /**
+     * Returns a string representation of the resource.
+     *
+     * @return a string representation of the resource
+     */
+    @Override
     public String toString() {
         return "Resource{" + "name=" + name + ", emoji=" + emoji + ", color=" + color + '}';
     }

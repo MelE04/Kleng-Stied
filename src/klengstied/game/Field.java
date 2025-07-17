@@ -62,6 +62,11 @@ public class Field {
         return building;
     }
 
+    /**
+     * Returns a string representation of the field.
+     *
+     * @return a string representation of the field
+     */
     @Override
     public String toString() {
         String out;
@@ -75,12 +80,24 @@ public class Field {
         return out;
     }
 
+    /**
+     * Checks if this field is equal to another object.
+     *
+     * @param obj the object to compare to
+     * @return true if the objects are equal, false otherwise
+     */
     @Override
     public boolean equals(Object obj) {
         if (obj == null || obj.getClass() != this.getClass()) {
             return false;
         }
         Field other = (Field) obj;
-        return this.resource == other.resource && this.building == other.building;
+        if (this.resource == null) {
+            return other.resource == null && this.building.equals(other.building);
+        }
+        if (this.building == null) {
+            return other.building == null && this.resource.equals(other.resource);
+        }
+        return false;
     }
 }

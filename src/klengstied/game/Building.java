@@ -132,4 +132,19 @@ public class Building {
     public List<Effect> getEffects() {
         return effects;
     }
+
+    /**
+     * Checks if this building is equal to another object.
+     *
+     * @param obj the object to compare to
+     * @return true if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || obj.getClass() != this.getClass()) {
+            return false;
+        }
+        Building other = (Building) obj;
+        return this.name.equals(other.name);
+    }
 }
