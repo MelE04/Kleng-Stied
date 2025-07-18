@@ -8,6 +8,8 @@ import java.util.Objects;
  *
  * @param <T1> the type of the first element
  * @param <T2> the type of the second element
+ *
+ * @author Alexander Vorwerk
  */
 public class Pair<T1, T2> {
     private T1 first;

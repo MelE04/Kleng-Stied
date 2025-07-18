@@ -63,6 +63,8 @@ import sag.elements.GEmoji;
  *     <li>{@link #getBuildings()}</li>
  *     <li>{@link #getBoardSetup()}</li>
  * </ul>
+ *
+ * @author Alexander Vorwerk
  */
 public class Config {
 

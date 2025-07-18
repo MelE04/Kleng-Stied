@@ -20,7 +20,7 @@ ant build
 To create a runnable JAR file, use:
 
 ```bash
-ant jar
+ant prod
 ```
 
 ---
@@ -30,7 +30,7 @@ ant jar
 If using the JAR, run the game with a command like this:
 
 ```bash
-java -jar export/klengstied-dev.jar -c <config-file> -d 100 -g -pt RANDOM_AI RANDOM_AI -pc RED BLUE -pn Rot Blau
+java -jar export/klengstied.jar -c <config-file> -d 100 -g -pt RANDOM_AI RANDOM_AI -pc RED BLUE -pn Rot Blau
 ```
 
 * Replace `<config-file>` with the path to your game configuration file (e.g., `resources/gameconfigs/instant.xml`).

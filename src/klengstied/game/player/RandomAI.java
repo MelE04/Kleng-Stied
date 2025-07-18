@@ -14,7 +14,9 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.List;
 
-
+/**
+ * @author Julia Eisele
+ */
 public class RandomAI extends EPlayer {
     public Random rand = new Random();
     public Resource hammerRes;
@@ -63,14 +65,15 @@ public class RandomAI extends EPlayer {
             PlacementOption pickedPlacementBui = option.get(rand.nextInt(option.size()));
             if(hamPlay){
                 Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
+                updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 allBoards[playerid].makeMove(moveMade);
                 return moveMade;
             } else {
                 Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
+                updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 allBoards[playerid].makeMove(moveMade);
                 return moveMade;
             }
-
         }
     }
 
@@ -123,10 +126,12 @@ public class RandomAI extends EPlayer {
     private Move noBuilding(boolean hamPlay, Position randomResPos) throws Exception{
         if(hamPlay){
             Move moveMade = new Move(hammerRes.getName(), randomResPos);
+            updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
             allBoards[playerid].makeMove(moveMade);
             return moveMade;
         } else {
             Move moveMade = new Move(randomResPos);
+            updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
             allBoards[playerid].makeMove(moveMade);
             return moveMade;
         }

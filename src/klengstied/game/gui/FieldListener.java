@@ -5,6 +5,9 @@ import sag.elements.GElement;
 import sag.events.*;
 import kleinestaedte.preset.*;
 
+/**
+ * @author Julia Eisele
+ */
 public class FieldListener implements MouseEventListener{
     private GUI mainGui;
     private Position pos;

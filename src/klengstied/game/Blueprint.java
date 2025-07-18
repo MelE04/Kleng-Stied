@@ -12,6 +12,8 @@ import klengstied.util.Pair;
  * for constructing a building in the game.
  * This class maintains a list of resources needed for construction and
  * provides methods to manage these requirements.
+ *
+ * @author Alexander Vorwerk
  */
 public class Blueprint {
 

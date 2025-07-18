@@ -10,6 +10,9 @@ import java.awt.Color;
 
 import klengstied.game.Resource;
 
+/**
+ * @author Julia Eisele
+ */
 public class GUIResourceCard extends GGroup {
 
     /**

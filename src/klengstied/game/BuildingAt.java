@@ -5,6 +5,8 @@ import kleinestaedte.preset.Position;
 /**
  * Represents a building placed at a specific position in the game.
  * This class extends the basic Building functionality by adding positional information.
+ *
+ * @author Alexander Vorwerk
  */
 public class BuildingAt {
 

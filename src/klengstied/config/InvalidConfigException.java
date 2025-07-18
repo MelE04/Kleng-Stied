@@ -4,6 +4,8 @@ package klengstied.config;
  * An exception that is thrown when an invalid configuration file is encountered.
  * This exception extends {@link RuntimeException}, indicating a serious issue during runtime
  * related to configuration.
+ *
+ * @author Alexander Vorwerk
  */
 public class InvalidConfigException extends RuntimeException {
 

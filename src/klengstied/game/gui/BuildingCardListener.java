@@ -3,8 +3,11 @@ package klengstied.game.gui;
 import sag.events.MouseEventListener;
 import sag.elements.GElement;
 import sag.events.*;
- 
- public class BuildingCardListener implements MouseEventListener{
+
+/**
+ * @author Julia Eisele
+ */
+public class BuildingCardListener implements MouseEventListener{
     private GUI mainGui;
     private int i;
     /**

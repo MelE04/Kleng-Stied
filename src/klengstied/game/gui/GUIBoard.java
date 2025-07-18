@@ -8,6 +8,9 @@ import sag.elements.GGroup;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
+/**
+ * @author Julia Eisele
+ */
 public class GUIBoard extends GGroup {
     private Field[][] grid;
     private GUIField[][] drawGrid;

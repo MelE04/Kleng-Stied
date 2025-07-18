@@ -6,7 +6,9 @@ import klengstied.game.GameBoard;
 
 import java.io.Reader;
 
-
+/**
+ * @author Julia Eisele
+ */
 public class HumanPlayer extends EPlayer {
     private GUI gui;
 
@@ -31,6 +33,7 @@ public class HumanPlayer extends EPlayer {
     public Move request() throws Exception{
         Move moveMade = gui.requestMoveFromCurrentHumanPlayer();
         allBoards[playerid].makeMove(moveMade);
+        updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
         return moveMade;
     }
 }
