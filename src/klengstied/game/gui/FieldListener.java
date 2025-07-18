@@ -23,7 +23,6 @@ public class FieldListener implements MouseEventListener{
 
     public void mouseClicked(MouseButtonEvent event, GElement self) {
         mainGui.FieldClicked(pos, boardNr);
-        System.out.println("Field pressed: " + pos.getX() + pos.getY() );
     }
 
     public void mousePressed(MouseButtonEvent event, GElement self) {}
