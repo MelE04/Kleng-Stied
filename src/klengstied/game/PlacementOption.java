@@ -4,6 +4,8 @@ import kleinestaedte.preset.Position;
 
 /**
  * Encapsulates a possible placement move for a building.
+ * 
+ * @author Melina Eckert
  */
 public class PlacementOption {
     private Blueprint blueprint;

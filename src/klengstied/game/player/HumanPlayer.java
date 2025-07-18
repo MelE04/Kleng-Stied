@@ -6,7 +6,9 @@ import klengstied.game.GameBoard;
 
 import java.io.Reader;
 
-
+/**
+ * @author Julia Eisele
+ */
 public class HumanPlayer extends EPlayer {
     private GUI gui;
 

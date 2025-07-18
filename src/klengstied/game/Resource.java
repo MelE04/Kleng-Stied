@@ -7,6 +7,8 @@ import sag.elements.GEmoji;
 
 /**
  * Represents a resource in the game.
+ *
+ * @author Alexander Vorwerk
  */
 public class Resource {
 

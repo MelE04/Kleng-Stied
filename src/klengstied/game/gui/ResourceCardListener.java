@@ -4,6 +4,9 @@ import sag.events.MouseEventListener;
 import sag.elements.GElement;
 import sag.events.*;
 
+/**
+ * @author Julia Eisele
+ */
 public class ResourceCardListener implements MouseEventListener{
     private GUI mainGui;
     private int i;

@@ -2,11 +2,12 @@ package klengstied.game.player;
 
 import kleinestaedte.preset.*;
 import klengstied.game.GameBoard;
-import klengstied.game.Resource;
 
 import java.io.Reader;
 
-
+/**
+ * @author Julia Eisele
+ */
 public class CheatingAI extends RandomAI {
     /**
      * constructor 

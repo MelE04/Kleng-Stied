@@ -3,6 +3,8 @@ package klengstied.game;
 /**
  * A single field on the game board.
  * Stores a resource or a building, or both may be empty.
+ * 
+ * @author Melina Eckert
  */
 public class Field {
 

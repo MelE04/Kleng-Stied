@@ -13,6 +13,9 @@ import java.awt.Toolkit;
 import java.awt.Color;
 import java.util.List;
 
+/**
+ * @author Julia Eisele
+ */
 public class GUI implements PlayerGUIAccess {
     public Resource[] resources;
     private GUIResourceCard[] resCards;

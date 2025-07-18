@@ -14,6 +14,8 @@ import klengstied.util.PatternMatching;
 
 /**
  * The game board for the game "Kleine Städte".
+ * 
+ * @author Melina Eckert
  */
 public class GameBoard {
 

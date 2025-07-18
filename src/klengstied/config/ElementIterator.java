@@ -10,6 +10,8 @@ import org.w3c.dom.NodeList;
 /**
  * An iterator that iterates over elements of type {@link Element} in an XML {@link NodeList}.
  * It skips non-element nodes such as text or comment nodes.
+ *
+ * @author Alexander Vorwerk
  */
 public class ElementIterator implements Iterator<Element> {
 

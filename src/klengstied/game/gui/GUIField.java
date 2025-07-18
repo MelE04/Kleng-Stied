@@ -11,6 +11,9 @@ import java.awt.Color;
 import klengstied.game.Building;
 import klengstied.game.Resource;
 
+/**
+ * @author Julia Eisele
+ */
 public class GUIField extends GGroup {
 
     /**

@@ -6,6 +6,8 @@ import java.util.List;
  * Represents the initial setup of the game board, containing all buildings and resources
  * placed on the board with their positions. This class maintains the dimensions of the board
  * and provides methods to access all placed objects.
+ *
+ * @author Alexander Vorwerk
  */
 public class BoardSetup {
     

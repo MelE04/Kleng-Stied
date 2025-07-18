@@ -11,6 +11,8 @@ import sag.elements.GEmoji;
  * Represents a building in the game that can be constructed and provides various effects.
  * Each building has a unique name, visual representation (emoji), color, a blueprint for construction,
  * and a list of effects that it provides when built.
+ *
+ * @author Alexander Vorwerk
  */
 public class Building {
 

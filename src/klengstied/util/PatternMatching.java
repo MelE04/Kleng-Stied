@@ -16,6 +16,8 @@ import klengstied.game.PlacementOption;
  * The algorithm checks for the blueprint pattern on the game board by iterating through
  * all possible starting positions on the board and checking if the pattern matches at
  * that position. The pattern is checked in all four possible rotations.
+ *
+ * @author Alexander Vorwerk
  */
 public class PatternMatching {
 

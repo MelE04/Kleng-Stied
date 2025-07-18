@@ -14,7 +14,9 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.List;
 
-
+/**
+ * @author Julia Eisele
+ */
 public class RandomAI extends EPlayer {
     public Random rand = new Random();
     public Resource hammerRes;

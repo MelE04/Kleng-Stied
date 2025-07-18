@@ -18,6 +18,9 @@ import klengstied.game.Building;
 import klengstied.game.Resource;
 import klengstied.game.ResourceAt;
 
+/**
+ * @author Julia Eisele
+ */
 public class GUIBuildingCard extends GGroup {
 
     /**

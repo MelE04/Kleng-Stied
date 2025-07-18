@@ -23,6 +23,11 @@ import klengstied.game.player.EPlayer;
 import klengstied.game.player.HumanPlayer;
 import klengstied.game.player.RandomAI;
 
+/**
+ * The main class of the game.
+ *
+ * @author Alexander Vorwerk
+ */
 public class Main {
 
 	public static void main(String[] args) {
