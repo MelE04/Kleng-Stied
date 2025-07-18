@@ -1,5 +1,6 @@
 package klengstied;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -222,24 +223,30 @@ public class Main {
 			currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
 		} while (finishedPlayers.size() < playerCount);
 
-		ImmutableList<Integer> scores = new ImmutableList<>();
+		ArrayList<Integer> scores = new ArrayList<>();
 
 		for (int i = 0 ; i < playerCount ; i++) {
 			try {
-				scores.add(players[i].getScore());
+				int score = players[i].getScore();
+				Logger.info("Player " + i + " has score " + score);
+				scores.add(score);
 			} catch (Exception e) {
 				Logger.error(e);
 				return;
 			}
 		}
 
+		ImmutableList<Integer> scoresImmutable = new ImmutableList<>(scores);
+
 		for ( EPlayer player : players ) {
 			try {
-				player.verifyGame(scores);
+				player.verifyGame(scoresImmutable);
 			} catch (Exception e) {
 				Logger.error(e);
 				return;
 			}
 		}
+
+		Logger.info("Game over");
 	}
 }
