@@ -2,6 +2,7 @@ package klengstied;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.io.FileReader;
@@ -247,6 +248,13 @@ public class Main {
 			}
 		}
 
-		Logger.info("Game over");
+		int maxScore = Collections.max(scoresImmutable);
+		int winner = scoresImmutable.indexOf(maxScore);
+
+		if ( gui != null ) {
+			gui.gameEnded(winner, maxScore);
+		}
+
+		Logger.info("Player " + winner + " wins with " + maxScore + " points");
 	}
 }
