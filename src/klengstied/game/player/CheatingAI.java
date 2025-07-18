@@ -27,6 +27,8 @@ public class CheatingAI extends RandomAI {
      * @return the move made
      */
     public Move request() throws Exception{
+        if(allBoards[playerid].validMoves1().isEmpty()) return null;
+
         int r = rand.nextInt(5);
         if(r<4) return super.request();
         boolean hamPlay = (super.getHammerPlayer == playerid);

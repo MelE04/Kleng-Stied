@@ -44,6 +44,7 @@ public class RandomAI extends EPlayer {
     public Move request() throws Exception{
         //Resource
         List<Position> emptyFields = allBoards[playerid].validMoves1();
+        if(emptyFields.isEmpty()) return null;
         boolean hamPlay = (getHammerPlayer == playerid);
         if(hamPlay){
             int randomRes = rand.nextInt(res.size());
