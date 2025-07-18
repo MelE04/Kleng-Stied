@@ -59,6 +59,15 @@ public class GameBoard {
     public void setHammerResource(Resource resource) {
         this.hammerResource = resource;
     }
+    
+    /**
+     * Gets the hammer resource.
+     *
+     * @return The resource, or null if none
+     */
+    public Resource getHammerResource() {
+    	return this.hammerResource;
+    }
 
     /**
      * Initializes the game board with the specified dimensions.
@@ -208,7 +217,16 @@ public class GameBoard {
 
         // ---------- Phase 1: Place resource ----------
         Position resPos = move.getPhaseOneResourcePlacementPosition();
-        if (resPos == null || hammerResource == null) {
+        Resource hammerRes = this.hammerResource;
+        
+        // Workaround, welches random Resource wählt
+        if (hammerResource == null) {
+            hammerResource = Resource.getResources().values().iterator().next();
+        }
+        String name = hammerResource.getName();
+        System.out.println(name);
+        
+        if (resPos == null) {
             throw new IllegalArgumentException("Phase 1 data is missing in the move.");
         }
         placeResource(resPos.getX(), resPos.getY(), hammerResource);
@@ -385,9 +403,13 @@ public class GameBoard {
             for (int y = 0; y < height; y++) {
                 Field field = grid[x][y];
                 Building building = field.getBuilding();
-                List<Effect> effects = building.getEffects();
-                for (Effect effect : effects) {
-                    score += effect.points;
+                if (building != null) {
+                    List<Effect> effects = building.getEffects();
+                    if (effects != null) {
+                        for (Effect effect : effects) {
+                            score += effect.points;
+                        }
+                    }
                 }
             }
         }
