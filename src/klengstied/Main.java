@@ -184,6 +184,12 @@ public class Main {
 
 				if ( move == null ) {
 					finishedPlayers.add(currentPlayer);
+					Logger.info("Player " + currentPlayer + " eliminated");
+					if ( i == 0 ) {
+						// If the player with the hammer eliminated, the next player gets the hammer
+						currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
+						break;
+					}
 					continue;
 				}
 
