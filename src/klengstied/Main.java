@@ -1,6 +1,8 @@
 package klengstied;
 
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 import java.io.FileReader;
 import java.io.IOException;
 import javax.xml.parsers.ParserConfigurationException;
@@ -137,25 +139,32 @@ public class Main {
 			gui.setPlayers(players);
 		}
 
-		boolean gameFinished = false;
+		Set<Integer> finishedPlayers = new HashSet<>();
 		int currentPlayerWithHammer = 0;
 		int currentPlayer = 0;
 
 		// Game loop
 		do {
+			if ( finishedPlayers.contains(currentPlayerWithHammer) ) {
+				currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
+				continue;
+			}
+
 			Logger.debug("Player " + currentPlayerWithHammer + " has the hammer");
 
 			for (int i = 0 ; i < playerCount ; i++) {
 				players[i].setHammerPlayer(currentPlayerWithHammer);
-				Logger.debug("Setting hammer player for player " + i + " to " + currentPlayerWithHammer);
 			}
 			if ( gui != null ) {
 				gui.updateHammerPlayer(currentPlayerWithHammer);
-				Logger.debug("Updating GUI hammer player to " + currentPlayerWithHammer);
 			}
 
 			for (int i = 0 ; i < playerCount ; i++) {
 				currentPlayer = (currentPlayerWithHammer + i) % playerCount;
+
+				if ( finishedPlayers.contains(currentPlayer) ) {
+					continue;
+				}
 
 				for (int j = 0 ; j < playerCount ; j++) {
 					players[j].setCurrentPlayer(currentPlayer);
@@ -171,6 +180,11 @@ public class Main {
 				} catch (Exception e) {
 					Logger.error(e);
 					return;
+				}
+
+				if ( move == null ) {
+					finishedPlayers.add(currentPlayer);
+					continue;
 				}
 
 				for (int j = 0 ; j < playerCount ; j++) {
@@ -200,7 +214,7 @@ public class Main {
 			}
 
 			currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
-		} while (!gameFinished);
+		} while (finishedPlayers.size() < playerCount);
 
 		ImmutableList<Integer> scores = new ImmutableList<>();
 
