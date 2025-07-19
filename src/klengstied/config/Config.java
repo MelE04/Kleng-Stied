@@ -97,7 +97,7 @@ public class Config {
             throw new InvalidConfigException("Game configuration reader not provided.");
         }
 
-        Logger.info("Loading game configuration from reader");
+        Logger.debug("Loading game configuration from reader");
 
         this.resources = new HashMap<>();
         this.buildings = new HashMap<>();
@@ -130,7 +130,7 @@ public class Config {
         // Validate effect targets for valid buildings
         validateEffectTargets();
 
-        Logger.info("Game configuration loaded and validated successfully");
+        Logger.debug("Game configuration loaded and validated successfully");
     }
 
     /**
@@ -188,7 +188,7 @@ public class Config {
             throw new InvalidConfigException("Description not found.");
         }
         this.description = element.getTextContent();
-        Logger.info("Description loaded: \"" + this.description + "\"");
+        Logger.debug("Description loaded: \"" + this.description + "\"");
         return it.hasNext() ? it.next() : null;
     }
 
@@ -211,7 +211,7 @@ public class Config {
             loadResource(element);
             element = it.hasNext() ? it.next() : null;
         } while (element != null && element.getNodeName().equals("Resource"));
-        Logger.info("Loaded " + this.resources.size() + " resources");
+        Logger.debug("Loaded " + this.resources.size() + " resources");
         return element;
     }
 
@@ -275,7 +275,7 @@ public class Config {
             loadBuilding(element);
             element = it.hasNext() ? it.next() : null;
         } while (element != null && element.getNodeName().equals("Building"));
-        Logger.info("Loaded " + this.buildings.size() + " buildings");
+        Logger.debug("Loaded " + this.buildings.size() + " buildings");
         return element;
     }
 
@@ -494,7 +494,7 @@ public class Config {
             throw new InvalidConfigException("Board not found.");
         }
         loadBoard(element);
-        Logger.info("Board loaded: " + boardSetup.getWidth() + "x" + boardSetup.getHeight() + ", " +
+        Logger.debug("Board loaded: " + boardSetup.getWidth() + "x" + boardSetup.getHeight() + ", " +
             boardSetup.getBuildings().size() + " buildings, " + boardSetup.getResources().size() + " resources placed");
         return null;
     }
@@ -605,7 +605,7 @@ public class Config {
 
         if (value == null || value.trim().isEmpty()) {
             throw new InvalidConfigException(
-                String.format("Required attribute '%s' not found or empty in element '%s'",
+                String.format("Required attribute '%s' not found or empty in element '%s'.",
                              attributeName, e.getNodeName()));
         }
 

@@ -104,6 +104,8 @@
     <!-- run tests -->
     <target name="test" depends="build">
         <java classname="test.klengstied.MetaTestingSuite" fork="true">
+            <jvmarg value="-Duser.language=en"/>
+            <jvmarg value="-Duser.country=US"/>
             <classpath>
                 <pathelement location="${build.dir}"/>
                 <fileset dir="${lib.dir}">
