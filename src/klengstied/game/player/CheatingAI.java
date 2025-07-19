@@ -44,8 +44,8 @@ public class CheatingAI extends RandomAI {
             return new Move(super.hammerRes.getName(), p);
         }
         Move moveMade = new Move(p);
-        allBoards[playerid].makeMove(moveMade);
         updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
+        allBoards[playerid].makeMove(moveMade);
         return moveMade;
     }
 }
