@@ -290,6 +290,7 @@ public class ConfigTest extends TestCase {
      *
      * @throws Exception if any test fails
      */
+    @SuppressWarnings("unchecked")
     private void testErrorHandling() throws Exception {
         System.out.println("\n=======================================\n" +
                           "Testing error handling with invalid XML files\n" +
@@ -300,45 +301,16 @@ public class ConfigTest extends TestCase {
             String testName = (String) testCase[0];
             String xmlContent = (String) testCase[1];
             String expectedError = (String) testCase[2];
-            Callable<Boolean> customTest = testCase[3] != null ? (Callable<Boolean>) testCase[3] :
+            Callable<Boolean> test = testCase[3] != null ?
+                (Callable<Boolean>) testCase[3] :
                 () -> testInvalidConfig(xmlContent, testName, expectedError);
-            runInvalidConfigTest(testName, customTest);
-        }
-    }
 
-    /**
-     * Helper method to run an invalid config test and handle its execution.
-     * This method ensures proper test counter incrementing and error handling.
-     *
-     * @param testName The name of the test for reporting
-     * @param test The test method to execute, which returns a boolean indicating success/failure
-     */
-    private void runInvalidConfigTest(String testName, Callable<Boolean> test) {
-        incrementTotalTests();
-        System.out.println("\n[TEST] " + testName);
-        try {
+            // Execute test and handle result
+            incrementTotalTests();
+            System.out.println("\n[TEST] " + testName);
             if (test.call()) {
                 incrementPassedTests();
             }
-        } catch (Exception e) {
-            System.err.println("[FAILED] " + testName + " - " + e.getMessage());
-        }
-    }
-
-    /**
-     * Tests handling of a missing XML file.
-     * Should throw IOException for non-existent file.
-     */
-    private boolean testMissingFile() {
-        try {
-            new Config(new FileReader("nonexistent.xml"));
-            throw new AssertionError("Should have thrown exception for missing file");
-        } catch (IOException e) {
-            System.out.println("[PASSED] Missing XML file test");
-            return true;
-        } catch (Exception e) {
-            System.err.println("[FAILED] Missing XML file test - " + e.getMessage());
-            return false;
         }
     }
 
@@ -356,9 +328,9 @@ public class ConfigTest extends TestCase {
         try {
             // Create temporary file with the test XML content
             tempFile = File.createTempFile("invalid-config-", ".xml");
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-                writer.write(xmlContent);
-            }
+            BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile));
+            writer.write(xmlContent);
+            writer.close();
 
             // Try to create a Config instance with the invalid XML
             new Config(new FileReader(tempFile));
@@ -369,8 +341,8 @@ public class ConfigTest extends TestCase {
         } catch (Exception e) {
             // Check if the exception message contains the expected text
             String errorMessage = e.getMessage() != null ? e.getMessage() : "";
-            if (errorMessage.contains(expectedException) || 
-                (e.getCause() != null && e.getCause().getMessage() != null && 
+            if (errorMessage.contains(expectedException) ||
+                (e.getCause() != null && e.getCause().getMessage() != null &&
                  e.getCause().getMessage().contains(expectedException))) {
                 System.out.println("[PASSED] " + testName);
                 System.out.println("  Expected: " + expectedException);
@@ -391,6 +363,23 @@ public class ConfigTest extends TestCase {
             if (tempFile != null && tempFile.exists() && !tempFile.delete()) {
                 System.err.println("Warning: Could not delete temporary file: " + tempFile.getAbsolutePath());
             }
+        }
+    }
+
+    /**
+     * Tests handling of a missing XML file.
+     * Should throw IOException for non-existent file.
+     */
+    private boolean testMissingFile() {
+        try {
+            new Config(new FileReader("nonexistent.xml"));
+            throw new AssertionError("Should have thrown exception for missing file");
+        } catch (IOException e) {
+            System.out.println("[PASSED] Missing XML file test");
+            return true;
+        } catch (Exception e) {
+            System.err.println("[FAILED] Missing XML file test - " + e.getMessage());
+            return false;
         }
     }
 
