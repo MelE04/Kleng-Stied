@@ -160,7 +160,7 @@ public class GUI implements PlayerGUIAccess {
                 next.setMouseEventListener(new NextListener(this));
             }
         }
-        if(pselectedRes!= null && selectedRes != null && pickedBui!=null && boardNr == getCurrentPlayer){
+        if(selectedRes != null && pickedBui!=null && boardNr == getCurrentPlayer){
             player = boardNr;
             selectedBui = pickedBui;
             selectedBuiPos = pos;
