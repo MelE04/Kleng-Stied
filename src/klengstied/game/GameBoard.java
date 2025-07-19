@@ -208,7 +208,6 @@ public class GameBoard {
             hammerResource = Resource.getResources().values().iterator().next();
         }
         String name = hammerResource.getName();
-        System.out.println(name);
         
         if (resPos == null) {
             throw new IllegalArgumentException("Phase 1 data is missing in the move.");
@@ -228,11 +227,6 @@ public class GameBoard {
 
             // Create Building instance from string (adjust if using a factory)
             Building building = Building.of(buildingName);
-            for (Position pos : usedRes) {
-                int px = pos.getX();
-                int py = pos.getY();
-                System.out.println(buildingName + " auf " + buildingPos.getX() + " " + buildingPos.getY() + " mit " +px+" "+py);
-            }
             placeBuilding(buildingPos.getX(), buildingPos.getY(), building, usedRes);
         }
     }
