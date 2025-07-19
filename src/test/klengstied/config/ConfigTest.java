@@ -286,23 +286,24 @@ public class ConfigTest extends TestCase {
 
     /**
      * Tests error handling by creating and testing invalid XML configurations.
-     * Each test creates a temporary XML file with specific invalid content
-     * to verify that the Config class properly handles and reports errors.
+     * Uses a data provider pattern to test multiple invalid configurations.
      *
-     * @throws IOException If there's an error creating temporary files
-     * @throws SAXException If there's an error parsing XML
-     * @throws ParserConfigurationException If there's an error in XML parsing configuration
+     * @throws Exception if any test fails
      */
-    private void testErrorHandling() throws IOException, SAXException, ParserConfigurationException {
+    private void testErrorHandling() throws Exception {
         System.out.println("\n=======================================\n" +
                           "Testing error handling with invalid XML files\n" +
                           "=======================================\n");
-        runInvalidConfigTest("Missing XML file", () -> testMissingFile());
-        runInvalidConfigTest("Invalid XML structure", () -> testInvalidXmlStructure());
-        runInvalidConfigTest("Missing description", () -> testMissingDescription());
-        runInvalidConfigTest("Invalid resource definition", () -> testInvalidResourceDefinition());
-        runInvalidConfigTest("Invalid building definition", () -> testInvalidBuildingDefinition());
-        runInvalidConfigTest("Invalid board dimensions", () -> testInvalidBoardDimensions());
+
+        Object[][] testData = invalidConfigTestData();
+        for (Object[] testCase : testData) {
+            String testName = (String) testCase[0];
+            String xmlContent = (String) testCase[1];
+            String expectedError = (String) testCase[2];
+            Callable<Boolean> customTest = testCase[3] != null ? (Callable<Boolean>) testCase[3] :
+                () -> testInvalidConfig(xmlContent, testName, expectedError);
+            runInvalidConfigTest(testName, customTest);
+        }
     }
 
     /**
@@ -339,93 +340,6 @@ public class ConfigTest extends TestCase {
             System.err.println("[FAILED] Missing XML file test - " + e.getMessage());
             return false;
         }
-    }
-
-    /**
-     * Tests handling of invalid XML structure (missing root element).
-     */
-    private boolean testInvalidXmlStructure() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                         "  <Resource name=\"Test\" emoji=\"🌲\" color=\"#00FF00\"/>\n";
-        return testInvalidConfig(invalidXml, "Invalid XML structure", 
-            "XML document structures must start and end within the same entity.");
-    }
-
-    /**
-     * Tests handling of missing description section.
-     */
-    private boolean testMissingDescription() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                         "  <Resource name=\"TestResource\" emoji=\"🌲\" color=\"#00FF00\"/>\n" +
-                         "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
-                         "    <Blueprint>\n" +
-                         "      <ResourceAt resource=\"TestResource\" x=\"0\" y=\"0\"/>\n" +
-                         "    </Blueprint>\n" +
-                         "    <Effects>\n" +
-                         "      <FlatPointsEffect points=\"1\"/>\n" +
-                         "    </Effects>\n" +
-                         "  </Building>\n" +
-                         "  <Board width=\"2\" height=\"2\"/>\n" +
-                         "</KleineStaedteGameConfiguration>";
-        return testInvalidConfig(invalidXml, "Missing description", "Description not found.");
-    }
-
-    /**
-     * Tests handling of invalid resource definition (missing emoji).
-     */
-    private boolean testInvalidResourceDefinition() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                         "  <Description>Test</Description>\n" +
-                         "  <Resource name=\"TestResource\" color=\"#00FF00\"/>\n" +
-                         "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
-                         "    <Blueprint>\n" +
-                         "      <ResourceAt resource=\"TestResource\" x=\"0\" y=\"0\"/>\n" +
-                         "    </Blueprint>\n" +
-                         "    <Effects>\n" +
-                         "      <FlatPointsEffect points=\"1\"/>\n" +
-                         "    </Effects>\n" +
-                         "  </Building>\n" +
-                         "  <Board width=\"2\" height=\"2\"/>\n" +
-                         "</KleineStaedteGameConfiguration>";
-        return testInvalidConfig(invalidXml, "Invalid resource definition", "Required attribute 'emoji' not found or empty in element 'Resource'.");
-    }
-
-    /**
-     * Tests handling of invalid building definition (missing blueprint).
-     */
-    private boolean testInvalidBuildingDefinition() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                         "  <Description>Test</Description>\n" +
-                         "  <Resource name=\"TestResource\" emoji=\"🌲\" color=\"#00FF00\"/>\n" +
-                         "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
-                         "    <!-- Missing Blueprint section -->\n" +
-                         "    <Effects>\n" +
-                         "      <FlatPointsEffect points=\"1\"/>\n" +
-                         "    </Effects>\n" +
-                         "  </Building>\n" +
-                         "  <Board width=\"2\" height=\"2\"/>\n" +
-                         "</KleineStaedteGameConfiguration>";
-        return testInvalidConfig(invalidXml, "Invalid building definition - missing blueprint", "Blueprint for building TestBuilding not found.");
-    }
-
-    /**
-     * Tests handling of invalid board dimensions (too small).
-     */
-    private boolean testInvalidBoardDimensions() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                         "  <Description>Test</Description>\n" +
-                         "  <Resource name=\"TestResource\" emoji=\"🌲\" color=\"#00FF00\"/>\n" +
-                         "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
-                         "    <Blueprint>\n" +
-                         "      <ResourceAt resource=\"TestResource\" x=\"0\" y=\"0\"/>\n" +
-                         "    </Blueprint>\n" +
-                         "    <Effects>\n" +
-                         "      <FlatPointsEffect points=\"1\"/>\n" +
-                         "    </Effects>\n" +
-                         "  </Building>\n" +
-                         "  <Board width=\"1\" height=\"1\"/>\n" +  // Invalid: minimum size is 2x2
-                         "</KleineStaedteGameConfiguration>";
-        return testInvalidConfig(invalidXml, "Invalid board dimensions - too small", "The dimensions of the board must be at least 2x2.");
     }
 
     /**
@@ -478,5 +392,106 @@ public class ConfigTest extends TestCase {
                 System.err.println("Warning: Could not delete temporary file: " + tempFile.getAbsolutePath());
             }
         }
+    }
+
+    /**
+     * Data provider for invalid configuration tests.
+     * Each entry contains:
+     * - Test name
+     * - XML content
+     * - Expected error message
+     * - Custom test method (optional)
+     */
+    private Object[][] invalidConfigTestData() {
+        return new Object[][] {
+            // Test missing XML file
+            {"Missing XML file", "", "(No such file or directory)", (Callable<Boolean>) this::testMissingFile},
+
+            // Test invalid XML structure
+            {
+                "Invalid XML structure",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Resource name=\"Test\" emoji=\"🌲\" color=\"#00FF00\"/>",
+                "XML document structures must start and end within the same entity.",
+                null
+            },
+
+            // Test missing description
+            {
+                "Missing description",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Resource name=\"TestResource\" emoji=\"🌲\" color=\"#00FF00\"/>\n" +
+                "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
+                "    <Blueprint>\n" +
+                "      <ResourceAt resource=\"TestResource\" x=\"0\" y=\"0\"/>\n" +
+                "    </Blueprint>\n" +
+                "    <Effects>\n" +
+                "      <FlatPointsEffect points=\"1\"/>\n" +
+                "    </Effects>\n" +
+                "  </Building>\n" +
+                "  <Board width=\"2\" height=\"2\"/>\n" +
+                "</KleineStaedteGameConfiguration>",
+                "Description not found.",
+                null
+            },
+
+            // Test invalid resource definition (missing emoji)
+            {
+                "Invalid resource definition",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Description>Test</Description>\n" +
+                "  <Resource name=\"TestResource\" color=\"#00FF00\"/>\n" +
+                "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
+                "    <Blueprint>\n" +
+                "      <ResourceAt resource=\"TestResource\" x=\"0\" y=\"0\"/>\n" +
+                "    </Blueprint>\n" +
+                "    <Effects>\n" +
+                "      <FlatPointsEffect points=\"1\"/>\n" +
+                "    </Effects>\n" +
+                "  </Building>\n" +
+                "  <Board width=\"2\" height=\"2\"/>\n" +
+                "</KleineStaedteGameConfiguration>",
+                "Required attribute 'emoji' not found or empty in element 'Resource'.",
+                null
+            },
+
+            // Test invalid building definition (missing blueprint)
+            {
+                "Invalid building definition - missing blueprint",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Description>Test</Description>\n" +
+                "  <Resource name=\"TestResource\" emoji=\"🌲\" color=\"#00FF00\"/>\n" +
+                "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
+                "    <!-- Missing Blueprint section -->\n" +
+                "    <Effects>\n" +
+                "      <FlatPointsEffect points=\"1\"/>\n" +
+                "    </Effects>\n" +
+                "  </Building>\n" +
+                "  <Board width=\"2\" height=\"2\"/>\n" +
+                "</KleineStaedteGameConfiguration>",
+                "Blueprint for building TestBuilding not found.",
+                null
+            },
+
+            // Test invalid board dimensions (too small)
+            {
+                "Invalid board dimensions - too small",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Description>Test</Description>\n" +
+                "  <Resource name=\"TestResource\" emoji=\"🌲\" color=\"#00FF00\"/>\n" +
+                "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
+                "    <Blueprint>\n" +
+                "      <ResourceAt resource=\"TestResource\" x=\"0\" y=\"0\"/>\n" +
+                "    </Blueprint>\n" +
+                "    <Effects>\n" +
+                "      <FlatPointsEffect points=\"1\"/>\n" +
+                "    </Effects>\n" +
+                "  </Building>\n" +
+                "  <Board width=\"1\" height=\"1\"/>\n" +  // Invalid: minimum size is 2x2
+                "</KleineStaedteGameConfiguration>",
+                "The dimensions of the board must be at least 2x2.",
+                null
+            }
+        };
     }
 }
