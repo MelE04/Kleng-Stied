@@ -1,6 +1,7 @@
 package klengstied.game;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -280,8 +281,8 @@ public class GameBoard {
             Blueprint bp = building.getBlueprint();
             Map<Position, List<PlacementOption>> matchMap = PatternMatching.findPatterns(this, bp);
             List<PlacementOption> placements = new ArrayList<>();
-            for (Position anchor : matchMap.keySet()) {
-                placements.add(new PlacementOption(bp, anchor));
+            for (List<PlacementOption> list : matchMap.values()) {
+                placements.addAll(list);
             }
             if (!placements.isEmpty()) {
                 moves.put(building, placements);

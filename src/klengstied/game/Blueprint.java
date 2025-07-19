@@ -170,6 +170,15 @@ public class Blueprint {
     }
 
     /**
+     * Rotates the blueprint by 90 degrees counterclockwise.
+     */
+    public void rotate(int times) {
+        for (int i = 0; i < times; i++) {
+            rotate();
+        }
+    }
+
+    /**
      * Converts the blueprint to a 2D array of fields.
      *
      * @return Pair of the 2D array of fields and the anchor of the blueprint
