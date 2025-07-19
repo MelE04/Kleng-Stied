@@ -33,8 +33,8 @@ public class HumanPlayer extends EPlayer {
     public Move request() throws Exception{
         if(allBoards[playerid].validMoves1().isEmpty()) return null;
         Move moveMade = gui.requestMoveFromCurrentHumanPlayer();
-        allBoards[playerid].makeMove(moveMade);
         updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
+        allBoards[playerid].makeMove(moveMade);
         return moveMade;
     }
 }
