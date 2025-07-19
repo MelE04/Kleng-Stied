@@ -137,23 +137,6 @@ public class GameBoard {
      * @throws IllegalStateException if the anchor cell is not empty or if a resource position is invalid
      */
     public void placeBuilding(int x, int y, Building building, List<Position> resources) {
-        if (!isInside(x, y)) {
-            throw new IllegalArgumentException("Position is outside the board.");
-        }
-        if (!grid[x][y].isEmpty()) {
-            throw new IllegalStateException("Target cell is not empty.");
-        }
-
-        // Validate resource positions
-        for (Position pos : resources) {
-            if (!isInside(pos.getX(), pos.getY())) {
-                throw new IllegalStateException("Resource position " + pos + " is outside the board.");
-            }
-            if (grid[pos.getX()][pos.getY()].getResource() == null) {
-                throw new IllegalStateException("No resource at position " + pos + " to remove.");
-            }
-        }
-
         // Remove resources
         for (Position pos : resources) {
             grid[pos.getX()][pos.getY()].setResource(null);
@@ -244,6 +227,11 @@ public class GameBoard {
 
             // Create Building instance from string (adjust if using a factory)
             Building building = Building.of(buildingName);
+            for (Position pos : usedRes) {
+                int px = pos.getX();
+                int py = pos.getY();
+                System.out.println(buildingName + " auf " + buildingPos.getX() + " " + buildingPos.getY() + " mit " +px+" "+py);
+            }
             placeBuilding(buildingPos.getX(), buildingPos.getY(), building, usedRes);
         }
     }

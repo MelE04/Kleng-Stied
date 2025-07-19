@@ -95,22 +95,23 @@ public class RandomAI extends EPlayer {
             int y = p.getY();
             int rx = 0;
             int ry = 0;
+            System.out.println("Rotation: "+rotation + " " +x + " "+ y);
             switch(rotation){
                 case 0:
-                    rx = x;
+                    rx = -x;
                     ry = y;
                     break;
                 case 1:
-                    rx = -y;
+                    rx = y;
                     ry = x;
                     break;
                 case 2:
-                    rx = -x;
-                    ry = -y;
+                    rx = x;
+                    ry = y;
                     break;
                 case 3:
                     rx = y;
-                    ry = -x;
+                    ry = x;
                     break;
             }
             end.add(new Position(anchor.getX()+rx, anchor.getY() + ry));
