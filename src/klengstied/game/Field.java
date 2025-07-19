@@ -34,6 +34,7 @@ public class Field {
      * @param building The building object
      */
     public void setBuilding(Building building) {
+    	this.resource = null;
         this.building = building;
     }
 

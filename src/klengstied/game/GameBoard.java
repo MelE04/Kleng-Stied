@@ -382,20 +382,151 @@ public class GameBoard {
      */
     public int calculatePointsForPlayer() {
         int score = 0;
+
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 Field field = grid[x][y];
                 Building building = field.getBuilding();
+
                 if (building != null) {
                     List<Effect> effects = building.getEffects();
+
                     if (effects != null) {
                         for (Effect effect : effects) {
-                            score += effect.points;
+
+                            if (effect instanceof FlatPointsEffect flatEffect) {
+                                score += flatEffect.points;
+
+                            } else if (effect instanceof PointsIfAnyEffect anyEffect) {
+                                List<Building> targetsInArea = getBuildingsInArea(x, y, anyEffect.area);
+                                boolean found = targetsInArea.stream()
+                                    .anyMatch(b -> anyEffect.targetBuildings.contains(b));
+                                if (found) {
+                                    score += anyEffect.points;
+                                }
+
+                            } else if (effect instanceof PointsForEachEffect eachEffect) {
+                                List<Building> targetsInArea = getBuildingsInArea(x, y, eachEffect.area);
+                                for (Building target : targetsInArea) {
+                                    if (eachEffect.targetBuildings.contains(target)) {
+                                        score += eachEffect.points;
+                                    }
+                                }
+
+                            } else if (effect instanceof PointsIfInRangeEffect rangeEffect) {
+                                List<Building> targetsInArea = getBuildingsInArea(x, y, rangeEffect.area);
+                                int count = 0;
+                                for (Building b : targetsInArea) {
+                                    if (b.getName() == rangeEffect.targetBuilding) {
+                                        count++;
+                                    }
+                                }
+                                if (count >= rangeEffect.minAmount && count <= rangeEffect.maxAmount) {
+                                    score += rangeEffect.points;
+                                }
+                            }
                         }
                     }
                 }
             }
         }
+
         return score;
+    }
+    
+/**
+ * Returns a list of all non-null buildings located within a specific area
+ * around the given (x, y) position, based on the provided {@link Area} type.
+ *
+ * The area defines the spatial region to consider relative to the position (x, y),
+ * such as adjacent fields, entire row or column, the whole board, etc.
+ *
+ * Only valid and non-null buildings are included in the result.
+ *
+ * @param x the x-coordinate of the reference position on the board
+ * @param y the y-coordinate of the reference position on the board
+ * @param area the area type that determines which fields to include
+ * @return a list of buildings found in the specified area; never null
+ */
+    public List<Building> getBuildingsInArea(int x, int y, Area area) {
+        List<Building> buildings = new ArrayList<>();
+
+        switch (area) {
+            case ADJACENT:
+                addIfValidAndNotNull(buildings, x - 1, y); // oben
+                addIfValidAndNotNull(buildings, x + 1, y); // unten
+                addIfValidAndNotNull(buildings, x, y - 1); // links
+                addIfValidAndNotNull(buildings, x, y + 1); // rechts
+                break;
+
+            case BOARDCORNERS:
+                addIfValidAndNotNull(buildings, 0, 0);
+                addIfValidAndNotNull(buildings, 0, height - 1);
+                addIfValidAndNotNull(buildings, width - 1, 0);
+                addIfValidAndNotNull(buildings, width - 1, height - 1);
+                break;
+
+            case COLUMN:
+                for (int row = 0; row < height; row++) {
+                    addIfValidAndNotNull(buildings, x, row);
+                }
+                break;
+
+            case ROW:
+                for (int col = 0; col < width; col++) {
+                    addIfValidAndNotNull(buildings, col, y);
+                }
+                break;
+
+            case ROWANDCOLUMN:
+                for (int col = 0; col < width; col++) {
+                    addIfValidAndNotNull(buildings, col, y);
+                }
+                for (int row = 0; row < height; row++) {
+                    if (row != y) { // vermeiden, dass Feld doppelt gezählt wird
+                        addIfValidAndNotNull(buildings, x, row);
+                    }
+                }
+                break;
+
+            case ENTIREBOARD:
+                for (int col = 0; col < width; col++) {
+                    for (int row = 0; row < height; row++) {
+                        addIfValidAndNotNull(buildings, col, row);
+                    }
+                }
+                break;
+
+            case SURROUNDING:
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dy = -1; dy <= 1; dy++) {
+                        if (!(dx == 0 && dy == 0)) {
+                            addIfValidAndNotNull(buildings, x + dx, y + dy);
+                        }
+                    }
+                }
+                break;
+        }
+
+        return buildings;
+    }
+
+/**
+ * Adds the building at the specified board position (x, y) to the given list,
+ * only if the position is within the board boundaries and contains a non-null building.
+ *
+ * This method prevents index out-of-bounds errors and avoids adding null entries.
+ *
+ * @param buildings the list to which the building should be added
+ * @param x the x-coordinate of the field to check
+ * @param y the y-coordinate of the field to check
+ */
+    private void addIfValidAndNotNull(List<Building> buildings, int x, int y) {
+        if (x >= 0 && x < width && y >= 0 && y < height) {
+            Building b = grid[x][y].getBuilding();
+            if (b != null) {
+                buildings.add(b);
+            }
+        }
     }
 }
