@@ -10,7 +10,6 @@ import java.io.Reader;
 /**
  * @author Julia Eisele
  */
-
 public abstract class EPlayer implements Player {
     private final String name;
     public int playerid;
