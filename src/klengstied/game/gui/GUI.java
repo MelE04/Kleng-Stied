@@ -160,7 +160,7 @@ public class GUI implements PlayerGUIAccess {
                 next.setMouseEventListener(new NextListener(this));
             }
         }
-        if(pickedBui!=null && boardNr == getCurrentPlayer){
+        if(pselectedRes!= null && selectedRes != null && pickedBui!=null && boardNr == getCurrentPlayer){
             player = boardNr;
             selectedBui = pickedBui;
             selectedBuiPos = pos;
@@ -182,9 +182,7 @@ public class GUI implements PlayerGUIAccess {
                 Logger.error(e);
             }
         }
-        System.out.println(next==null);
         if(next != null){
-            System.out.println("hier");
             group.removeChild(next);
         }
         if(getCurrentPlayer == getHammerPlayer){        

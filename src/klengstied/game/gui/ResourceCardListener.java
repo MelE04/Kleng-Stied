@@ -26,7 +26,6 @@ public class ResourceCardListener implements MouseEventListener{
      */
     public void mouseClicked(MouseButtonEvent event, GElement self) {
         mainGui.pickedRes = mainGui.resources[i];
-        System.out.println("res pressed: "+i);
     }
     public void mousePressed(MouseButtonEvent event, GElement self) {}
     public void mouseReleased(MouseButtonEvent event, GElement self) {}
