@@ -87,33 +87,12 @@ public class RandomAI extends EPlayer {
         Position anchor = placement.getAnchor();
         int rotation = placement.getRotation();
         Blueprint bluepr = placement.getBlueprint();
+        bluepr.rotate(rotation);
         List<Position> end = new ArrayList<>();
 
         for(ResourceAt ra: bluepr.getRequiredResources()){
             Position p = ra.getPosition(); 
-            int x = p.getX();
-            int y = p.getY();
-            int rx = 0;
-            int ry = 0;
-            switch(rotation){
-                case 0:
-                    rx = x;
-                    ry = y;
-                    break;
-                case 1:
-                    rx = -y;
-                    ry = x;
-                    break;
-                case 2:
-                    rx = -x;
-                    ry = -y;
-                    break;
-                case 3:
-                    rx = y;
-                    ry = -x;
-                    break;
-            }
-            end.add(new Position(anchor.getX()+rx, anchor.getY() + ry));
+            end.add(new Position(anchor.getX() + p.getX(), anchor.getY() + p.getY()));
         }
         return end;
     }

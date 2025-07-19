@@ -1,6 +1,7 @@
 package klengstied.game;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -137,23 +138,6 @@ public class GameBoard {
      * @throws IllegalStateException if the anchor cell is not empty or if a resource position is invalid
      */
     public void placeBuilding(int x, int y, Building building, List<Position> resources) {
-        if (!isInside(x, y)) {
-            throw new IllegalArgumentException("Position is outside the board.");
-        }
-        if (!grid[x][y].isEmpty()) {
-            throw new IllegalStateException("Target cell is not empty.");
-        }
-
-        // Validate resource positions
-        for (Position pos : resources) {
-            if (!isInside(pos.getX(), pos.getY())) {
-                throw new IllegalStateException("Resource position " + pos + " is outside the board.");
-            }
-            if (grid[pos.getX()][pos.getY()].getResource() == null) {
-                throw new IllegalStateException("No resource at position " + pos + " to remove.");
-            }
-        }
-
         // Remove resources
         for (Position pos : resources) {
             grid[pos.getX()][pos.getY()].setResource(null);
@@ -224,7 +208,6 @@ public class GameBoard {
             hammerResource = Resource.getResources().values().iterator().next();
         }
         String name = hammerResource.getName();
-        System.out.println(name);
         
         if (resPos == null) {
             throw new IllegalArgumentException("Phase 1 data is missing in the move.");
@@ -292,8 +275,8 @@ public class GameBoard {
             Blueprint bp = building.getBlueprint();
             Map<Position, List<PlacementOption>> matchMap = PatternMatching.findPatterns(this, bp);
             List<PlacementOption> placements = new ArrayList<>();
-            for (Position anchor : matchMap.keySet()) {
-                placements.add(new PlacementOption(bp, anchor));
+            for (List<PlacementOption> list : matchMap.values()) {
+                placements.addAll(list);
             }
             if (!placements.isEmpty()) {
                 moves.put(building, placements);
