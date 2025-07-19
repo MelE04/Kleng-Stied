@@ -28,13 +28,33 @@ import klengstied.game.player.HumanPlayer;
 import klengstied.game.player.RandomAI;
 
 /**
- * The main class of the game.
+ * The main class of the Kleng Stied game application.
+ * This class initializes the game environment, sets up players, and manages the game loop.
+ * It handles the core game logic including player turns, move processing, and game state management.
+ * The game supports multiple player types including human players and various AI opponents.
  *
  * @author Alexander Vorwerk
  */
 public class Main {
 
+	/**
+	 * The main entry point for the Kleng Stied game.
+	 *
+	 * <p>This method initializes the game with the following steps:
+	 * <ol>
+	 *   <li>Parse command line arguments and initialize game settings</li>
+	 *   <li>Load game configuration from file</li>
+	 *   <li>Set up game boards and initialize player instances</li>
+	 *   <li>Initialize the GUI (if enabled)</li>
+	 *   <li>Run the main game loop</li>
+	 *   <li>Handle game end conditions and determine the winner</li>
+	 * </ol>
+	 *
+	 * @param args Command line arguments passed to the program
+	 */
 	public static void main(String[] args) {
+		// Initialize argument parser with program information
+		// This handles command line arguments and provides default settings
 		ArgumentParser settings = new ArgumentParser(
 			args,
 			"Kleng Stied",
@@ -58,12 +78,14 @@ public class Main {
 		EPlayer[] players = new EPlayer[playerCount];
 		BoardSetup boardSetup = gameConfig.getBoardSetup();
 
-		// Initialize boards before players so that all boards are available for the players
+		// Initialize game boards for each player
+		// Each player gets their own board with the same initial setup
 		for (int i = 0 ; i < playerCount ; i++) {
 			boards[i] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
 			boards[i].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
 		}
 
+		// Initialize the GUI if needed (either explicitly enabled or if there are human players)
 		GUI gui = null;
 		if ( settings.showGUI || settings.playerTypes.contains(PlayerType.HUMAN) ) {
 			gui = new GUI(
@@ -74,6 +96,7 @@ public class Main {
 			);
 		}
 
+		// Initialize each player based on their specified type
 		for (int i = 0 ; i < playerCount ; i++) {
 			switch (settings.playerTypes.get(i)) {
 				case PlayerType.HUMAN:
@@ -119,6 +142,7 @@ public class Main {
 						System.exit(1);
 					}
 					break;
+
 				case PlayerType.SIMPLE_AI:
 					Logger.error("Simple AI player type not supported");
 					System.exit(1);
@@ -131,6 +155,7 @@ public class Main {
 					Logger.error("Remote player type not supported");
 					System.exit(1);
 					break;
+
 				default:
 					Logger.error("Invalid player type: " + settings.playerTypes.get(i).toString());
 					System.exit(1);
@@ -145,8 +170,9 @@ public class Main {
 		int currentPlayerWithHammer = 0;
 		int currentPlayer = 0;
 
-		// Game loop
+		// Main game loop - continues until all players are eliminated
 		do {
+			// Skip players who have been eliminated from the hammer passing
 			if ( finishedPlayers.contains(currentPlayerWithHammer) ) {
 				currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
 				continue;
@@ -161,9 +187,11 @@ public class Main {
 				gui.updateHammerPlayer(currentPlayerWithHammer);
 			}
 
+			// Process each player's turn in hammer order (starting with hammer player)
 			for (int i = 0 ; i < playerCount ; i++) {
 				currentPlayer = (currentPlayerWithHammer + i) % playerCount;
 
+				// Skip eliminated players
 				if ( finishedPlayers.contains(currentPlayer) ) {
 					continue;
 				}
@@ -175,6 +203,7 @@ public class Main {
 					gui.updateCurrentPlayer(currentPlayer);
 				}
 
+				// Get the current player's move
 				Move move = null;
 				try {
 					move = players[currentPlayer].request();
@@ -184,17 +213,23 @@ public class Main {
 					return;
 				}
 
+				// Handle the case where a player gets eliminated (null move)
+				// If a player gets eliminated, they are marked as finished/eliminated
+				// and no longer participate in the game
 				if ( move == null ) {
 					finishedPlayers.add(currentPlayer);
 					Logger.info("Player " + currentPlayer + " eliminated");
+
+					// Special handling if the player with the hammer is eliminated
+					// In this case, the next player gets the hammer
 					if ( i == 0 ) {
-						// If the player with the hammer eliminated, the next player gets the hammer
 						currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
 						break;
 					}
 					continue;
 				}
 
+				// Update all other players with the current player's move
 				for (int j = 0 ; j < playerCount ; j++) {
 					if ( j != currentPlayer ) {
 						try {
@@ -207,11 +242,13 @@ public class Main {
 					}
 				}
 
+				// Update the GUI to reflect the move
 				if ( gui != null ) {
 					gui.updateGameBoard(currentPlayer, move);
 					Logger.debug("Updating GUI for player " + currentPlayer + " with move: " + move);
 				}
 
+				// Add a small delay for AI players to make the game more watchable
 				if (!(players[currentPlayer] instanceof HumanPlayer)) {
 					try {
 						Thread.sleep(settings.delay);
@@ -224,8 +261,13 @@ public class Main {
 			currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
 		} while (finishedPlayers.size() < playerCount);
 
+		// Initialize a list to store final scores for all players
+		// Each player's score is calculated by their respective Player instance
+		// and represents their performance in the game (higher is better)
 		ArrayList<Integer> scores = new ArrayList<>();
 
+		// Calculate and verify each player's score
+		// This loop ensures all players have a valid score before determining the winner
 		for (int i = 0 ; i < playerCount ; i++) {
 			try {
 				int score = players[i].getScore();
@@ -239,6 +281,8 @@ public class Main {
 
 		ImmutableList<Integer> scoresImmutable = new ImmutableList<>(scores);
 
+		// Verify each player's score
+		// This ensures that all players' scores are consistent with the game state
 		for ( EPlayer player : players ) {
 			try {
 				player.verifyGame(scoresImmutable);

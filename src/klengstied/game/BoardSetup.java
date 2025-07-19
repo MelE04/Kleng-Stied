@@ -14,19 +14,19 @@ public class BoardSetup {
     /**
      * Width of the game board.
      */
-    private int width;
+    private final int width;
     /**
      * Height of the game board.
      */
-    private int height;
+    private final int height;
     /**
      * List of buildings placed on the board, each with its position.
      */
-    private List<BuildingAt> buildings;
+    private final List<BuildingAt> buildings;
     /**
      * List of resources placed on the board, each with its position.
      */
-    private List<ResourceAt> resources;
+    private final List<ResourceAt> resources;
 
     /**
      * Creates a new BoardSetup instance with the specified dimensions and placed objects.

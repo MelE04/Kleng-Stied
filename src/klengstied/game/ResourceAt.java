@@ -31,7 +31,7 @@ public class ResourceAt {
     }
 
     /**
-     * Gets the resource that is placed at this position.
+     * Gets the resource that is placed at the specific position.
      *
      * @return The resource object
      */
@@ -40,7 +40,7 @@ public class ResourceAt {
     }
 
     /**
-     * Gets the position where this resource is placed.
+     * Gets the position where the resource is placed.
      *
      * @return The position point
      */
@@ -48,6 +48,11 @@ public class ResourceAt {
         return position;
     }
 
+    /**
+     * Returns a string representation of the resource at a specific position.
+     *
+     * @return a string representation of the resource at the specified position
+     */
     @Override
     public String toString() {
         return "ResourceAt{" + "resource=" + resource + ", position=" + position + '}';
