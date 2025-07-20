@@ -12,7 +12,14 @@ import java.util.Objects;
  * @author Alexander Vorwerk
  */
 public class Pair<T1, T2> {
+    /**
+     * The first element of the pair
+     */
     private T1 first;
+
+    /**
+     * The second element of the pair
+     */
     private T2 second;
 
     /**
