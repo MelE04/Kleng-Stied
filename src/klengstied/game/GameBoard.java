@@ -66,7 +66,7 @@ public class GameBoard {
      * @return The resource, or null if none
      */
     public Resource getHammerResource() {
-    	return this.hammerResource;
+        return this.hammerResource;
     }
 
     /**
@@ -294,7 +294,7 @@ public class GameBoard {
             throw new IllegalArgumentException("Invalid move: position is not empty or out of range.");
         }
     }
-	
+
     /**
      * Verifies whether a specific building placement is valid, and applies it if allowed.
      *
@@ -347,19 +347,19 @@ public class GameBoard {
 
         Map<Position, List<PlacementOption>> patternMatches = PatternMatching.findPatterns(this, blueprint);
         List<PlacementOption> options = patternMatches.get(pos);
-	
-	if (options != null && !options.isEmpty()) {
-	    PlacementOption option = options.get(0);
-	    List <ResourceAt> reat = option.getBlueprint().getRequiredResources();
-	    List <Position> posli = new ArrayList<Position>();
-	    for (ResourceAt ra : reat) {
-	        Position p = ra.getPosition();
-	        posli.add(new Position(p.getX()+pos.getX(),p.getY()+pos.getY()));
-	    }
-	    return posli;
-	} 
 
-	return null;
+        if (options != null && !options.isEmpty()) {
+            PlacementOption option = options.get(0);
+            List <ResourceAt> reat = option.getBlueprint().getRequiredResources();
+            List <Position> posli = new ArrayList<Position>();
+            for (ResourceAt ra : reat) {
+                Position p = ra.getPosition();
+                posli.add(new Position(p.getX()+pos.getX(),p.getY()+pos.getY()));
+            }
+            return posli;
+        }
+
+        return null;
     }
 
 

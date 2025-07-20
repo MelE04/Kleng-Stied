@@ -112,7 +112,7 @@ public class GUI implements PlayerGUIAccess {
         for(int i = 0; i < resources.length; i++){
             resCards[i] = new GUIResourceCard(resources[i]);
             if (resCards.length>7) resCards[i].setScale((float)(screen.height*0.005/resCards.length));
-        	else resCards[i].setScale((float)(screen.height*0.005/8));
+            else resCards[i].setScale((float)(screen.height*0.005/8));
             resCards[i].setScale((float)(screen.height*0.0006));
             resCards[i].setPosition((float)(screen.width*(-0.14)+screen.width*i*0.035*(9.2/resCards.length)),(float)(-screen.height*0.5+screen.height*0.43));
             resCards[i].setMouseEventListener(new ResourceCardListener(this, i));
@@ -124,7 +124,7 @@ public class GUI implements PlayerGUIAccess {
             buiCards[i] = new GUIBuildingCard(buildings[i]);
             buiCards[i].setScale((float)(screen.height*0.0006));
             if (buiCards.length>6) buiCards[i].setScale((float)(screen.height*0.0045/buiCards.length));
-        	else buiCards[i].setScale((float)(screen.height*0.00062));
+            else buiCards[i].setScale((float)(screen.height*0.00062));
             buiCards[i].setPosition((float)(screen.width*(-0.14)+screen.width*i*0.027*(9.2/resCards.length)),(float)(screen.height*0.5-screen.height*0.47));
             System.out.println("i in GUI:" + i);
             buiCards[i].setMouseEventListener(new BuildingCardListener(this, i));
