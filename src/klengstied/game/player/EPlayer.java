@@ -22,7 +22,6 @@ public abstract class EPlayer implements Player {
     public EPlayer[] players;
     protected int getHammerPlayer = 0;
     protected int getCurrentPlayer = 0;
-    public GUI gui;
 
 
     /**

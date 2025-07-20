@@ -128,7 +128,6 @@ public class GUI implements PlayerGUIAccess {
             if (buiCards.length>6) buiCards[i].setScale((float)(screen.height*0.0045/buiCards.length));
             else buiCards[i].setScale((float)(screen.height*0.00062));
             buiCards[i].setPosition((float)(screen.width*(-0.14)+screen.width*i*0.027*(9.2/resCards.length)),(float)(screen.height*0.5-screen.height*0.47));
-            System.out.println("i in GUI:" + i);
             buiCards[i].setMouseEventListener(new BuildingCardListener(this, i));
             group.addChild(buiCards[i]);
         }
@@ -214,15 +213,12 @@ public class GUI implements PlayerGUIAccess {
     }
 
 
-    public void hamPlayRes(Resource hamRes){
-        String hamResName = hamRes.getName();
-        int index = -1;
+    public void hamPlayRes(String hamRes){
         for(int i = 0; i < resources.length; i++){
-            if(resources[i].getName() == hamResName){
+            if(resources[i].getName() == hamRes){
                 resCards[i].setOpacity(1f);
-                break;
             } else {
-                resCards[i].setOpacity(0.85f);
+                resCards[i].setOpacity(0.2f);
             }
         }
     }
@@ -289,6 +285,9 @@ public class GUI implements PlayerGUIAccess {
                 System.err.println("Emoji hammer not found: " + e.getMessage());
             }
             group.addChild(hamPla);
+        }
+        for(int i = 0; i < resources.length; i++){
+            resCards[i].setOpacity(0.85f);
         }
         
         switch (getHammerPlayer){

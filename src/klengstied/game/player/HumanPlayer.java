@@ -32,7 +32,7 @@ public class HumanPlayer extends EPlayer {
         Move moveMade = gui.requestMoveFromCurrentHumanPlayer();
         updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
         allBoards[playerid].makeMove(moveMade);
-        if(getCurrentPlayer == getCurrentPlayer) gui.hamPlayRes(moveMade.getHammerSelectedResource());
+        if(getCurrentPlayer == getHammerPlayer) gui.hamPlayRes(moveMade.getHammerSelectedResource());
         return moveMade;
     }
 }

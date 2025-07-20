@@ -36,7 +36,7 @@ public class CheatingAI extends RandomAI {
         boolean hamPlay = (super.getHammerPlayer == playerid);
         if(hamPlay){
             int randomRes = rand.nextInt(res.size());
-            gui.hamPlayRes(res.get(randomRes));
+            gui.hamPlayRes(res.get(randomRes).getName());
             super.hammerRes = res.get(randomRes);
         }
         int rx = rand.nextInt(allBoards[playerid].getGrid().length);

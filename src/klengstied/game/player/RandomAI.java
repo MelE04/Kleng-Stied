@@ -69,7 +69,7 @@ public class RandomAI extends EPlayer {
                 Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
                 updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 allBoards[playerid].makeMove(moveMade);
-                gui.hamPlayRes(hammerRes);
+                gui.hamPlayRes(hammerRes.getName());
                 return moveMade;
             } else {
                 Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
