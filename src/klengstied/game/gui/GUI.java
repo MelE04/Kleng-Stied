@@ -37,7 +37,7 @@ public class GUI implements PlayerGUIAccess {
     private EPlayer[] players;
 
     protected Object sync = new Object();
-    private GGroup group;
+    protected GGroup group;
 
     private GRect curPla = null;
     private GEmoji hamPla = null;

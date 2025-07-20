@@ -41,7 +41,8 @@ public class BuildingCardListener implements MouseEventListener{
      * When mouse over card, card is getting bigger
      */
     public void mouseEntered(MouseMotionEvent event, GElement self) {
-        mainGui.buiCards[i].setScale((float)(screen.height*0.001));
+        mainGui.buiCards[i].setScale((float)(screen.height*0.0015));
+        mainGui.group.renderChildLast(mainGui.buiCards[i]);
     }
     /**
      * When mouse leaves card, card is set back to normal size
