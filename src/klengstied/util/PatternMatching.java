@@ -1,7 +1,6 @@
 package klengstied.util;
 
 import java.util.Arrays;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import kleinestaedte.preset.Position;

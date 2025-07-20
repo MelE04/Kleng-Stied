@@ -217,7 +217,7 @@ public class GameBoard {
                 throw new IllegalArgumentException("Used resources must be provided for Phase 2.");
             }
 
-            // Create Building instance from string (adjust if using a factory)
+            // Create Building instance from string
             Building building = Building.of(buildingName);
             placeBuilding(buildingPos.getX(), buildingPos.getY(), building, usedRes);
         }
@@ -238,7 +238,7 @@ public class GameBoard {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 if (grid[x][y].isEmpty()) {
-                    moves.add(new Position(x, y)); // Point is your class for (x, y)
+                    moves.add(new Position(x, y));
                 }
             }
         }
