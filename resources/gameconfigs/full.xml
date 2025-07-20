@@ -1,5 +1,5 @@
 <KleineStaedteGameConfiguration version="1">
-	<Description>Die Beispielspielkonfiguration aus den Spielregeln.</Description>
+	<Description>Eine Spielkonfiguration, in welcher auf alle Felder bis auf eins Gebäude gesetzt sind.</Description>
 
 	<!-- Ressourcen -->
 	<Resource name="Holz" emoji="🪵" color="#762917"/>
