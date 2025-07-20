@@ -3,9 +3,10 @@ package klengstied.game;
 import java.util.ArrayList;
 import java.util.List;
 
+import klengstied.util.Pair;
+
 import kleinestaedte.preset.ImmutableList;
 import kleinestaedte.preset.Position;
-import klengstied.util.Pair;
 
 /**
  * Represents a construction blueprint that defines the required resources

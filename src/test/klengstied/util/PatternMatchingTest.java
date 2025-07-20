@@ -1,5 +1,6 @@
 package test.klengstied.util;
 
+import java.awt.Color;
 import java.util.List;
 import java.util.Map;
 
@@ -8,12 +9,14 @@ import klengstied.game.GameBoard;
 import klengstied.game.PlacementOption;
 import klengstied.game.Resource;
 import klengstied.game.ResourceAt;
-import klengstied.util.PatternMatching;
-import kleinestaedte.preset.Position;
-import sag.elements.GEmoji;
-import test.klengstied.TestCase;
 
-import java.awt.Color;
+import klengstied.util.PatternMatching;
+
+import kleinestaedte.preset.Position;
+
+import sag.elements.GEmoji;
+
+import test.klengstied.TestCase;
 
 /**
  * Test class for PatternMatching functionality.

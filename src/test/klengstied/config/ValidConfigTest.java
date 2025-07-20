@@ -9,15 +9,18 @@ import java.util.Set;
 
 import javax.xml.parsers.ParserConfigurationException;
 
-import org.xml.sax.SAXException;
-
 import klengstied.config.BoardSetup;
 import klengstied.config.Config;
-import klengstied.game.Resource;
+
 import klengstied.game.Building;
-import klengstied.game.ResourceAt;
 import klengstied.game.BuildingAt;
+import klengstied.game.Resource;
+import klengstied.game.ResourceAt;
+
 import kleinestaedte.preset.Position;
+
+import org.xml.sax.SAXException;
+
 import test.klengstied.TestCase;
 
 /**

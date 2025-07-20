@@ -1,15 +1,16 @@
 package klengstied.game.gui;
 
-import sag.elements.GGroup;
-import sag.elements.shapes.GRect;
-import sag.elements.GEmoji;
-import sag.EmojiNotFoundException;
-
-
 import java.awt.Color;
 
 import klengstied.game.Building;
 import klengstied.game.Resource;
+
+import sag.EmojiNotFoundException;
+
+import sag.elements.GEmoji;
+import sag.elements.GGroup;
+
+import sag.elements.shapes.GRect;
 
 /**
  * @author Julia Eisele

@@ -1,9 +1,13 @@
 package klengstied.game.gui;
 
-import sag.events.MouseEventListener;
+import kleinestaedte.preset.Position;
+
 import sag.elements.GElement;
-import sag.events.*;
-import kleinestaedte.preset.*;
+
+import sag.events.MouseButtonEvent;
+import sag.events.MouseEventListener;
+import sag.events.MouseMotionEvent;
+import sag.events.MouseWheelEvent;
 
 /**
  * @author Julia Eisele
