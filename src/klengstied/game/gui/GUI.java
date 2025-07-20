@@ -20,7 +20,7 @@ public class GUI implements PlayerGUIAccess {
     public Resource[] resources;
     private GUIResourceCard[] resCards;
     public Building[] buildings;
-    private GUIBuildingCard[] buiCards;
+    protected GUIBuildingCard[] buiCards;
     private GameBoard[] boards;
     private GUIBoard[] GUIBoards;
     public Resource pickedRes = null;
@@ -32,8 +32,8 @@ public class GUI implements PlayerGUIAccess {
     private Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 
     public int player;
-    private int getCurrentPlayer;
-    private int getHammerPlayer;
+    protected int getCurrentPlayer;
+    protected int getHammerPlayer;
     private EPlayer[] players;
 
     protected Object sync = new Object();
@@ -126,6 +126,7 @@ public class GUI implements PlayerGUIAccess {
             if (buiCards.length>6) buiCards[i].setScale((float)(screen.height*0.0045/buiCards.length));
         	else buiCards[i].setScale((float)(screen.height*0.00062));
             buiCards[i].setPosition((float)(screen.width*(-0.14)+screen.width*i*0.027*(9.2/resCards.length)),(float)(screen.height*0.5-screen.height*0.47));
+            System.out.println("i in GUI:" + i);
             buiCards[i].setMouseEventListener(new BuildingCardListener(this, i));
             group.addChild(buiCards[i]);
         }
@@ -138,7 +139,7 @@ public class GUI implements PlayerGUIAccess {
      * @param boardNr the number of the board the field was clicked on
      */
     public synchronized void FieldClicked(Position pos, int boardNr){
-        if(getHammerPlayer == getCurrentPlayer && pickedRes!=null && boardNr == getCurrentPlayer){                
+        if(getHammerPlayer == getCurrentPlayer && pickedRes!=null && boardNr == getCurrentPlayer && boards[boardNr].getGrid()[pos.getX()][pos.getY()].isEmpty()){               
             selectedRes = pickedRes;
             selectedResPos = pos;
             player = boardNr;
@@ -149,7 +150,7 @@ public class GUI implements PlayerGUIAccess {
             synchronized(sync){
                 next.setMouseEventListener(new NextListener(this));
             }
-        } else if(boardNr == getCurrentPlayer){
+        } else if(boardNr == getCurrentPlayer && boards[boardNr].getGrid()[pos.getX()][pos.getY()].isEmpty()){
             selectedResPos = pos;
             player = boardNr;
             next = new GRect(0,0,150,100,true);
@@ -160,7 +161,7 @@ public class GUI implements PlayerGUIAccess {
                 next.setMouseEventListener(new NextListener(this));
             }
         }
-        if(selectedRes != null && pickedBui!=null && boardNr == getCurrentPlayer){
+        if(selectedResPos != null && pickedBui!=null && boardNr == getCurrentPlayer){
             player = boardNr;
             selectedBui = pickedBui;
             selectedBuiPos = pos;
@@ -182,12 +183,11 @@ public class GUI implements PlayerGUIAccess {
                 Logger.error(e);
             }
         }
-        if(next != null){
-            group.removeChild(next);
-        }
         if(getCurrentPlayer == getHammerPlayer){        
             if(selectedBui != null) {
+                System.out.println("Building: " + selectedBui.getName() + " auf Pos " + selectedBuiPos.getX() + " " + selectedBuiPos.getY());
                 List<Position> positions = boards[getCurrentPlayer].getPlacementOption(selectedBui, selectedBuiPos);
+                System.out.println(positions.get(0));
                 if(positions!= null) return new Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, positions); 
                 return new Move(selectedRes.getName(), selectedResPos);
             }
@@ -207,7 +207,9 @@ public class GUI implements PlayerGUIAccess {
      * @param move the move that was made
      */
     public void updateGameBoard(int player, Move move){
+        System.out.println(boards[player].getGrid()[0][0]);
         boards[player].makeMove(move);
+        System.out.println(boards[player].getGrid()[0][0]);
         GUIBoards[player].draw(boards[player]);
     }
 
@@ -217,6 +219,12 @@ public class GUI implements PlayerGUIAccess {
      */
     public void updateCurrentPlayer(int playerid){
         this.getCurrentPlayer = playerid;
+        pickedBui = null;
+        selectedRes = null;
+        pickedRes = null;
+        if(next != null){
+            group.removeChild(next);
+        }
         for(EPlayer p: players){
             p.setCurrentPlayer(playerid);
         }

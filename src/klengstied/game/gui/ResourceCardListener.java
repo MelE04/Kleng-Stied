@@ -25,7 +25,7 @@ public class ResourceCardListener implements MouseEventListener{
      * @param self
      */
     public void mouseClicked(MouseButtonEvent event, GElement self) {
-        mainGui.pickedRes = mainGui.resources[i];
+        if(mainGui.getCurrentPlayer == mainGui.getHammerPlayer) mainGui.pickedRes = mainGui.resources[i];
     }
     public void mousePressed(MouseButtonEvent event, GElement self) {}
     public void mouseReleased(MouseButtonEvent event, GElement self) {}
