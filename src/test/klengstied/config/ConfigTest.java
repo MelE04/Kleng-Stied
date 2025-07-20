@@ -13,10 +13,10 @@ import java.util.HashSet;
 import javax.xml.parsers.ParserConfigurationException;
 import org.xml.sax.SAXException;
 
+import klengstied.config.BoardSetup;
 import klengstied.config.Config;
 import klengstied.game.Resource;
 import klengstied.game.Building;
-import klengstied.game.BoardSetup;
 import klengstied.game.ResourceAt;
 import klengstied.game.BuildingAt;
 import kleinestaedte.preset.Position;
