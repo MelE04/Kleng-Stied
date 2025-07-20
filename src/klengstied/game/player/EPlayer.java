@@ -1,5 +1,6 @@
 package klengstied.game.player;
 
+import java.awt.Color;
 import java.io.Reader;
 
 import klengstied.config.Config;
@@ -27,18 +28,22 @@ public abstract class EPlayer implements Player {
     public EPlayer[] players;
     protected int getHammerPlayer = 0;
     protected int getCurrentPlayer = 0;
+    protected Color color;
 
     /**
      * constructor
      * @param gameConfigurationXML the game config
      * @param numplayers how many players are playing
      * @param playerid ID of the player
+     * @param name player name
+     * @param color player color
      * @param allBoards the start setup each board has
-     * @param name Playername
+     * @param gui the gui
      */
-    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui) throws Exception{
+    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui) throws Exception{
         this.allBoards = allBoards;
         this.name = name;
+        this.color = color;
         this.gui = gui;
         init(gameConfigurationXML, numplayers, playerid);
     }
