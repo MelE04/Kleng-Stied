@@ -87,9 +87,7 @@ public class RandomAI extends EPlayer {
      */
     private List<Position> getPositions(PlacementOption placement){
         Position anchor = placement.getAnchor();
-        int rotation = placement.getRotation();
         Blueprint bluepr = placement.getBlueprint();
-        bluepr.rotate(rotation);
         List<Position> end = new ArrayList<>();
 
         for(ResourceAt ra: bluepr.getRequiredResources()){
