@@ -1,22 +1,25 @@
 package klengstied.game.gui;
 
-import sag.elements.GGroup;
-import sag.elements.shapes.GRect;
-import sag.elements.shapes.GLine;
-import sag.elements.GEmoji;
-import sag.elements.GText;
-import kleinestaedte.preset.effects.GEffectText;
-import sag.EmojiNotFoundException;
-
-import kleinestaedte.preset.effects.Effect;
-import kleinestaedte.preset.Position;
-
 import java.awt.Color;
 import java.util.List;
 
 import klengstied.game.Building;
 import klengstied.game.Resource;
 import klengstied.game.ResourceAt;
+
+import kleinestaedte.preset.Position;
+
+import kleinestaedte.preset.effects.Effect;
+import kleinestaedte.preset.effects.GEffectText;
+
+import sag.EmojiNotFoundException;
+
+import sag.elements.GEmoji;
+import sag.elements.GGroup;
+import sag.elements.GText;
+
+import sag.elements.shapes.GLine;
+import sag.elements.shapes.GRect;
 
 /**
  * @author Julia Eisele

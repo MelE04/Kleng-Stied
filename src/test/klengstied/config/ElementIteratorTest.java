@@ -6,12 +6,14 @@ import java.util.NoSuchElementException;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
+import klengstied.config.ElementIterator;
+
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
+
 import org.xml.sax.InputSource;
 
-import klengstied.config.ElementIterator;
 import test.klengstied.TestCase;
 
 /**

@@ -1,12 +1,18 @@
 package klengstied.game.player;
 
-import kleinestaedte.preset.*;
+import java.awt.Color;
+import java.io.Reader;
+
 import klengstied.game.GameBoard;
+
 import klengstied.game.gui.GUI;
 
 import java.io.Reader;
 import java.awt.Color;
 
+import kleinestaedte.preset.Logger;
+import kleinestaedte.preset.Move;
+import kleinestaedte.preset.Position;
 
 /**
  * @author Julia Eisele
@@ -17,11 +23,12 @@ public class CheatingAI extends RandomAI {
      * @param gameConfigurationXML the game config
      * @param numplayers number of players
      * @param playerid ID of this player
+     * @param name player name
+     * @param color player color
      * @param allBoards start setup of each board sorted by playerIDs
-     * @param name Playername
      * @param gui the gui
      */
-    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui, Color color) throws Exception{
+    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui) throws Exception{
         super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui, color);
     }
 

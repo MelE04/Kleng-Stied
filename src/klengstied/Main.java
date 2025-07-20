@@ -1,31 +1,37 @@
 package klengstied;
 
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-import java.io.FileReader;
-import java.io.IOException;
-import javax.xml.parsers.ParserConfigurationException;
-import org.xml.sax.SAXException;
 
-import kleinestaedte.preset.ArgumentParser;
-import kleinestaedte.preset.ImmutableList;
+import javax.xml.parsers.ParserConfigurationException;
+
 import klengstied.config.BoardSetup;
 import klengstied.config.Config;
 import klengstied.config.InvalidConfigException;
-import klengstied.game.gui.GUI;
-import kleinestaedte.preset.Logger;
-import kleinestaedte.preset.Move;
-import kleinestaedte.preset.PlayerType;
+
+import klengstied.game.Building;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
-import klengstied.game.Building;
+
+import klengstied.game.gui.GUI;
+
 import klengstied.game.player.CheatingAI;
 import klengstied.game.player.EPlayer;
 import klengstied.game.player.HumanPlayer;
 import klengstied.game.player.RandomAI;
+
+import kleinestaedte.preset.ArgumentParser;
+import kleinestaedte.preset.ImmutableList;
+import kleinestaedte.preset.Logger;
+import kleinestaedte.preset.Move;
+import kleinestaedte.preset.PlayerType;
+
+import org.xml.sax.SAXException;
 
 /**
  * The main class of the Kleng Stied game application.
@@ -105,8 +111,9 @@ public class Main {
 							new FileReader(settings.gameConfigurationFile),
 							playerCount,
 							i,
-							boards,
 							settings.playerNames.get(i),
+							settings.playerColors.get(i),
+							boards,
 							gui
 						);
 					} catch (Exception e) {
@@ -120,8 +127,9 @@ public class Main {
 							new FileReader(settings.gameConfigurationFile),
 							playerCount,
 							i,
-							boards,
 							settings.playerNames.get(i),
+							settings.playerColors.get(i),
+							boards,
 							gui
 						);
 					} catch (Exception e) {
@@ -135,8 +143,9 @@ public class Main {
 							new FileReader(settings.gameConfigurationFile),
 							playerCount,
 							i,
-							boards,
 							settings.playerNames.get(i),
+							settings.playerColors.get(i),
+							boards,
 							gui
 						);
 					} catch (Exception e) {

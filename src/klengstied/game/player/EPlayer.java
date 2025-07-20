@@ -1,14 +1,21 @@
 package klengstied.game.player;
 
-import kleinestaedte.preset.*;
-import klengstied.game.GameBoard;
-import klengstied.game.Resource;
-import klengstied.game.gui.GUI;
+import java.awt.Color;
+import java.io.Reader;
+
 import klengstied.config.Config;
 
 import java.io.Reader;
 import java.awt.Color;
 
+import klengstied.game.GameBoard;
+import klengstied.game.Resource;
+
+import klengstied.game.gui.GUI;
+
+import kleinestaedte.preset.ImmutableList;
+import kleinestaedte.preset.Move;
+import kleinestaedte.preset.Player;
 
 /**
  * @author Julia Eisele
@@ -26,18 +33,20 @@ public abstract class EPlayer implements Player {
     protected int getCurrentPlayer = 0;
     protected Color color;
 
-
     /**
      * constructor
      * @param gameConfigurationXML the game config
      * @param numplayers how many players are playing
      * @param playerid ID of the player
+     * @param name player name
+     * @param color player color
      * @param allBoards the start setup each board has
-     * @param name Playername
+     * @param gui the gui
      */
-    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui, Color color) throws Exception{
+    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui) throws Exception{
         this.allBoards = allBoards;
         this.name = name;
+        this.color = color;
         this.gui = gui;
         this.color = new Color(100,0,0);
         init(gameConfigurationXML, numplayers, playerid);

@@ -5,11 +5,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import klengstied.util.PatternMatching;
+
 import kleinestaedte.preset.ImmutableList;
 import kleinestaedte.preset.Move;
 import kleinestaedte.preset.Position;
+
 import kleinestaedte.preset.effects.*;
-import klengstied.util.PatternMatching;
 
 /**
  * The game board for the game "Kleine Städte".
@@ -222,10 +224,6 @@ public class GameBoard {
         }
     }
 
-
-
-
-
     /**
      * Determines all possible placement moves for phase 1:
      * placing a new resource on an empty field.
@@ -275,8 +273,6 @@ public class GameBoard {
         }
         return moves;
     }
-
-
 
     /**
      * Verifies if placing the given resource at the specified position is valid
@@ -354,9 +350,6 @@ public class GameBoard {
 
         return null;
     }
-
-
-
 
     /**
      * Calculates the total score for a player by iterating through all fields 

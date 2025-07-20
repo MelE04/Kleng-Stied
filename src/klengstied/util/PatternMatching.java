@@ -3,13 +3,14 @@ package klengstied.util;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import kleinestaedte.preset.Position;
 
 import klengstied.game.Blueprint;
 import klengstied.game.Field;
 import klengstied.game.GameBoard;
 import klengstied.game.PlacementOption;
 import klengstied.game.ResourceAt;
+
+import kleinestaedte.preset.Position;
 
 /**
  * Class providing methods for finding occurrences of a blueprint pattern on a game board.

@@ -1,14 +1,16 @@
 package klengstied.game.gui;
 
-import sag.elements.GGroup;
-import sag.elements.shapes.GRect;
-import sag.elements.GEmoji;
-import sag.elements.GText;
-import sag.EmojiNotFoundException;
-
 import java.awt.Color;
 
 import klengstied.game.Resource;
+
+import sag.EmojiNotFoundException;
+
+import sag.elements.GEmoji;
+import sag.elements.GGroup;
+import sag.elements.GText;
+
+import sag.elements.shapes.GRect;
 
 /**
  * @author Julia Eisele
@@ -35,7 +37,6 @@ public class GUIResourceCard extends GGroup {
         } catch (EmojiNotFoundException e){
             System.err.println("Emoji not found: " + e.getMessage());
         }
-
 
         //Name der Ressource
         GText name = new GText(res.getName());

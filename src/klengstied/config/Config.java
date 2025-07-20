@@ -1,13 +1,13 @@
 package klengstied.config;
 
 import java.awt.Color;
-import java.io.Reader;
 import java.io.IOException;
-import java.util.List;
+import java.io.Reader;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import javax.xml.XMLConstants;
@@ -15,25 +15,30 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-import org.xml.sax.InputSource;
-import org.xml.sax.SAXException;
+import klengstied.game.Blueprint;
+import klengstied.game.Building;
+import klengstied.game.BuildingAt;
+import klengstied.game.Resource;
+import klengstied.game.ResourceAt;
 
 import kleinestaedte.preset.Logger;
 import kleinestaedte.preset.Position;
+
 import kleinestaedte.preset.effects.Area;
 import kleinestaedte.preset.effects.Effect;
 import kleinestaedte.preset.effects.FlatPointsEffect;
 import kleinestaedte.preset.effects.PointsForEachEffect;
 import kleinestaedte.preset.effects.PointsIfAnyEffect;
 import kleinestaedte.preset.effects.PointsIfInRangeEffect;
-import klengstied.game.Blueprint;
-import klengstied.game.Building;
-import klengstied.game.BuildingAt;
-import klengstied.game.Resource;
-import klengstied.game.ResourceAt;
+
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+
 import sag.EmojiNotFoundException;
+
 import sag.elements.GEmoji;
 
 /**

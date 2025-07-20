@@ -1,12 +1,16 @@
 package klengstied.game.player;
 
-import kleinestaedte.preset.*;
-import klengstied.game.gui.GUI;
+import java.awt.Color;
+import java.io.Reader;
+
 import klengstied.game.GameBoard;
 
 import java.io.Reader;
 import java.awt.Color;
 
+import klengstied.game.gui.GUI;
+
+import kleinestaedte.preset.Move;
 
 /**
  * @author Julia Eisele
@@ -17,11 +21,12 @@ public class HumanPlayer extends EPlayer {
      * @param gameConfigurationXML the game config
      * @param numplayers number of players
      * @param playerid ID of this player
+     * @param name player name
+     * @param color player color
      * @param allBoards start setup of each board sorted by playerIDs
-     * @param name Playername
      * @param gui the gui
      */
-    public HumanPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui, Color color) throws Exception{
+    public HumanPlayer(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui) throws Exception{
         super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui, color);
     }
 

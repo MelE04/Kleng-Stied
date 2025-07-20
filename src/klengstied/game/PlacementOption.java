@@ -1,6 +1,7 @@
 package klengstied.game;
 
 import java.util.List;
+
 import kleinestaedte.preset.Position;
 
 /**
