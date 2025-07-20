@@ -34,7 +34,7 @@ public class PatternMatching {
         Blueprint clonedBlueprint = (Blueprint) blueprint.clone();
 
         for (int i = 0; i < 4; i++) {
-            HashMap<Position, List<PlacementOption>> foundMatches = findPatterns(board, clonedBlueprint, i);
+            HashMap<Position, List<PlacementOption>> foundMatches = findRotatedPatterns(board, clonedBlueprint, i);
             matches.putAll(foundMatches);
             clonedBlueprint.rotate();
         }
@@ -51,7 +51,7 @@ public class PatternMatching {
      * @param rotation The rotation of the pattern
      * @return HashMap of anchor points where the pattern matches
      */
-    private static HashMap<Position, List<PlacementOption>> findPatterns(GameBoard board, Blueprint blueprint, int rotation) {
+    public static HashMap<Position, List<PlacementOption>> findRotatedPatterns(GameBoard board, Blueprint blueprint, int rotation) {
         HashMap<Position, List<PlacementOption>> matches = new HashMap<>();
         int patternWidth = blueprint.getWidth();
         int patternHeight = blueprint.getHeight();

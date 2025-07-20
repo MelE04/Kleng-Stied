@@ -344,9 +344,13 @@ public class GameBoard {
  */
     public List <Position> getPlacementOption(Building building, Position pos) {
         Blueprint blueprint = building.getBlueprint();
-
-        Map<Position, List<PlacementOption>> patternMatches = PatternMatching.findPatterns(this, blueprint);
-        List<PlacementOption> options = patternMatches.get(pos);
+        
+        for (int rotation = 0; rotation < 4; rotation++) {
+        
+        Map<Position, List<PlacementOption>> patternMatches = PatternMatching.findRotatedPatterns(this, blueprint, rotation);
+        if (patternMatches != null) {
+            List<PlacementOption> options = patternMatches.get(pos);
+        }
 	
 	if (options != null && !options.isEmpty()) {
 	    PlacementOption option = options.get(0);
@@ -358,6 +362,9 @@ public class GameBoard {
 	    }
 	    return posli;
 	} 
+	blueprint.rotate();
+	
+        }
 
 	return null;
     }
