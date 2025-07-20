@@ -157,7 +157,7 @@ public class GUI implements PlayerGUIAccess {
             synchronized(sync){
                 next.setMouseEventListener(new NextListener(this));
             }
-        } else if(boardNr == getCurrentPlayer && boards[boardNr].getGrid()[pos.getX()][pos.getY()].isEmpty()){
+        } else if(getCurrentPlayer != getHammerPlayer && boardNr == getCurrentPlayer && boards[boardNr].getGrid()[pos.getX()][pos.getY()].isEmpty()){
             selectedResPos = pos;
             player = boardNr;
             next = new GRect(0,0,150,100,true);
