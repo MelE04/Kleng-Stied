@@ -15,8 +15,19 @@ import org.w3c.dom.NodeList;
  */
 public class ElementIterator implements Iterator<Element> {
 
+    /**
+     * The next element to be returned by the iterator
+     */
     private Element next;
+
+    /**
+     * The list of elements to iterate over
+     */
     private NodeList list;
+
+    /**
+     * The current index in the list
+     */
     private int currentIndex;
 
     /**

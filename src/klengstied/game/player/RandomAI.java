@@ -7,7 +7,7 @@ import klengstied.game.Building;
 import klengstied.game.PlacementOption;
 import klengstied.game.Blueprint;
 import klengstied.game.ResourceAt;
-import klengstied.gui.GUI;
+import klengstied.game.gui.GUI;
 
 import java.io.Reader;
 import java.util.Random;

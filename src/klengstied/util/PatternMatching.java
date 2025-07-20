@@ -1,5 +1,6 @@
 package klengstied.util;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -35,7 +36,16 @@ public class PatternMatching {
 
         for (int i = 0; i < 4; i++) {
             HashMap<Position, List<PlacementOption>> foundMatches = findPatterns(board, clonedBlueprint, i);
-            matches.putAll(foundMatches);
+
+            // Merge the found matches with existing ones, combining lists for duplicate keys
+            foundMatches.forEach((key, value) -> {
+                if (matches.containsKey(key)) {
+                    matches.get(key).addAll(value);
+                } else {
+                    matches.put(key, value);
+                }
+            });
+
             clonedBlueprint.rotate();
         }
 
@@ -86,7 +96,7 @@ public class PatternMatching {
                     if (matches.containsKey(pos)) {
                         matches.get(pos).add(new PlacementOption(blueprint, pos, rotation));
                     } else {
-                        matches.put(pos, Arrays.asList(new PlacementOption(blueprint, pos, rotation)));
+                        matches.put(pos, new ArrayList<>(Arrays.asList(new PlacementOption(blueprint, pos, rotation))));
                     }
                 }
             }

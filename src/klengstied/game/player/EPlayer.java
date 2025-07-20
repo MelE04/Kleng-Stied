@@ -2,8 +2,8 @@ package klengstied.game.player;
 
 import kleinestaedte.preset.*;
 import klengstied.game.GameBoard;
-import klengstied.gui.GUI;
 import klengstied.game.Resource;
+import klengstied.game.gui.GUI;
 import klengstied.config.Config;
 
 import java.io.Reader;
@@ -17,6 +17,7 @@ public abstract class EPlayer implements Player {
     private int numPlayers;
     private int score;
     protected Config config;
+    protected GUI gui;
     public GameBoard[] allBoards;
     public EPlayer[] players;
     protected int getHammerPlayer = 0;
