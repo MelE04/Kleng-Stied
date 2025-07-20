@@ -76,7 +76,7 @@ public class ConfigTest extends TestCase {
         }
 
         for (File configFile : xmlFiles) {
-            System.out.println("\n === Testing configuration: " + configFile.getName() + " ===\n");
+            System.out.println("\n=== Testing configuration: " + configFile.getName() + " ===\n");
             
             incrementTotalTests();
             try {
@@ -283,7 +283,7 @@ public class ConfigTest extends TestCase {
      */
     @SuppressWarnings("unchecked")
     private void testErrorHandling() throws Exception {
-        System.out.println("\n === Testing error handling with invalid XML files ===\n");
+        System.out.println("\n=== Testing error handling with invalid XML files ===\n");
 
         Object[][] testData = invalidConfigTestData();
         for (Object[] testCase : testData) {
