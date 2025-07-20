@@ -63,14 +63,16 @@ public class RandomAI extends EPlayer {
             Building randomBui = buildings.get(rand.nextInt(buildings.size()));
             List<PlacementOption> option = two.get(randomBui);
             PlacementOption pickedPlacementBui = option.get(rand.nextInt(option.size()));
+            List <Position> resourcePositions = pickedPlacementBui.getRelativeResourcePositions();
+            Position pickedPos = resourcePositions.get(rand.nextInt(resourcePositions.size()));
             if(hamPlay){
-                Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), pickedPlacementBui.getRelativeResourcePositions());
+                Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPos, resourcePositions);
                 updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 allBoards[playerid].makeMove(moveMade);
                 gui.hamPlayRes(hammerRes.getName());
                 return moveMade;
             } else {
-                Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), pickedPlacementBui.getRelativeResourcePositions());
+                Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPos, resourcePositions);
                 updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 allBoards[playerid].makeMove(moveMade);
                 return moveMade;
@@ -89,6 +91,7 @@ public class RandomAI extends EPlayer {
             Move moveMade = new Move(hammerRes.getName(), randomResPos);
             updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
             allBoards[playerid].makeMove(moveMade);
+            gui.hamPlayRes(hammerRes.getName());
             return moveMade;
         } else {
             Move moveMade = new Move(randomResPos);
