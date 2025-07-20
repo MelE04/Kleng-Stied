@@ -5,8 +5,6 @@ import klengstied.game.GameBoard;
 import klengstied.game.Resource;
 import klengstied.game.Building;
 import klengstied.game.PlacementOption;
-import klengstied.game.Blueprint;
-import klengstied.game.ResourceAt;
 import klengstied.game.gui.GUI;
 
 import java.io.Reader;
@@ -66,35 +64,18 @@ public class RandomAI extends EPlayer {
             List<PlacementOption> option = two.get(randomBui);
             PlacementOption pickedPlacementBui = option.get(rand.nextInt(option.size()));
             if(hamPlay){
-                Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
+                Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), pickedPlacementBui.getRelativeResourcePositions());
                 updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 allBoards[playerid].makeMove(moveMade);
                 gui.hamPlayRes(hammerRes.getName());
                 return moveMade;
             } else {
-                Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
+                Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), pickedPlacementBui.getRelativeResourcePositions());
                 updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 allBoards[playerid].makeMove(moveMade);
                 return moveMade;
             }
         }
-    }
-
-    /**
-     * Help method
-     * @param placement the placement of a building
-     * @return the fields needed for that
-     */
-    private List<Position> getPositions(PlacementOption placement){
-        Position anchor = placement.getAnchor();
-        Blueprint bluepr = placement.getBlueprint();
-        List<Position> end = new ArrayList<>();
-
-        for(ResourceAt ra: bluepr.getRequiredResources()){
-            Position p = ra.getPosition(); 
-            end.add(new Position(anchor.getX() + p.getX(), anchor.getY() + p.getY()));
-        }
-        return end;
     }
 
     /**

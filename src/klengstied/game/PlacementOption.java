@@ -1,5 +1,6 @@
 package klengstied.game;
 
+import java.util.List;
 import kleinestaedte.preset.Position;
 
 /**
@@ -8,10 +9,6 @@ import kleinestaedte.preset.Position;
  * @author Melina Eckert
  */
 public class PlacementOption {
-    /**
-     * The blueprint used for placement.
-     */
-    private Blueprint blueprint;
 
     /**
      * The anchor point where the building is placed.
@@ -19,32 +16,19 @@ public class PlacementOption {
     private Position anchor;
 
     /**
-     * Constructs a PlacementOption with the given blueprint and anchor point.
+     * The relative (to anchor) positions of the required resources.
+     */
+    private List<Position> relativeResourcePositions;
+
+    /**
+     * Constructs a PlacementOption with the given anchor point and relative resource positions.
      *
-     * @param blueprint the blueprint used for placement
      * @param anchor the anchor point where the building is placed
+     * @param relativeResourcePositions the relative (to anchor) positions of the required resources
      */
-    public PlacementOption(Blueprint blueprint, Position anchor) {
-        this.blueprint = blueprint;
+    public PlacementOption(Position anchor, List<Position> relativeResourcePositions) {
         this.anchor = anchor;
-    }
-
-    /**
-     * Returns the blueprint used for placement.
-     *
-     * @return the blueprint used for placement
-     */
-    public Blueprint getBlueprint() {
-        return blueprint;
-    }
-
-    /**
-     * Sets the blueprint used for placement.
-     *
-     * @param blueprint the blueprint used for placement
-     */
-    public void setBlueprint(Blueprint blueprint) {
-        this.blueprint = blueprint;
+        this.relativeResourcePositions = relativeResourcePositions;
     }
 
     /**
@@ -66,12 +50,30 @@ public class PlacementOption {
     }
 
     /**
+     * Returns the relative (to anchor) positions of the required resources.
+     *
+     * @return the relative (to anchor) positions of the required resources
+     */
+    public List<Position> getRelativeResourcePositions() {
+        return relativeResourcePositions;
+    }
+
+    /**
+     * Sets the relative (to anchor) positions of the required resources.
+     *
+     * @param relativeResourcePositions the relative (to anchor) positions of the required resources
+     */
+    public void setRelativeResourcePositions(List<Position> relativeResourcePositions) {
+        this.relativeResourcePositions = relativeResourcePositions;
+    }
+
+    /**
      * Returns a string representation of the placement option.
      *
      * @return a string representation of the placement option
      */
     @Override
     public String toString() {
-        return "PlacementOption[blueprint=" + blueprint + ", anchor=" + anchor + "]";
+        return "PlacementOption[anchor=" + anchor + ", relativeResourcePositions=" + relativeResourcePositions + "]";
     }
 }
