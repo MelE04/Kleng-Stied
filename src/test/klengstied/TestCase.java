@@ -141,7 +141,14 @@ public abstract class TestCase {
      * @return true if the test passed, false otherwise
      */
     public boolean runTest() {
+        resetTestCounters();
+
+        System.out.println("\n=======================================\n" +
+                           "Running " + getName() + " Suite\n" +
+                           "=======================================\n");
+
         boolean result = run();
+        printTestSummary();
 
         if (result && getPassedTests() == getTotalTests()) {
             this.passed = true;
