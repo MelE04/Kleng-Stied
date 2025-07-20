@@ -31,6 +31,7 @@ public class CheatingAI extends RandomAI {
 
         int r = rand.nextInt(5);
         if(r<4) return super.request();
+        Logger.debug("CheatingAI: " + playerid + " is cheating (trying to place a resource potentially illegally)");
         boolean hamPlay = (super.getHammerPlayer == playerid);
         if(hamPlay){
             int randomRes = rand.nextInt(res.size());
@@ -39,11 +40,12 @@ public class CheatingAI extends RandomAI {
         int rx = rand.nextInt(allBoards[playerid].getGrid().length);
         int ry = rand.nextInt(allBoards[playerid].getGrid()[0].length);
         Position p = new Position(rx,ry);
+        Move moveMade;
         if(hamPlay){
-            allBoards[playerid].makeMove(new Move(super.hammerRes.getName(), p));
-            return new Move(super.hammerRes.getName(), p);
+            moveMade = new Move(super.hammerRes.getName(), p);
+        } else {
+            moveMade = new Move(p);
         }
-        Move moveMade = new Move(p);
         updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
         allBoards[playerid].makeMove(moveMade);
         return moveMade;
