@@ -42,26 +42,21 @@ public class ConfigTest extends TestCase {
     /**
      * Runs all tests in this test suite.
      * This method is called by the TestCase framework when running the test.
+     * It will run the following tests:
+     * - testValidConfigurations(): verifies that all valid configuration files in the resources directory are correctly parsed
+     * - testErrorHandling(): verifies that invalid configuration files are correctly handled and reported
+     *
+     * @return true if all tests pass, false otherwise
      */
     @Override
-    public void run() {
+    public boolean run() {
         try {
-            System.out.println("\n=======================================\n" +
-                             "Running Config Test Suite\n" +
-                             "=======================================\n");
             testValidConfigurations();
             testErrorHandling();
-            printTestSummary();
+            return true;
         } catch (Exception e) {
-            System.err.println("\n=== Config Test Suite Failed ===\n");
             fail(e.getMessage());
-        }
-        if ( getPassedTests() == getTotalTests() ) {
-            pass();
-            System.out.println("\n=== All Config tests passed ===\n");
-        } else {
-            fail("Not all Config tests passed");
-            System.out.println("\n=== Not all Config tests passed ===\n");
+            return false;
         }
     }
 
@@ -81,11 +76,7 @@ public class ConfigTest extends TestCase {
         }
 
         for (File configFile : xmlFiles) {
-            System.out.println(
-                "\n=======================================\n" +
-                "Testing configuration: " + configFile.getName() + "\n" +
-                "=======================================\n"
-            );
+            System.out.println("\n=== Testing configuration: " + configFile.getName() + " ===\n");
             
             incrementTotalTests();
             try {
@@ -292,9 +283,7 @@ public class ConfigTest extends TestCase {
      */
     @SuppressWarnings("unchecked")
     private void testErrorHandling() throws Exception {
-        System.out.println("\n=======================================\n" +
-                          "Testing error handling with invalid XML files\n" +
-                          "=======================================\n");
+        System.out.println("\n=== Testing error handling with invalid XML files ===\n");
 
         Object[][] testData = invalidConfigTestData();
         for (Object[] testCase : testData) {

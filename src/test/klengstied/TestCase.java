@@ -1,5 +1,7 @@
 package test.klengstied;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * Base class for all test cases in the game testing framework.
  * <p>
@@ -8,46 +10,63 @@ package test.klengstied;
  * its specific testing logic.
  * </p>
  * <p>
- * The class also maintains global test statistics across all test cases, including:
- * - Total number of tests run
- * - Number of tests passed
- * - Number of tests failed
+ * The class maintains both instance-level and static test statistics, including:
+ * <ul>
+ *   <li>Test execution time</li>
+ *   <li>Total number of tests run</li>
+ *   <li>Number of tests passed</li>
+ *   <li>Number of tests failed</li>
+ *   <li>Execution time statistics</li>
+ * </ul>
  * </p>
  * <p>
- * Usage example:
- * <pre>
+ * <strong>Basic Usage:</strong>
+ * <pre>{@code
  * public class MyTest extends TestCase {
  *     public MyTest() {
  *         super("My Test Name");
  *     }
  *
- *     {@literal @}Override
- *     public void run() {
+ *     @Override
+ *     protected void setUp() {
+ *         // Initialize test fixtures here
+ *     }
+ *
+ *     @Override
+ *     public boolean run() {
  *         try {
+ *             incrementTotalTests();
  *             // Test logic here
- *             pass();
- *         } catch (Exception e) {
+ *             assertTrue(condition, "Condition should be true");
+ *             incrementPassedTests();
+ *
+ *             return true;
+ *         } catch (AssertionError | Exception e) {
  *             fail(e.getMessage());
+ *             return false;
  *         }
  *     }
+ *
+ *     @Override
+ *     protected void tearDown() {
+ *         // Clean up resources here
+ *     }
+ * }
  * }</pre>
  * </p>
  */
 public abstract class TestCase {
 
+    /** Total number of tests run across all test cases. */
     private static int totalTests = 0;
+
+    /** Number of tests that passed across all test cases. */
     private static int passedTests = 0;
 
-    /**
-     * The name of this test case.
-     * Used for identification and reporting.
-     */
-    private String name;
+    /** Name of this test case for identification in reports. */
+    private final String name;
 
-    /**
-     * Indicates whether this test has passed.
-     * Initialized to false and should be set to true using {@link #pass()} when the test passes.
-     */
+    /** Whether this test case passed. */
     private boolean passed;
 
     /**
@@ -56,6 +75,9 @@ public abstract class TestCase {
      */
     private String errorMessage;
 
+    /** Time taken to execute the test in milliseconds. */
+    private long executionTimeMs;
+
     /**
      * Creates a new test case with the given name.
      *
@@ -63,11 +85,10 @@ public abstract class TestCase {
      */
     public TestCase(String name) {
         this.name = name;
-        this.passed = false;
         this.errorMessage = null;
         resetTestCounters();
     }
-    
+
     /**
      * Resets the test counters to zero.
      * This should be called at the start of a new test run.
@@ -114,41 +135,124 @@ public abstract class TestCase {
     }
 
     /**
-     * Prints a summary of all tests run.
+     * Marks this test as failed with the provided error message.
+     * Should be called when the test encounters an error or fails validation.
+     *
+     * @param errorMessage The error message explaining why the test failed
+     */
+    protected void fail(String errorMessage) {
+        this.errorMessage = errorMessage;
+        this.passed = false;
+    }
+
+    /**
+     * Prints a summary of the test execution.
+     * Includes test counts, pass/fail status, and timing information.
      */
     protected void printTestSummary() {
-        System.out.println("\nTest Summary:");
-        System.out.println("Total tests: " + totalTests);
-        System.out.println("Passed tests: " + passedTests);
-        System.out.println("Failed tests: " + (totalTests - passedTests));
+        System.out.println("\n" + "-".repeat(60));
+        System.out.println("TEST SUMMARY: " + getName());
+        System.out.println("-".repeat(60));
+
+        if (getTotalTests() > 0) {
+            int failedTests = getTotalTests() - getPassedTests();
+            double passRate = (getTotalTests() > 0) ?
+                (double) getPassedTests() / getTotalTests() * 100 : 0;
+
+            System.out.printf("Total assertions: %d\n", getTotalTests());
+            System.out.printf("✓ Passed: %d\n", getPassedTests());
+            System.out.printf("✗ Failed: %d\n", failedTests);
+            System.out.printf("Pass rate: %.1f%%\n", passRate);
+            
+            if (failedTests > 0 && getErrorMessage() != null) {
+                System.out.println("\nLast error:" +
+                    "\n" +
+                    "!" + "-".repeat(58) + "!" +
+                    "\n! " + getErrorMessage() +
+                    "\n" + "!" + "-".repeat(58) + "!");
+            }
+        } else {
+            System.out.println("WARNING: No test assertions were made!");
+        }
+
+        System.out.printf("\nExecution time: %d ms\n", executionTimeMs);
+        System.out.println("-".repeat(60));
+    }
+
+    /**
+     * Runs the test case, measuring execution time and handling setup/teardown.
+     * This method should not be called directly by test cases.
+     * Instead, it is called by the TestCase framework.
+     *
+     * @return true if the test passed, false otherwise
+     */
+    public boolean runTest() {
+        resetTestCounters();
+        long startTime = System.nanoTime();
+
+        try {
+            // Run setup
+            setUp();
+
+            System.out.println("\n" + "=".repeat(60));
+            System.out.println("Running Test Suite: " + getName());
+            System.out.println("=".repeat(60) + "\n");
+
+            // Run the test
+            boolean result = run();
+
+            // Calculate execution time
+            executionTimeMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startTime);
+
+            // Print results
+            printTestSummary();
+
+            // Determine if test passed
+            this.passed = result && (getPassedTests() == getTotalTests() || getTotalTests() == 0);
+
+            if (this.passed) {
+                System.out.printf("\n=== %s passed in %d ms ===\n\n", getName(), executionTimeMs);
+            } else {
+                System.out.println("\n" + "!" + "-".repeat(58) + "!");
+                System.out.println("! TEST FAILED: " + getName());
+                if (getErrorMessage() != null) {
+                    System.out.println("! Reason: " + getErrorMessage());
+                }
+                if (getTotalTests() > 0) {
+                    System.out.printf("! Passed: %d/%d assertions\n", getPassedTests(), getTotalTests());
+                }
+                System.out.println("! Time: " + executionTimeMs + " ms");
+                System.out.println("!" + "-".repeat(58) + "!\n");
+            }
+
+            return this.passed;
+        } catch (Exception e) {
+            this.passed = false;
+            this.errorMessage = "Unexpected exception: " + e.getMessage();
+            e.printStackTrace();
+            return false;
+        } finally {
+            try {
+                tearDown();
+            } catch (Exception e) {
+                System.err.println("Error during test teardown: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
     }
 
     /**
      * Executes the test logic.
      * This method must be implemented by concrete test classes to perform their specific testing.
-     * The implementation should call either {@link #pass()} if the test passes or
-     * {@link #fail(String)} if the test fails.
+     * The implementation should call {@link #incrementTotalTests()} at the start of each test case,
+     * {@link #incrementPassedTests()} for each passing assertion, and {@link #fail(String)}
+     * if the test fails any validation.
+     *
+     * @return true if the test runs successfully without throwing any exceptions, false otherwise.
+     *   A return value of true does not necessarily mean the test passed all assertions - it just
+     *   indicates that the test completed without throwing any exceptions.
      */
-    public abstract void run();
-
-    /**
-     * Marks this test as passed.
-     * Should be called when the test completes successfully.
-     */
-    public void pass() {
-        this.passed = true;
-    }
-
-    /**
-     * Marks this test as failed with the provided error message.
-     * Should be called when the test encounters an error or fails validation.
-     * 
-     * @param errorMessage The error message explaining why the test failed
-     */
-    public void fail(String errorMessage) {
-        this.passed = false;
-        this.errorMessage = errorMessage;
-    }
+    public abstract boolean run();
 
     /**
      * Checks if this test has passed.
@@ -176,5 +280,26 @@ public abstract class TestCase {
      */
     public String getErrorMessage() {
         return errorMessage;
+    }
+
+    // ===== Test Lifecycle Methods =====
+
+   /**
+     * Override this method to set up test fixtures before each test run.
+     * This method is called before the test's run() method is executed.
+     * The default implementation does nothing.
+     */
+    protected void setUp() {
+        // Default implementation does nothing
+    }
+
+    /**
+     * Override this method to clean up resources after each test run.
+     * This method is called after the test's run() method completes,
+     * regardless of whether the test passed or failed.
+     * The default implementation does nothing.
+     */
+    protected void tearDown() {
+        // Default implementation does nothing
     }
 }
