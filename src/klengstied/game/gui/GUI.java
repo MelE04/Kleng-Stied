@@ -25,7 +25,7 @@ public class GUI implements PlayerGUIAccess {
     private GUIBoard[] GUIBoards;
     public Resource pickedRes = null;
     public Resource selectedRes = null;
-    private Position selectedResPos = null;
+    protected Position selectedResPos = null;
     public Building pickedBui = null;
     public Building selectedBui = null;
     public Position selectedBuiPos = null;
@@ -42,6 +42,7 @@ public class GUI implements PlayerGUIAccess {
     private GRect curPla = null;
     private GEmoji hamPla = null;
     private GRect next = null;
+    private GText nextText = null;
 
     /**
      * Constructor
@@ -114,6 +115,7 @@ public class GUI implements PlayerGUIAccess {
             if (resCards.length>7) resCards[i].setScale((float)(screen.height*0.005/resCards.length));
         	else resCards[i].setScale((float)(screen.height*0.005/8));
             resCards[i].setScale((float)(screen.height*0.0006));
+            resCards[i].setOpacity(0.85f);
             resCards[i].setPosition((float)(screen.width*(-0.14)+screen.width*i*0.035*(9.2/resCards.length)),(float)(-screen.height*0.5+screen.height*0.43));
             resCards[i].setMouseEventListener(new ResourceCardListener(this, i));
             group.addChild(resCards[i]);
@@ -145,8 +147,14 @@ public class GUI implements PlayerGUIAccess {
             player = boardNr;
             next = new GRect(0,0,150,100,true);
             next.setFill(new Color(20,25,47));
+            next.setOpacity(0.7f);
             next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
             group.addChild(next);
+            nextText = new GText("next");
+            nextText.setPosition((float)(0.29*screen.height),(float)(screen.height*0.5-screen.height*0.2));
+            nextText.setStroke(new Color(255,255,255));
+            nextText.setFill(new Color(255,255,255));
+            group.addChild(nextText);
             synchronized(sync){
                 next.setMouseEventListener(new NextListener(this));
             }
@@ -155,8 +163,14 @@ public class GUI implements PlayerGUIAccess {
             player = boardNr;
             next = new GRect(0,0,150,100,true);
             next.setFill(new Color(20,25,47));
+            next.setOpacity(0.7f);
             next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
             group.addChild(next);
+            nextText = new GText("next");
+            nextText.setPosition((float)(0.29*screen.height),(float)(screen.height*0.5-screen.height*0.2));
+            nextText.setStroke(new Color(255,255,255));
+            nextText.setFill(new Color(255,255,255));
+            group.addChild(nextText);
             synchronized(sync){
                 next.setMouseEventListener(new NextListener(this));
             }
@@ -185,9 +199,7 @@ public class GUI implements PlayerGUIAccess {
         }
         if(getCurrentPlayer == getHammerPlayer){        
             if(selectedBui != null) {
-                System.out.println("Building: " + selectedBui.getName() + " auf Pos " + selectedBuiPos.getX() + " " + selectedBuiPos.getY());
                 List<Position> positions = boards[getCurrentPlayer].getPlacementOption(selectedBui, selectedBuiPos);
-                System.out.println(positions.get(0));
                 if(positions!= null) return new Move(selectedRes.getName(), selectedResPos, selectedBui.getName(), selectedBuiPos, positions); 
                 return new Move(selectedRes.getName(), selectedResPos);
             }
@@ -201,15 +213,26 @@ public class GUI implements PlayerGUIAccess {
         return new Move(selectedResPos);
     }
 
+
+    public void hamPlayRes(Resource hamRes){
+        String hamResName = hamRes.getName();
+        int index = -1;
+        for(int i = 0; i < resources.length; i++){
+            if(resources[i].getName() == hamResName){
+                resCards[i].setOpacity(1f);
+                break;
+            } else {
+                resCards[i].setOpacity(0.85f);
+            }
+        }
+    }
     /**
      * updates the grafics of a game board
      * @param player the player that made the move
      * @param move the move that was made
      */
     public void updateGameBoard(int player, Move move){
-        System.out.println(boards[player].getGrid()[0][0]);
         boards[player].makeMove(move);
-        System.out.println(boards[player].getGrid()[0][0]);
         GUIBoards[player].draw(boards[player]);
     }
 
@@ -225,8 +248,8 @@ public class GUI implements PlayerGUIAccess {
         if(next != null){
             group.removeChild(next);
         }
-        for(EPlayer p: players){
-            p.setCurrentPlayer(playerid);
+        if(nextText!= null){
+            group.removeChild(nextText);
         }
         if(curPla==null){
             curPla = new GRect(0f, 0f, (float)(screen.height*0.03), (float)(screen.height*0.03), true);
@@ -259,9 +282,6 @@ public class GUI implements PlayerGUIAccess {
      */
     public void updateHammerPlayer(int playerid){
         this.getHammerPlayer = playerid;
-        for(EPlayer p: players){
-            p.setHammerPlayer(playerid);
-        }
         if(hamPla == null){
             try{
                 hamPla = new GEmoji("hammer");

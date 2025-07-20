@@ -10,8 +10,6 @@ import java.io.Reader;
  * @author Julia Eisele
  */
 public class HumanPlayer extends EPlayer {
-    private GUI gui;
-
     /**
      * constructor 
      * @param gameConfigurationXML the game config
@@ -22,8 +20,7 @@ public class HumanPlayer extends EPlayer {
      * @param gui the gui
      */
     public HumanPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name);
-        this.gui = gui;
+        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui);
     }
 
     /**
@@ -35,6 +32,7 @@ public class HumanPlayer extends EPlayer {
         Move moveMade = gui.requestMoveFromCurrentHumanPlayer();
         updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
         allBoards[playerid].makeMove(moveMade);
+        if(getCurrentPlayer == getCurrentPlayer) gui.hamPlayRes(moveMade.getHammerSelectedResource());
         return moveMade;
     }
 }

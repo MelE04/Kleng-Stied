@@ -2,6 +2,7 @@ package klengstied.game.player;
 
 import kleinestaedte.preset.*;
 import klengstied.game.GameBoard;
+import klengstied.gui.GUI;
 import klengstied.game.Resource;
 import klengstied.config.Config;
 
@@ -20,6 +21,7 @@ public abstract class EPlayer implements Player {
     public EPlayer[] players;
     protected int getHammerPlayer = 0;
     protected int getCurrentPlayer = 0;
+    public GUI gui;
 
 
     /**
@@ -30,9 +32,10 @@ public abstract class EPlayer implements Player {
      * @param allBoards the start setup each board has
      * @param name Playername
      */
-    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name) throws Exception{
+    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui) throws Exception{
         this.allBoards = allBoards;
         this.name = name;
+        this.gui = gui;
         init(gameConfigurationXML, numplayers, playerid);
     }
 

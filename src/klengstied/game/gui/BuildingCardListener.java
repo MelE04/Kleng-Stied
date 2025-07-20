@@ -30,7 +30,8 @@ public class BuildingCardListener implements MouseEventListener{
      * @param self
      */
     public void mouseClicked(MouseButtonEvent event, GElement self) {
-        if(mainGui.pickedRes!=null) mainGui.pickedBui = mainGui.buildings[i];
+        if(mainGui.selectedResPos!=null) mainGui.pickedBui = mainGui.buildings[i];
+        System.out.println("building picked: " + mainGui.pickedBui.getName());
     }
 
     public void mousePressed(MouseButtonEvent event, GElement self) {}

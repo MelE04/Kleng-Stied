@@ -7,6 +7,7 @@ import klengstied.game.Building;
 import klengstied.game.PlacementOption;
 import klengstied.game.Blueprint;
 import klengstied.game.ResourceAt;
+import klengstied.gui.GUI;
 
 import java.io.Reader;
 import java.util.Random;
@@ -31,8 +32,8 @@ public class RandomAI extends EPlayer {
      * @param allBoards start setup of each board sorted by playerIDs
      * @param name Playername
      */
-    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name);
+    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui) throws Exception{
+        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui);
         this.res = new ArrayList<>(this.config.getResources().values());
         this.bui = new ArrayList<>(this.config.getBuildings().values());
     }
@@ -68,6 +69,7 @@ public class RandomAI extends EPlayer {
                 Move moveMade = new Move(hammerRes.getName(), randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
                 updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
                 allBoards[playerid].makeMove(moveMade);
+                gui.hamPlayRes(hammerRes);
                 return moveMade;
             } else {
                 Move moveMade = new Move(randomResPos, randomBui.getName(), pickedPlacementBui.getAnchor(), getPositions(pickedPlacementBui));
