@@ -372,33 +372,52 @@ public class GameBoard {
             for (int y = 0; y < height; y++) {
                 Field field = grid[x][y];
                 Building building = field.getBuilding();
-
+                
                 if (building != null) {
                     List<Effect> effects = building.getEffects();
-
+                    
                     if (effects != null) {
+                        
                         for (Effect effect : effects) {
-
+                            
+                            // FLAT POINTS
                             if (effect instanceof FlatPointsEffect flatEffect) {
                                 score += flatEffect.points;
 
-                            } else if (effect instanceof PointsIfAnyEffect anyEffect) {
+                            }
+                            
+                            // POINTS IF ANY
+                            else if (effect instanceof PointsIfAnyEffect anyEffect) {
                                 List<Building> targetsInArea = getBuildingsInArea(x, y, anyEffect.area);
-                                boolean found = targetsInArea.stream()
-                                    .anyMatch(b -> anyEffect.targetBuildings.contains(b));
+                                boolean found = false;
+                                
+                                for (Building b : targetsInArea) {
+                                    if (anyEffect.targetBuildings.contains(b.getName())) {
+                                        found = true;
+                                        break;
+                                    }
+                                }
+                                
                                 if (found) {
                                     score += anyEffect.points;
                                 }
 
-                            } else if (effect instanceof PointsForEachEffect eachEffect) {
+                            }
+                            
+                            // POINTS FOR EACH
+                            else if (effect instanceof PointsForEachEffect eachEffect) {
                                 List<Building> targetsInArea = getBuildingsInArea(x, y, eachEffect.area);
+                                
                                 for (Building target : targetsInArea) {
-                                    if (eachEffect.targetBuildings.contains(target)) {
+                                    if (eachEffect.targetBuildings.contains(target.getName())) {
                                         score += eachEffect.points;
                                     }
                                 }
 
-                            } else if (effect instanceof PointsIfInRangeEffect rangeEffect) {
+                            } 
+                            
+                            // POINTS IF IN RANGE
+                            else if (effect instanceof PointsIfInRangeEffect rangeEffect) {
                                 List<Building> targetsInArea = getBuildingsInArea(x, y, rangeEffect.area);
                                 int count = 0;
                                 for (Building b : targetsInArea) {
@@ -468,7 +487,7 @@ public class GameBoard {
                     addIfValidAndNotNull(buildings, col, y);
                 }
                 for (int row = 0; row < height; row++) {
-                    if (row != y) { // vermeiden, dass Feld doppelt gezählt wird
+                    if (row != y) {
                         addIfValidAndNotNull(buildings, x, row);
                     }
                 }
