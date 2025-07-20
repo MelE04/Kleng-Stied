@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import kleinestaedte.preset.Logger;
-import test.klengstied.config.ConfigTest;
+import test.klengstied.config.InvalidConfigTest;
+import test.klengstied.config.ValidConfigTest;
 import test.klengstied.util.PatternMatchingTest;
 
 public class MetaTestingSuite {
@@ -13,7 +14,8 @@ public class MetaTestingSuite {
      * The list of tests to run.
      */
     private static final TestCase[] tests = {
-        new ConfigTest(),
+        new ValidConfigTest(),
+        new InvalidConfigTest(),
         new PatternMatchingTest()
     };
 

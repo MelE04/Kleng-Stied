@@ -284,7 +284,7 @@ public abstract class TestCase {
 
     // ===== Test Lifecycle Methods =====
 
-   /**
+    /**
      * Override this method to set up test fixtures before each test run.
      * This method is called before the test's run() method is executed.
      * The default implementation does nothing.

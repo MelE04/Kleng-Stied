@@ -43,7 +43,6 @@ public class PatternMatchingTest extends TestCase {
     @Override
     public boolean run() {
         try {
-            setupTestData();
             testFindPatterns_SimplePattern();
             testFindPatterns_NoMatch();
             testFindPatterns_MultipleMatches();
@@ -53,8 +52,9 @@ public class PatternMatchingTest extends TestCase {
             return false;
         }
     }
-    
-    private void setupTestData() {
+
+    @Override
+    protected void setUp() {
         // Create a 5x5 game board for testing
         board = new GameBoard(5, 5);
 
