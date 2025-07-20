@@ -12,6 +12,8 @@ import java.util.Random;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.List;
+import java.awt.Color;
+
 
 /**
  * @author Julia Eisele
@@ -30,8 +32,8 @@ public class RandomAI extends EPlayer {
      * @param allBoards start setup of each board sorted by playerIDs
      * @param name Playername
      */
-    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui);
+    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui, Color color) throws Exception{
+        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui, color);
         this.res = new ArrayList<>(this.config.getResources().values());
         this.bui = new ArrayList<>(this.config.getBuildings().values());
     }

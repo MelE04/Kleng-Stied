@@ -5,6 +5,8 @@ import klengstied.game.gui.GUI;
 import klengstied.game.GameBoard;
 
 import java.io.Reader;
+import java.awt.Color;
+
 
 /**
  * @author Julia Eisele
@@ -19,8 +21,8 @@ public class HumanPlayer extends EPlayer {
      * @param name Playername
      * @param gui the gui
      */
-    public HumanPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui);
+    public HumanPlayer(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui, Color color) throws Exception{
+        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui, color);
     }
 
     /**

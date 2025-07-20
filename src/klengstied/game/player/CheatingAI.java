@@ -5,6 +5,8 @@ import klengstied.game.GameBoard;
 import klengstied.game.gui.GUI;
 
 import java.io.Reader;
+import java.awt.Color;
+
 
 /**
  * @author Julia Eisele
@@ -19,8 +21,8 @@ public class CheatingAI extends RandomAI {
      * @param name Playername
      * @param gui the gui
      */
-    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui);
+    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui, Color color) throws Exception{
+        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui, color);
     }
 
     /**

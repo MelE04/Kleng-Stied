@@ -36,6 +36,9 @@ public class GUI implements PlayerGUIAccess {
     protected int getHammerPlayer;
     private EPlayer[] players;
 
+    private GText[] playerinfo;
+    private GText[] playerscores;
+
     protected Object sync = new Object();
     protected GGroup group;
 
@@ -55,18 +58,75 @@ public class GUI implements PlayerGUIAccess {
         this.buildings = buil;
         this.boards = boards;
         this.players = new EPlayer[playerCount];
-
+        this.playerinfo = new GText[playerCount];
+        this.playerscores = new GText[playerCount];
         resCards = new GUIResourceCard[res.length];
         buiCards = new GUIBuildingCard[buil.length];
         draw();
     }
 
     /**
-     * sets Players
+     * sets Players, draws playerinfo
      * @param players array with players
      */
     public void setPlayers(EPlayer[] players){
         this.players = players;
+        for(int i = 0; i< players.length; i++){
+            String playername = "";
+            int playerscore = -1;
+            try{
+                playername = players[i].getName();
+            } catch (Exception e){
+                e.printStackTrace();
+                playername = "??";
+            }
+            try {
+                playerscore = players[i].getScore();
+            } catch (Exception e){
+                e.printStackTrace();
+            }
+            if(playername.length() <= 15) playerinfo[i] = new GText(playername);
+            else playerinfo[i] = new GText(playername.substring(0,12) + "...");
+            playerinfo[i].setFill(players[i].getColor());
+            playerinfo[i].setStroke(players[i].getColor());
+            playerscores[i] = new GText(""+playerscore);
+            playerscores[i].setFill(players[i].getColor());
+            playerscores[i].setStroke(players[i].getColor());
+            group.addChild(playerinfo[i]);
+            group.addChild(playerscores[i]);
+        }
+        switch(players.length) {
+            case 1:
+                playerinfo[0].setPosition((float)(0.08*screen.width),(float)(screen.height*0.5-screen.height*0.28));
+                playerscores[0].setPosition((float)(0.08*screen.width),(float)(screen.height*0.5-screen.height*0.24));
+                break;
+            case 2:
+                playerinfo[0].setPosition((float)(0.08*screen.width),(float)(screen.height*0.5-screen.height*0.28));
+                playerscores[0].setPosition((float)(0.08*screen.width),(float)(screen.height*0.5-screen.height*0.24));
+                playerinfo[1].setPosition((float)(screen.width*0.5-screen.width*0.28),(float)(0.13*screen.height));
+                playerscores[1].setPosition((float)(screen.width*0.5-screen.width*0.28),(float)(0.17*screen.height));
+                break;
+            case 3:
+                playerinfo[0].setPosition((float)(0.08*screen.width),(float)(screen.height*0.5-screen.height*0.28));
+                playerscores[0].setPosition((float)(0.08*screen.width),(float)(screen.height*0.5-screen.height*0.24));
+                playerinfo[1].setPosition((float)(screen.width*0.5-screen.width*0.28),(float)(0.13*screen.height));
+                playerscores[1].setPosition((float)(screen.width*0.5-screen.width*0.28),(float)(0.17*screen.height));
+                playerinfo[2].setPosition((float)(0.09*screen.width),(float)(-screen.height*0.5+screen.height*0.25));
+                playerscores[2].setPosition((float)(0.09*screen.width),(float)(-screen.height*0.5+screen.height*0.29));
+                break;
+            case 4:
+                playerinfo[0].setPosition((float)(0.08*screen.width),(float)(screen.height*0.5-screen.height*0.28));
+                playerscores[0].setPosition((float)(0.08*screen.width),(float)(screen.height*0.5-screen.height*0.24));
+                playerinfo[1].setPosition((float)(screen.width*0.5-screen.width*0.28),(float)(0.13*screen.height));
+                playerscores[1].setPosition((float)(screen.width*0.5-screen.width*0.28),(float)(0.17*screen.height));
+                playerinfo[2].setPosition((float)(0.09*screen.width),(float)(-screen.height*0.5+screen.height*0.25));
+                playerscores[2].setPosition((float)(0.09*screen.width),(float)(-screen.height*0.5+screen.height*0.29));
+                playerinfo[3].setPosition((float)(0-0.3*screen.width),(float)(screen.height*0.5-screen.height*0.37));
+                playerscores[3].setPosition((float)(0-0.3*screen.width),(float)(screen.height*0.5-screen.height*0.33));
+                break;
+            default:
+                System.exit(1);
+        }
     }
 
     /**
@@ -80,7 +140,7 @@ public class GUI implements PlayerGUIAccess {
         frame.setVisible(true);
         group = panel.addLayer(0.5f,0.5f);
 
-        //Spielbretter
+        //Spielbretter und Spielerinfo
         GUIBoards = new GUIBoard[boards.length];
         for(int i = 0; i < boards.length; i++){
             GUIBoards[i] = new GUIBoard(boards[i], (int)(0.2*screen.height), i, this);
@@ -108,6 +168,7 @@ public class GUI implements PlayerGUIAccess {
             default:
                 System.exit(1);
         }
+
 
         //Ressourcenkarten
         for(int i = 0; i < resources.length; i++){
@@ -230,6 +291,13 @@ public class GUI implements PlayerGUIAccess {
     public void updateGameBoard(int player, Move move){
         boards[player].makeMove(move);
         GUIBoards[player].draw(boards[player]);
+        int playerscore = -1;
+        try {
+            playerscore = players[player].getScore();
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+        playerscores[player].setText(""+playerscore);
     }
 
     /**
@@ -260,7 +328,7 @@ public class GUI implements PlayerGUIAccess {
                 curPla.setPosition((float)(0.13*screen.height),(float)(screen.height*0.5-screen.height*0.33));
                 break;
             case 2:
-                curPla.setPosition((float)(0.11*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
+                curPla.setPosition((float)(0.13*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
                 break;
             case 1:
                 curPla.setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.17*screen.height));
@@ -295,7 +363,7 @@ public class GUI implements PlayerGUIAccess {
                 hamPla.setPosition((float)(0.13*screen.height),(float)(screen.height*0.5-screen.height*0.33));
                 break;
             case 2:
-                hamPla.setPosition((float)(0.11*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
+                hamPla.setPosition((float)(0.13*screen.height),(float)(-screen.height*0.5+screen.height*0.17));
                 break;
             case 1:
                 hamPla.setPosition((float)(screen.height*0.5-screen.height*0.17),(float)(0-0.17*screen.height));
