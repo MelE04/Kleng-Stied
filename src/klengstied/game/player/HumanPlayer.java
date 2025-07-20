@@ -27,7 +27,7 @@ public class HumanPlayer extends EPlayer {
      * @param gui the gui
      */
     public HumanPlayer(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui, color);
+        super(gameConfigurationXML, numplayers, playerid, name, color, allBoards, gui);
     }
 
     /**

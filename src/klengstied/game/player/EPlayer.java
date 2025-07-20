@@ -48,7 +48,7 @@ public abstract class EPlayer implements Player {
         this.name = name;
         this.color = color;
         this.gui = gui;
-        this.color = new Color(100,0,0);
+        this.color = color;
         init(gameConfigurationXML, numplayers, playerid);
     }
 

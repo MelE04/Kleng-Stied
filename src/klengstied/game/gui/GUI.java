@@ -81,6 +81,7 @@ public class GUI implements PlayerGUIAccess {
      */
     public void setPlayers(EPlayer[] players){
         this.players = players;
+
         for(int i = 0; i< players.length; i++){
             String playername = "";
             int playerscore = -1;
@@ -98,10 +99,12 @@ public class GUI implements PlayerGUIAccess {
             if(playername.length() <= 15) playerinfo[i] = new GText(playername);
             else playerinfo[i] = new GText(playername.substring(0,12) + "...");
             playerinfo[i].setFill(players[i].getColor());
-            playerinfo[i].setStroke(players[i].getColor());
+            playerinfo[i].setStroke(new Color(0,0,0));
+            playerinfo[i].setStrokeWidth(0.4f);
             playerscores[i] = new GText(""+playerscore);
             playerscores[i].setFill(players[i].getColor());
-            playerscores[i].setStroke(players[i].getColor());
+            playerscores[i].setStroke(new Color(0,0,0));
+            playerscores[i].setStrokeWidth(0.4f);
             group.addChild(playerinfo[i]);
             group.addChild(playerscores[i]);
         }

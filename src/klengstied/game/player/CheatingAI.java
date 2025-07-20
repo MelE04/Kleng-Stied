@@ -29,7 +29,7 @@ public class CheatingAI extends RandomAI {
      * @param gui the gui
      */
     public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui, color);
+        super(gameConfigurationXML, numplayers, playerid, name, color, allBoards, gui);
     }
 
     /**
