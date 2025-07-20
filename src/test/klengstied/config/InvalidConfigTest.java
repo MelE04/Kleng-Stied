@@ -5,7 +5,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
-import java.util.concurrent.Callable;
 
 import klengstied.config.Config;
 import klengstied.game.Resource;
@@ -25,6 +24,7 @@ public class InvalidConfigTest extends TestCase {
     @Override
     public boolean run() {
         try {
+            testMissingFile();
             testErrorHandling();
             return true;
         } catch (Exception e) {
@@ -40,26 +40,64 @@ public class InvalidConfigTest extends TestCase {
     }
 
     /**
+     * Tests handling of a missing XML file.
+     * Should throw IOException for non-existent file.
+     */
+    private boolean testMissingFile() {
+        incrementTotalTests();
+        try {
+            new Config(new FileReader("nonexistent.xml"));
+            System.err.println("[FAILED] Missing XML file test - Expected exception not thrown");
+            return false;
+        } catch (Exception e) {
+            // Check if this is an IOException or a wrapped IOException
+            // Use a counter to prevent infinite loops in case of circular references
+            final int MAX_CAUSE_CHAIN_LENGTH = 20;
+            int chainLength = 0;
+            Throwable cause = e;
+
+            while (cause != null && !(cause instanceof IOException) && chainLength < MAX_CAUSE_CHAIN_LENGTH) {
+                cause = cause.getCause();
+                chainLength++;
+            }
+
+            if (chainLength >= MAX_CAUSE_CHAIN_LENGTH) {
+                System.err.println("[FAILED] Missing XML file test - Exception chain too long, possible circular reference");
+                return false;
+            }
+
+            if (cause != null) {
+                // If we found an IOException, the test passes
+                incrementPassedTests();
+                System.out.println("[PASSED] Missing XML file test");
+                return true;
+            } else {
+                // If we get here, the exception wasn't an IOException
+                System.err.println("[FAILED] Missing XML file test - Expected IOException but got: " + e.getClass().getName());
+                System.err.println("  Message: " + (e.getMessage() != null ? e.getMessage() : "No message"));
+                if (e.getCause() != null) {
+                    System.err.println("  Caused by: " + e.getCause().getClass().getName() + ": " +
+                                     (e.getCause().getMessage() != null ? e.getCause().getMessage() : "No message"));
+                }
+                return false;
+            }
+        }
+    }
+
+    /**
      * Tests error handling by creating and testing invalid XML configurations.
      * Uses a data provider pattern to test multiple invalid configurations.
      */
-    @SuppressWarnings("unchecked")
     private void testErrorHandling() throws Exception {
-        System.out.println("\n=== Testing error handling with invalid XML files ===\n");
-
         Object[][] testData = invalidConfigTestData();
         for (Object[] testCase : testData) {
             String testName = (String) testCase[0];
             String xmlContent = (String) testCase[1];
             String expectedError = (String) testCase[2];
-            Callable<Boolean> test = testCase[3] != null ?
-                (Callable<Boolean>) testCase[3] :
-                () -> testInvalidConfig(xmlContent, testName, expectedError);
 
             // Execute test and handle result
             incrementTotalTests();
-            System.out.println("\n[TEST] " + testName);
-            if (test.call()) {
+            if (testInvalidConfig(xmlContent, testName, expectedError)) {
                 incrementPassedTests();
             }
         }
@@ -92,8 +130,6 @@ public class InvalidConfigTest extends TestCase {
                 (e.getCause() != null && e.getCause().getMessage() != null &&
                  e.getCause().getMessage().contains(expectedException))) {
                 System.out.println("[PASSED] " + testName);
-                System.out.println("  Expected: " + expectedException);
-                System.out.println("  Got: " + errorMessage);
                 return true;
             } else {
                 // Unexpected exception type or message
@@ -114,23 +150,6 @@ public class InvalidConfigTest extends TestCase {
     }
 
     /**
-     * Tests handling of a missing XML file.
-     * Should throw IOException for non-existent file.
-     */
-    private boolean testMissingFile() {
-        try {
-            new Config(new FileReader("nonexistent.xml"));
-            throw new AssertionError("Should have thrown exception for missing file");
-        } catch (IOException e) {
-            System.out.println("[PASSED] Missing XML file test");
-            return true;
-        } catch (Exception e) {
-            System.err.println("[FAILED] Missing XML file test - " + e.getMessage());
-            return false;
-        }
-    }
-
-    /**
      * Data provider for invalid configuration tests.
      * Each entry contains:
      * - Test name
@@ -140,9 +159,6 @@ public class InvalidConfigTest extends TestCase {
      */
     private Object[][] invalidConfigTestData() {
         return new Object[][] {
-            // Test missing XML file
-            {"Missing XML file", "", "(No such file or directory)", (Callable<Boolean>) this::testMissingFile},
-
             // Test invalid XML structure
             {
                 "Invalid XML structure",
