@@ -121,7 +121,8 @@ public class Main {
 							playerCount,
 							i,
 							boards,
-							settings.playerNames.get(i)
+							settings.playerNames.get(i),
+							gui
 						);
 					} catch (Exception e) {
 						Logger.error(e);
@@ -135,7 +136,8 @@ public class Main {
 							playerCount,
 							i,
 							boards,
-							settings.playerNames.get(i)
+							settings.playerNames.get(i),
+							gui
 						);
 					} catch (Exception e) {
 						Logger.error(e);
