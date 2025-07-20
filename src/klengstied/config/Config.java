@@ -29,7 +29,6 @@ import kleinestaedte.preset.effects.PointsForEachEffect;
 import kleinestaedte.preset.effects.PointsIfAnyEffect;
 import kleinestaedte.preset.effects.PointsIfInRangeEffect;
 import klengstied.game.Blueprint;
-import klengstied.game.BoardSetup;
 import klengstied.game.Building;
 import klengstied.game.BuildingAt;
 import klengstied.game.Resource;

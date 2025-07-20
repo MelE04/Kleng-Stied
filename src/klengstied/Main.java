@@ -12,6 +12,7 @@ import org.xml.sax.SAXException;
 
 import kleinestaedte.preset.ArgumentParser;
 import kleinestaedte.preset.ImmutableList;
+import klengstied.config.BoardSetup;
 import klengstied.config.Config;
 import klengstied.config.InvalidConfigException;
 import klengstied.game.gui.GUI;
@@ -20,7 +21,6 @@ import kleinestaedte.preset.Move;
 import kleinestaedte.preset.PlayerType;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
-import klengstied.game.BoardSetup;
 import klengstied.game.Building;
 import klengstied.game.player.CheatingAI;
 import klengstied.game.player.EPlayer;
@@ -207,7 +207,7 @@ public class Main {
 				Move move = null;
 				try {
 					move = players[currentPlayer].request();
-					Logger.debug("Player " + currentPlayer + " made move: " + move);
+					Logger.info("Player " + currentPlayer + " made move: " + move);
 				} catch (Exception e) {
 					Logger.error(e);
 					return;
@@ -236,7 +236,7 @@ public class Main {
 							players[j].update(move);
 							Logger.debug("Updating player " + j + " with move: " + move);
 						} catch (Exception e) {
-							Logger.error(e);
+							Logger.info("Player " + j + " caught player " + currentPlayer + " making an invalid move");
 							return;
 						}
 					}
@@ -274,7 +274,7 @@ public class Main {
 				Logger.info("Player " + i + " has score " + score);
 				scores.add(score);
 			} catch (Exception e) {
-				Logger.error(e);
+				Logger.error("Unable to calculate score for player " + i + ": " + e.getMessage());
 				return;
 			}
 		}
@@ -287,7 +287,7 @@ public class Main {
 			try {
 				player.verifyGame(scoresImmutable);
 			} catch (Exception e) {
-				Logger.error(e);
+				Logger.error("Player " + player.playerid + " is unable to verify scores: " + e.getMessage());
 				return;
 			}
 		}

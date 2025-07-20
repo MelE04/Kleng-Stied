@@ -1,6 +1,9 @@
-package klengstied.game;
+package klengstied.config;
 
 import java.util.List;
+
+import klengstied.game.BuildingAt;
+import klengstied.game.ResourceAt;
 
 /**
  * Represents the initial setup of the game board, containing all buildings and resources
