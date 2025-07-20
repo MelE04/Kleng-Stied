@@ -207,7 +207,6 @@ public class Main {
 				Move move = null;
 				try {
 					move = players[currentPlayer].request();
-					Logger.info("Player " + currentPlayer + " made move: " + move);
 				} catch (Exception e) {
 					Logger.error(e);
 					return;
@@ -226,8 +225,11 @@ public class Main {
 						currentPlayerWithHammer = (currentPlayerWithHammer + 1) % playerCount;
 						break;
 					}
+
 					continue;
 				}
+
+				Logger.info("Player " + currentPlayer + " made move: " + move);
 
 				// Update all other players with the current player's move
 				for (int j = 0 ; j < playerCount ; j++) {
