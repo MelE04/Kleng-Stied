@@ -160,22 +160,45 @@ public class Blueprint {
      * Rotates the blueprint by 90 degrees clockwise.
      */
     public void rotate() {
-        List<ResourceAt> newResources = new ArrayList<>();
-        for (ResourceAt resourceAt : requiredResources) {
-            int x = resourceAt.getPosition().getX();
-            int y = resourceAt.getPosition().getY();
-            newResources.add(new ResourceAt(resourceAt.getResource(), new Position(y, -x)));
-        }
-        requiredResources = newResources;
+        rotate(1);
     }
 
     /**
-     * Rotates the blueprint by 90 degrees counterclockwise.
+     * Rotates the blueprint by 90 degrees clockwise times times.
+     *
+     * @param times the number of times to rotate
      */
     public void rotate(int times) {
-        for (int i = 0; i < times; i++) {
-            rotate();
+        int newRotation = times % 4;
+        if ( newRotation == 0 ) {
+            return;
         }
+
+        List<ResourceAt> newResources = new ArrayList<>();
+
+        for (ResourceAt resourceAt : requiredResources) {
+            Position pos = resourceAt.getPosition();
+            int x = pos.getX();
+            int y = pos.getY();
+
+            Position newPos;
+            switch (newRotation) {
+                case 1:
+                    newPos = new Position(y, -x);
+                    break;
+                case 2:
+                    newPos = new Position(-x, -y);
+                    break;
+                case 3:
+                    newPos = new Position(-y, x);
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid rotation");
+            }
+
+            newResources.add(new ResourceAt(resourceAt.getResource(), newPos));
+        }
+        requiredResources = newResources;
     }
 
     /**
@@ -189,8 +212,9 @@ public class Blueprint {
         Field[][] fields = new Field[max.getX() - min.getX() + 1][max.getY() - min.getY() + 1];
         Position anchor = null;
         for (ResourceAt resourceAt : requiredResources) {
-            int x = resourceAt.getPosition().getX();
-            int y = resourceAt.getPosition().getY();
+            Position pos = resourceAt.getPosition();
+            int x = pos.getX();
+            int y = pos.getY();
             int newX = x - min.getX();
             int newY = y - min.getY();
             fields[newX][newY] = new Field();

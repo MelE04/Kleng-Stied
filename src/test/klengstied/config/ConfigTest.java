@@ -5,6 +5,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
+import java.util.concurrent.Callable;
 import java.util.Map;
 import java.util.Set;
 import java.util.HashSet;
@@ -36,7 +37,6 @@ public class ConfigTest extends TestCase {
 
     public ConfigTest() {
         super("Config Test");
-        resetTestCounters();
     }
 
     /**
@@ -52,11 +52,16 @@ public class ConfigTest extends TestCase {
             testValidConfigurations();
             testErrorHandling();
             printTestSummary();
-            System.out.println("\n=== All Config tests passed ===\n");
-            pass();
         } catch (Exception e) {
             System.err.println("\n=== Config Test Suite Failed ===\n");
             fail(e.getMessage());
+        }
+        if ( getPassedTests() == getTotalTests() ) {
+            pass();
+            System.out.println("\n=== All Config tests passed ===\n");
+        } else {
+            fail("Not all Config tests passed");
+            System.out.println("\n=== Not all Config tests passed ===\n");
         }
     }
 
@@ -281,117 +286,32 @@ public class ConfigTest extends TestCase {
 
     /**
      * Tests error handling by creating and testing invalid XML configurations.
-     * Each test creates a temporary XML file with specific invalid content
-     * to verify that the Config class properly handles and reports errors.
+     * Uses a data provider pattern to test multiple invalid configurations.
      *
-     * @throws IOException If there's an error creating temporary files
-     * @throws SAXException If there's an error parsing XML
-     * @throws ParserConfigurationException If there's an error in XML parsing configuration
+     * @throws Exception if any test fails
      */
-    private void testErrorHandling() throws IOException, SAXException, ParserConfigurationException {
+    @SuppressWarnings("unchecked")
+    private void testErrorHandling() throws Exception {
         System.out.println("\n=======================================\n" +
                           "Testing error handling with invalid XML files\n" +
                           "=======================================\n");
-        runInvalidConfigTest("Missing XML file", this::testMissingFile);
-        runInvalidConfigTest("Invalid XML structure", this::testInvalidXmlStructure);
-        runInvalidConfigTest("Missing description", this::testMissingDescription);
-        runInvalidConfigTest("Invalid resource definition", this::testInvalidResourceDefinition);
-        runInvalidConfigTest("Invalid building definition", this::testInvalidBuildingDefinition);
-        runInvalidConfigTest("Invalid board dimensions", this::testInvalidBoardDimensions);
-    }
 
-    /**
-     * Helper method to run an invalid config test and handle its execution.
-     * This method ensures proper test counter incrementing and error handling.
-     *
-     * @param testName The name of the test for reporting
-     * @param test The test method to execute
-     */
-    private void runInvalidConfigTest(String testName, Runnable test) {
-        incrementTotalTests();
-        System.out.println("\n[TEST] " + testName);
-        try {
-            test.run();
-            incrementPassedTests();
-            System.out.println("[PASSED] " + testName);
-        } catch (Exception e) {
-            System.err.println("[FAILED] " + testName + " - " + e.getMessage());
+        Object[][] testData = invalidConfigTestData();
+        for (Object[] testCase : testData) {
+            String testName = (String) testCase[0];
+            String xmlContent = (String) testCase[1];
+            String expectedError = (String) testCase[2];
+            Callable<Boolean> test = testCase[3] != null ?
+                (Callable<Boolean>) testCase[3] :
+                () -> testInvalidConfig(xmlContent, testName, expectedError);
+
+            // Execute test and handle result
+            incrementTotalTests();
+            System.out.println("\n[TEST] " + testName);
+            if (test.call()) {
+                incrementPassedTests();
+            }
         }
-    }
-
-    /**
-     * Tests handling of a missing XML file.
-     * Should throw IOException for non-existent file.
-     */
-    private void testMissingFile() {
-        incrementTotalTests();
-        try {
-            new Config(new FileReader("nonexistent.xml"));
-            throw new AssertionError("Should have thrown exception for missing file");
-        } catch (IOException e) {
-            incrementPassedTests();
-            System.out.println("[PASSED] Missing XML file test");
-        } catch (Exception e) {
-            System.err.println("[FAILED] Missing XML file test - " + e.getMessage());
-        }
-    }
-
-    /**
-     * Tests handling of invalid XML structure (missing root element).
-     */
-    private void testInvalidXmlStructure() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                            "  <resources></resources>\n" +
-                            "</KleineStaedteGameConfiguration>";
-        testInvalidConfig(invalidXml, "Invalid XML structure");
-    }
-
-    /**
-     * Tests handling of missing description section.
-     */
-    private void testMissingDescription() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                           "  <resources></resources>\n" +
-                           "  <buildings></buildings>\n" +
-                           "</KleineStaedteGameConfiguration>";
-        testInvalidConfig(invalidXml, "Missing description");
-    }
-
-    /**
-     * Tests handling of invalid resource definition (missing name).
-     */
-    private void testInvalidResourceDefinition() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                           "  <description>Test</description>\n" +
-                           "  <resources><resource></resource></resources>\n" +
-                           "  <buildings></buildings>\n" +
-                           "</KleineStaedteGameConfiguration>";
-        testInvalidConfig(invalidXml, "Invalid resource definition");
-    }
-
-    /**
-     * Tests handling of invalid building definition (missing blueprint).
-     */
-    private void testInvalidBuildingDefinition() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                           "  <description>Test</description>\n" +
-                           "  <resources></resources>\n" +
-                           "  <buildings><building><name>Test</name></building></buildings>\n" +
-                           "</KleineStaedteGameConfiguration>";
-        testInvalidConfig(invalidXml, "Invalid building definition");
-    }
-
-    /**
-     * Tests handling of invalid board dimensions.
-     */
-    private void testInvalidBoardDimensions() {
-        String invalidXml = "<KleineStaedteGameConfiguration version=\"1\">\n" +
-                           "  <description>Test</description>\n" +
-                           "  <resources></resources>\n" +
-                           "  <buildings></buildings>\n" +
-                           "  <boardsetup width=\"0\" height=\"0\"></boardsetup>\n" +
-                           "</KleineStaedteGameConfiguration>";
-        testInvalidConfig(invalidXml, "Invalid board dimensions");
     }
 
     /**
@@ -401,28 +321,166 @@ public class ConfigTest extends TestCase {
      *
      * @param xmlContent The invalid XML content to test
      * @param testName The name of the test case for reporting
+     * @param expectedException The expected exception message
      */
-    private void testInvalidConfig(String xmlContent, String testName) {
-        File tempFile;
+    private boolean testInvalidConfig(String xmlContent, String testName, String expectedException) {
+        File tempFile = null;
         try {
+            // Create temporary file with the test XML content
             tempFile = File.createTempFile("invalid-config-", ".xml");
             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile));
             writer.write(xmlContent);
             writer.close();
-        } catch (IOException e) {
-            System.err.println("[FAILED] " + testName + " - " + e.getMessage());
-            return;
-        }
 
-        try {
+            // Try to create a Config instance with the invalid XML
             new Config(new FileReader(tempFile));
-            throw new AssertionError("Should have thrown exception for " + testName);
-        } catch (IOException e) {
-            System.out.println("[PASSED] " + testName);
+            
+            // If we get here, the test should fail as we expected an exception
+            System.err.println("[FAILED] " + testName + " - Expected exception not thrown");
+            return false;
         } catch (Exception e) {
-            System.err.println("[FAILED] " + testName + " - " + e.getMessage());
+            // Check if the exception message contains the expected text
+            String errorMessage = e.getMessage() != null ? e.getMessage() : "";
+            if (errorMessage.contains(expectedException) ||
+                (e.getCause() != null && e.getCause().getMessage() != null &&
+                 e.getCause().getMessage().contains(expectedException))) {
+                System.out.println("[PASSED] " + testName);
+                System.out.println("  Expected: " + expectedException);
+                System.out.println("  Got: " + errorMessage);
+                return true;
+            } else {
+                // Unexpected exception type or message
+                System.err.println("[FAILED] " + testName + " - Unexpected exception: " + e.getClass().getName());
+                System.err.println("  Expected to contain: " + expectedException);
+                System.err.println("  Actual message: " + errorMessage);
+                if (e.getCause() != null && e.getCause().getMessage() != null) {
+                    System.err.println("  Caused by: " + e.getCause().getMessage());
+                }
+                return false;
+            }
         } finally {
-            tempFile.delete();
+            // Clean up the temporary file
+            if (tempFile != null && tempFile.exists() && !tempFile.delete()) {
+                System.err.println("Warning: Could not delete temporary file: " + tempFile.getAbsolutePath());
+            }
         }
+    }
+
+    /**
+     * Tests handling of a missing XML file.
+     * Should throw IOException for non-existent file.
+     */
+    private boolean testMissingFile() {
+        try {
+            new Config(new FileReader("nonexistent.xml"));
+            throw new AssertionError("Should have thrown exception for missing file");
+        } catch (IOException e) {
+            System.out.println("[PASSED] Missing XML file test");
+            return true;
+        } catch (Exception e) {
+            System.err.println("[FAILED] Missing XML file test - " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Data provider for invalid configuration tests.
+     * Each entry contains:
+     * - Test name
+     * - XML content
+     * - Expected error message
+     * - Custom test method (optional)
+     */
+    private Object[][] invalidConfigTestData() {
+        return new Object[][] {
+            // Test missing XML file
+            {"Missing XML file", "", "(No such file or directory)", (Callable<Boolean>) this::testMissingFile},
+
+            // Test invalid XML structure
+            {
+                "Invalid XML structure",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Resource name=\"Test\" emoji=\"🌲\" color=\"#00FF00\"/>",
+                "XML document structures must start and end within the same entity.",
+                null
+            },
+
+            // Test missing description
+            {
+                "Missing description",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Resource name=\"TestResource\" emoji=\"🌲\" color=\"#00FF00\"/>\n" +
+                "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
+                "    <Blueprint>\n" +
+                "      <ResourceAt resource=\"TestResource\" x=\"0\" y=\"0\"/>\n" +
+                "    </Blueprint>\n" +
+                "    <Effects>\n" +
+                "      <FlatPointsEffect points=\"1\"/>\n" +
+                "    </Effects>\n" +
+                "  </Building>\n" +
+                "  <Board width=\"2\" height=\"2\"/>\n" +
+                "</KleineStaedteGameConfiguration>",
+                "Description not found.",
+                null
+            },
+
+            // Test invalid resource definition (missing emoji)
+            {
+                "Invalid resource definition",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Description>Test</Description>\n" +
+                "  <Resource name=\"TestResource\" color=\"#00FF00\"/>\n" +
+                "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
+                "    <Blueprint>\n" +
+                "      <ResourceAt resource=\"TestResource\" x=\"0\" y=\"0\"/>\n" +
+                "    </Blueprint>\n" +
+                "    <Effects>\n" +
+                "      <FlatPointsEffect points=\"1\"/>\n" +
+                "    </Effects>\n" +
+                "  </Building>\n" +
+                "  <Board width=\"2\" height=\"2\"/>\n" +
+                "</KleineStaedteGameConfiguration>",
+                "Required attribute 'emoji' not found or empty in element 'Resource'.",
+                null
+            },
+
+            // Test invalid building definition (missing blueprint)
+            {
+                "Invalid building definition - missing blueprint",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Description>Test</Description>\n" +
+                "  <Resource name=\"TestResource\" emoji=\"🌲\" color=\"#00FF00\"/>\n" +
+                "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
+                "    <!-- Missing Blueprint section -->\n" +
+                "    <Effects>\n" +
+                "      <FlatPointsEffect points=\"1\"/>\n" +
+                "    </Effects>\n" +
+                "  </Building>\n" +
+                "  <Board width=\"2\" height=\"2\"/>\n" +
+                "</KleineStaedteGameConfiguration>",
+                "Blueprint for building TestBuilding not found.",
+                null
+            },
+
+            // Test invalid board dimensions (too small)
+            {
+                "Invalid board dimensions - too small",
+                "<KleineStaedteGameConfiguration version=\"1\">\n" +
+                "  <Description>Test</Description>\n" +
+                "  <Resource name=\"TestResource\" emoji=\"🌲\" color=\"#00FF00\"/>\n" +
+                "  <Building name=\"TestBuilding\" emoji=\"⬡\" color=\"#0000FF\">\n" +
+                "    <Blueprint>\n" +
+                "      <ResourceAt resource=\"TestResource\" x=\"0\" y=\"0\"/>\n" +
+                "    </Blueprint>\n" +
+                "    <Effects>\n" +
+                "      <FlatPointsEffect points=\"1\"/>\n" +
+                "    </Effects>\n" +
+                "  </Building>\n" +
+                "  <Board width=\"1\" height=\"1\"/>\n" +  // Invalid: minimum size is 2x2
+                "</KleineStaedteGameConfiguration>",
+                "The dimensions of the board must be at least 2x2.",
+                null
+            }
+        };
     }
 }

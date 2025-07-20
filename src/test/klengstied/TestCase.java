@@ -65,6 +65,7 @@ public abstract class TestCase {
         this.name = name;
         this.passed = false;
         this.errorMessage = null;
+        resetTestCounters();
     }
     
     /**

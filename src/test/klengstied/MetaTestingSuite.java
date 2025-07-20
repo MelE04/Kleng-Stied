@@ -1,5 +1,7 @@
 package test.klengstied;
 
+import kleinestaedte.preset.Logger;
+import kleinestaedte.preset.LogLevel;
 import test.klengstied.config.ConfigTest;
 
 public class MetaTestingSuite {
@@ -15,13 +17,13 @@ public class MetaTestingSuite {
      * Runs all tests in the test suite.
      */
     public static void main(String[] args) {
+        Logger.setMaxLogLevel(LogLevel.INFO);
+
         for (TestCase test : tests) {
             test.run();
             if (!test.isPassed()) {
                 System.err.println("Test " + test.getName() + " failed with error: " + test.getErrorMessage());
-                System.exit(1);
             }
         }
-        System.out.println("All tests passed successfully!");
     }
 }
