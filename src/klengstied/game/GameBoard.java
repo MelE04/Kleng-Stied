@@ -8,7 +8,6 @@ import java.util.Map;
 import kleinestaedte.preset.ImmutableList;
 import kleinestaedte.preset.Move;
 import kleinestaedte.preset.Position;
-import kleinestaedte.preset.Logger;
 import kleinestaedte.preset.effects.*;
 import klengstied.util.PatternMatching;
 
@@ -350,13 +349,7 @@ public class GameBoard {
 
         if (options != null && !options.isEmpty()) {
             PlacementOption option = options.get(0);
-            List <ResourceAt> reat = option.getBlueprint().getRequiredResources();
-            List <Position> posli = new ArrayList<Position>();
-            for (ResourceAt ra : reat) {
-                Position p = ra.getPosition();
-                posli.add(new Position(p.getX()+pos.getX(),p.getY()+pos.getY()));
-            }
-            return posli;
+            return option.getRelativeResourcePositions();
         }
 
         return null;

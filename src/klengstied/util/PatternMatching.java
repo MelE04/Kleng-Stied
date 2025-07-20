@@ -1,7 +1,6 @@
 package klengstied.util;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import kleinestaedte.preset.Position;
@@ -10,6 +9,7 @@ import klengstied.game.Blueprint;
 import klengstied.game.Field;
 import klengstied.game.GameBoard;
 import klengstied.game.PlacementOption;
+import klengstied.game.ResourceAt;
 
 /**
  * Class providing methods for finding occurrences of a blueprint pattern on a game board.
@@ -39,18 +39,15 @@ public class PatternMatching {
 
             // Merge the found matches with existing ones, combining lists for duplicate keys
             foundMatches.forEach((key, value) -> {
-                if (matches.containsKey(key)) {
-                    matches.get(key).addAll(value);
-                } else {
-                    matches.put(key, value);
-                }
+                matches.putIfAbsent(key, new ArrayList<>());
+                matches.get(key).addAll(value);
             });
 
             clonedBlueprint = (Blueprint) clonedBlueprint.clone();
             clonedBlueprint.rotate();
         }
 
-        return new HashMap<>(matches);
+        return matches;
     }
 
     /**
@@ -93,11 +90,16 @@ public class PatternMatching {
 
                 // If pattern matches, add the position to the matches list
                 if (matchesAtPosition) {
-                    Position pos = new Position(x + anchor.getX(), y + anchor.getY());
-                    if (matches.containsKey(pos)) {
-                        matches.get(pos).add(new PlacementOption(blueprint, pos));
-                    } else {
-                        matches.put(pos, new ArrayList<>(Arrays.asList(new PlacementOption(blueprint, pos))));
+                    Position anchorPos = new Position(x + anchor.getX(), y + anchor.getY());
+
+                    List<Position> resourcePositions = new ArrayList<>();
+                    for (ResourceAt resourceAt : blueprint.getRequiredResources()) {
+                        resourcePositions.add(new Position(anchorPos.getX() + resourceAt.getPosition().getX(), anchorPos.getY() + resourceAt.getPosition().getY()));
+                    }
+
+                    for (Position resourcePos : resourcePositions) {
+                        matches.putIfAbsent(resourcePos, new ArrayList<>());
+                        matches.get(resourcePos).add(new PlacementOption(anchorPos, resourcePositions));
                     }
                 }
             }
