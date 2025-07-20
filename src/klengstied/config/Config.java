@@ -72,12 +72,24 @@ public class Config {
      */
     private static final String VERSION = "1";
 
-    // Description of the game configuration
+    /**
+     * Description of the game configuration
+     */
     private String description;
-    // Maps to store resources and buildings indexed by their names
+
+    /**
+     * Maps to store resources indexed by their names
+     */
     private HashMap<String, Resource> resources;
+
+    /**
+     * Maps to store buildings indexed by their names
+     */
     private HashMap<String, Building> buildings;
-    // Represents the setup of the game board
+
+    /**
+     * Represents the setup of the game board
+     */
     private BoardSetup boardSetup;
 
     /**
@@ -362,6 +374,7 @@ public class Config {
      * Extracts a blueprint configuration from the provided XML element.
      *
      * @param element the XML element containing blueprint data
+     * @param buildingName the name of the building for which the blueprint is being extracted
      * @return a Blueprint object populated with the specified required resources
      * @throws InvalidConfigException if the blueprint is invalid
      */
@@ -413,6 +426,7 @@ public class Config {
      * Extracts a list of effects from the provided XML element.
      *
      * @param element the XML element containing effects data
+     * @param buildingName the name of the building for which the effects are being extracted
      * @return a list of effects specified in the configuration
      * @throws InvalidConfigException if the effects are invalid
      */
@@ -458,6 +472,7 @@ public class Config {
      * Retrieves an area specification from the provided XML element.
      *
      * @param effectElement the XML element specifying an area
+     * @param buildingName the name of the building for which the area is being extracted
      * @return an Area enumeration value
      * @throws InvalidConfigException if the area is invalid
      */
