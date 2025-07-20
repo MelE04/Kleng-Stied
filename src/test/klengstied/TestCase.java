@@ -155,6 +155,10 @@ public abstract class TestCase {
             System.out.println("\n=== " + getName() + " passed ===\n");
         } else {
             this.passed = false;
+            System.out.println("\nNot all tests passed for " + getName());
+            System.out.println("The following error occurred:");
+            System.out.println(getErrorMessage());
+
             System.out.println("\n=== " + getName() + " failed ===\n");
         }
 

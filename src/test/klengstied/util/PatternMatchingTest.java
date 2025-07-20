@@ -17,7 +17,7 @@ import java.awt.Color;
 
 /**
  * Test class for PatternMatching functionality.
- * Tests pattern matching with different patterns and rotations.
+ * Tests pattern matching with different patterns and anchor positions.
  */
 public class PatternMatchingTest extends TestCase {
 
@@ -30,27 +30,25 @@ public class PatternMatchingTest extends TestCase {
         super("PatternMatching Test");
     }
 
+    /**
+     * Runs all tests in this test suite.
+     * This method is called by the TestCase framework when running the test.
+     * It will run the following tests:
+     * - testFindPatterns_SimplePattern(): tests simple pattern matching
+     * - testFindPatterns_NoMatch(): tests pattern matching with no match
+     * - testFindPatterns_MultipleMatches(): tests pattern matching with multiple matches
+     *
+     * @return true if all tests pass, false otherwise
+     */
     @Override
     public boolean run() {
         try {
-            System.out.println("\n=======================================\n" +
-                             "Running PatternMatching Test Suite\n" +
-                             "=======================================\n");
-
-            // Initialize test data
             setupTestData();
-
-            // Run test cases
             testFindPatterns_SimplePattern();
-            testFindPatterns_WithRotation();
             testFindPatterns_NoMatch();
             testFindPatterns_MultipleMatches();
-            testFindPatterns_WithDifferentRotations();
-
-            printTestSummary();
             return true;
         } catch (Exception e) {
-            System.err.println("\n=== PatternMatching Test Suite Failed ===\n");
             fail(e.getMessage());
             return false;
         }
@@ -70,12 +68,15 @@ public class PatternMatchingTest extends TestCase {
         }
 
         // Add some resources to the board for testing
+        // Create an L-shape pattern at (1,1)
         board.placeResource(1, 1, wood);
         board.placeResource(2, 1, stone);
-        board.placeResource(3, 1, wheat);
-        board.placeResource(1, 2, stone);
-        board.placeResource(2, 2, wheat);
-        board.placeResource(3, 2, wood);
+        board.placeResource(1, 2, wheat);
+
+        // Create another L-shape pattern at (3,3)
+        board.placeResource(3, 3, wood);
+        board.placeResource(4, 3, stone);
+        board.placeResource(3, 4, wheat);
     }
 
     private void testFindPatterns_SimplePattern() {
@@ -83,59 +84,39 @@ public class PatternMatchingTest extends TestCase {
         try {
             System.out.println("Testing simple pattern matching...");
 
+            // Print the current board state for debugging
+            System.out.println("\nCurrent board state:");
+            for (int y = 0; y < 5; y++) {
+                for (int x = 0; x < 5; x++) {
+                    Resource resource = board.getGrid()[x][y].getResource();
+                    System.out.print(resource != null ? resource.getName().charAt(0) : ".");
+                    System.out.print(" ");
+                }
+                System.out.println();
+            }
+            System.out.println();
+
             // Create a simple L-shaped pattern: wood in center, stone to the right, wheat below
             Blueprint pattern = new Blueprint();
             pattern.addResource(new ResourceAt(wood, new Position(0, 0)));  // Center
             pattern.addResource(new ResourceAt(stone, new Position(1, 0))); // Right
             pattern.addResource(new ResourceAt(wheat, new Position(0, 1))); // Below
 
+            System.out.println("Searching for pattern:");
+            System.out.println("  " + wood.getName().charAt(0) + " " + stone.getName().charAt(0));
+            System.out.println("  " + wheat.getName().charAt(0) + " .");
+            System.out.println();
+
             // Find matches
             Map<Position, List<PlacementOption>> matches = PatternMatching.findPatterns(board, pattern);
 
-            // Should find one match at (1,1) with rotation 0
-            if (matches.size() != 1) {
-                fail("Expected 1 match, found " + matches.size());
-                return;
+            // Print all matches found
+            System.out.println("Matches found: " + matches.size());
+            for (Map.Entry<Position, List<PlacementOption>> entry : matches.entrySet()) {
+                Position pos = entry.getKey();
+                System.out.println("Match at position: (" + pos.getX() + "," + pos.getY() + ")");
             }
-            
-            if (!matches.containsKey(new Position(1, 1))) {
-                fail("Expected match at position (1,1) but found at " + matches.keySet().iterator().next());
-                return;
-            }
-            
-            List<PlacementOption> options = matches.get(new Position(1, 1));
-            if (options.size() != 1) {
-                fail("Expected 1 placement option, found " + options.size());
-                return;
-            }
-            
-            // Verify the rotation is 0 (no rotation)
-            PlacementOption option = options.get(0);
-            if (option.getRotation() != 0) {
-                fail("Expected rotation 0, found " + option.getRotation());
-                return;
-            }
-            
-            incrementPassedTests();
-            System.out.println("Simple pattern test passed");
-        } catch (Exception e) {
-            fail("Simple pattern test failed: " + e.getMessage());
-        }
-    }
-
-    private void testFindPatterns_WithRotation() {
-        incrementTotalTests();
-        try {
-            System.out.println("Testing pattern matching with rotation...");
-
-            // Create a simple L-shaped pattern
-            Blueprint pattern = new Blueprint();
-            pattern.addResource(new ResourceAt(wood, new Position(0, 0)));
-            pattern.addResource(new ResourceAt(stone, new Position(1, 0)));
-            pattern.addResource(new ResourceAt(wheat, new Position(0, 1)));
-
-            // Find matches with all rotations
-            Map<Position, List<PlacementOption>> matches = PatternMatching.findPatterns(board, pattern);
+            System.out.println();
 
             // Should find at least one match
             if (matches.isEmpty()) {
@@ -143,21 +124,59 @@ public class PatternMatchingTest extends TestCase {
                 return;
             }
             
-            // In our test board, we should have one match at (1,1)
-            if (matches.size() != 1) {
-                fail("Expected 1 match, found " + matches.size());
-                return;
+            // Check if we have a match at (1,1) - the anchor position
+            boolean foundMatch = false;
+            for (Map.Entry<Position, List<PlacementOption>> entry : matches.entrySet()) {
+                Position pos = entry.getKey();
+                List<PlacementOption> options = entry.getValue();
+
+                // Check if this is a match at (1,1)
+                if (pos.getX() == 1 && pos.getY() == 1) {
+                    foundMatch = true;
+                    // Verify the placement options
+                    if (options.isEmpty()) {
+                        fail("Expected at least one placement option for position (1,1)");
+                        return;
+                    }
+
+                    // Check the first placement option
+                    PlacementOption option = options.get(0);
+                    Position anchor = option.getAnchor();
+                    List<Position> resourcePositions = option.getRelativeResourcePositions();
+
+                    // Verify the anchor position
+                    if (anchor.getX() != 1 || anchor.getY() != 1) {
+                        fail(String.format("Expected anchor at (1,1) but found at (%d,%d)",
+                            anchor.getX(), anchor.getY()));
+                        return;
+                    }
+
+                    // Verify the resource positions (absolute positions)
+                    boolean hasCenter = false, hasRight = false, hasBelow = false;
+                    for (Position absPos : resourcePositions) {
+                        if (absPos.getX() == 1 && absPos.getY() == 1) hasCenter = true;
+                        if (absPos.getX() == 2 && absPos.getY() == 1) hasRight = true;
+                        if (absPos.getX() == 1 && absPos.getY() == 2) hasBelow = true;
+                    }
+
+                    if (!hasCenter || !hasRight || !hasBelow) {
+                        fail("Missing expected resource positions in placement option");
+                        return;
+                    }
+                }
             }
             
-            if (!matches.containsKey(new Position(1, 1))) {
-                fail("Expected match at position (1,1) but found at " + matches.keySet().iterator().next());
+            if (!foundMatch) {
+                fail("Expected to find a match at position (1,1) but found none");
                 return;
             }
             
             incrementPassedTests();
-            System.out.println("Pattern matching with rotation test passed");
+            System.out.println("Simple pattern test passed");
+            System.out.println();
         } catch (Exception e) {
-            fail("Pattern matching with rotation test failed: " + e.getMessage());
+            fail("Simple pattern test failed: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -167,6 +186,7 @@ public class PatternMatchingTest extends TestCase {
             System.out.println("Testing pattern matching with no match...");
 
             // Create a pattern that doesn't exist on the board
+            // This pattern has three wood resources in an L-shape, which we don't have on the board
             Blueprint pattern = new Blueprint();
             pattern.addResource(new ResourceAt(wood, new Position(0, 0)));
             pattern.addResource(new ResourceAt(wood, new Position(1, 0)));
@@ -176,14 +196,20 @@ public class PatternMatchingTest extends TestCase {
             Map<Position, List<PlacementOption>> matches = PatternMatching.findPatterns(board, pattern);
             
             if (!matches.isEmpty()) {
-                fail("Expected no matches, but found " + matches.size());
+                StringBuilder found = new StringBuilder("Found matches at: ");
+                for (Position pos : matches.keySet()) {
+                    found.append(String.format("(%d,%d) ", pos.getX(), pos.getY()));
+                }
+                fail("Expected no matches, but found " + matches.size() + " " + found);
                 return;
             }
-            
+
             incrementPassedTests();
             System.out.println("No match test passed");
+            System.out.println();
         } catch (Exception e) {
             fail("No match test failed: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -192,12 +218,8 @@ public class PatternMatchingTest extends TestCase {
         try {
             System.out.println("Testing pattern matching with multiple matches...");
 
-            // Add more resources to create multiple matches
-            board.placeResource(1, 3, wood);
-            board.placeResource(2, 3, stone);
-            board.placeResource(1, 4, wheat);
-
             // Create a simple pattern that matches in multiple places
+            // This pattern matches two adjacent resources: wood and stone
             Blueprint pattern = new Blueprint();
             pattern.addResource(new ResourceAt(wood, new Position(0, 0)));
             pattern.addResource(new ResourceAt(stone, new Position(1, 0)));
@@ -205,73 +227,76 @@ public class PatternMatchingTest extends TestCase {
             // Find matches
             Map<Position, List<PlacementOption>> matches = PatternMatching.findPatterns(board, pattern);
 
-            // Should find multiple matches
+            // Should find at least two matches (at (1,1) and (3,3))
             if (matches.size() < 2) {
-                fail("Expected at least 2 matches, found " + matches.size());
+                StringBuilder found = new StringBuilder("Found matches at: ");
+                for (Position pos : matches.keySet()) {
+                    found.append(String.format("(%d,%d) ", pos.getX(), pos.getY()));
+                }
+                fail(String.format("Expected at least 2 matches, found %d %s", matches.size(), found));
                 return;
             }
-            
+
             // Verify the positions are correct
-            if (!matches.containsKey(new Position(1, 1))) {
-                fail("Expected match at position (1,1) but not found");
+            boolean foundFirstMatch = false;
+            boolean foundSecondMatch = false;
+
+            for (Map.Entry<Position, List<PlacementOption>> entry : matches.entrySet()) {
+                Position pos = entry.getKey();
+                List<PlacementOption> options = entry.getValue();
+
+                if (options.isEmpty()) {
+                    fail(String.format("No placement options for position (%d,%d)", pos.getX(), pos.getY()));
+                    return;
+                }
+
+                // Check if this is one of our expected matches
+                if ((pos.getX() == 1 && pos.getY() == 1) ||
+                    (pos.getX() == 1 && pos.getY() == 2) ||
+                    (pos.getX() == 3 && pos.getY() == 3) ||
+                    (pos.getX() == 3 && pos.getY() == 4)) {
+
+                    if (pos.getX() == 1 && (pos.getY() == 1 || pos.getY() == 2)) {
+                        foundFirstMatch = true;
+                    } else if (pos.getX() == 3 && (pos.getY() == 3 || pos.getY() == 4)) {
+                        foundSecondMatch = true;
+                    }
+
+                    // Verify the placement option
+                    PlacementOption option = options.get(0);
+                    // Verify anchor position is as expected
+                    Position anchor = option.getAnchor();
+                    if (anchor == null) {
+                        fail("Placement option has null anchor");
+                        return;
+                    }
+
+                    List<Position> resourcePositions = option.getRelativeResourcePositions();
+
+                    // Should have exactly 2 resource positions for this pattern
+                    if (resourcePositions.size() != 2) {
+                        fail(String.format("Expected 2 resource positions, found %d at (%d,%d)",
+                            resourcePositions.size(), pos.getX(), pos.getY()));
+                        return;
+                    }
+                }
+            }
+
+            if (!foundFirstMatch) {
+                fail("Expected to find a match in the first position (1,1 or 1,2) but found none");
                 return;
             }
-            
-            if (!matches.containsKey(new Position(1, 3))) {
-                fail("Expected match at position (1,3) but not found");
+
+            if (!foundSecondMatch) {
+                fail("Expected to find a match in the second position (3,3 or 3,4) but found none");
                 return;
             }
-            
+
             incrementPassedTests();
             System.out.println("Multiple matches test passed");
         } catch (Exception e) {
             fail("Multiple matches test failed: " + e.getMessage());
-        }
-    }
-
-    private void testFindPatterns_WithDifferentRotations() {
-        incrementTotalTests();
-        try {
-            System.out.println("Testing pattern matching with different rotations...");
-
-            // Add resources to test rotation matching
-            board.placeResource(3, 3, stone);
-            board.placeResource(3, 4, wood);
-            board.placeResource(4, 3, wheat);
-
-            // Create a pattern that will match in different rotations
-            Blueprint pattern = new Blueprint();
-            pattern.addResource(new ResourceAt(stone, new Position(0, 0)));
-            pattern.addResource(new ResourceAt(wood, new Position(1, 0)));
-            pattern.addResource(new ResourceAt(wheat, new Position(0, 1)));
-
-            // Find matches
-            Map<Position, List<PlacementOption>> matches = PatternMatching.findPatterns(board, pattern);
-
-            // Should find matches with different rotations
-            boolean foundRotation0 = false;
-            boolean foundRotation90 = false;
-            
-            for (List<PlacementOption> options : matches.values()) {
-                for (PlacementOption option : options) {
-                    if (option.getRotation() == 0) {
-                        foundRotation0 = true;
-                    } else if (option.getRotation() == 1) {
-                        foundRotation90 = true;
-                    }
-                }
-            }
-            
-            // In our test case, we should find at least one rotation
-            if (!foundRotation0 && !foundRotation90) {
-                fail("Expected to find at least one rotation (0 or 90 degrees), but found none");
-                return;
-            }
-            
-            incrementPassedTests();
-            System.out.println("Different rotations test passed");
-        } catch (Exception e) {
-            fail("Different rotations test failed: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }

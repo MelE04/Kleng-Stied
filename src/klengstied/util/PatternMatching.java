@@ -92,11 +92,13 @@ public class PatternMatching {
                 if (matchesAtPosition) {
                     Position anchorPos = new Position(x + anchor.getX(), y + anchor.getY());
 
+                    // Calculate the absolute positions of the resources in the pattern
                     List<Position> resourcePositions = new ArrayList<>();
                     for (ResourceAt resourceAt : blueprint.getRequiredResources()) {
                         resourcePositions.add(new Position(anchorPos.getX() + resourceAt.getPosition().getX(), anchorPos.getY() + resourceAt.getPosition().getY()));
                     }
 
+                    // Add the placement option to the matches list for each resource position
                     for (Position resourcePos : resourcePositions) {
                         matches.putIfAbsent(resourcePos, new ArrayList<>());
                         matches.get(resourcePos).add(new PlacementOption(anchorPos, resourcePositions));
