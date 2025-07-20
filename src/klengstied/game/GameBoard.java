@@ -168,34 +168,34 @@ public class GameBoard {
         return x >= 0 && y >= 0 && x < width && y < height;
     }
     
-/**
- * Executes a full player move on this game board, consisting of two sequential phases:
- *
- * <p>
- * <strong>Phase 1:</strong> Places a single resource on the board at a position selected by the player.
- * The resource type is selected using the hammer and must be specified in the move.
- * </p>
- *
- * <p>
- * <strong>Phase 2 (optional):</strong> If provided, places a building on the board at the specified position,
- * consuming a set of matched resources. This phase is only executed if all required building data is present.
- * </p>
- *
- * <p>
- * The actual game logic and validation for placing resources and buildings is handled by
- * {@link #placeResource(int, int, Resource)} and {@link #placeBuilding(int, int, Building, List)} respectively.
- * </p>
- *
- * @param move the {@link Move} object representing the player's action, including:
- *             <ul>
- *               <li>Resource type selected by the hammer</li>
- *               <li>Position for placing the resource</li>
- *               <li>Optional: building type, position, and matched resources for placement</li>
- *             </ul>
- *
- * @throws IllegalArgumentException if required fields for either phase are missing or malformed.
- * @throws IllegalStateException if the move violates game rules or the board state is inconsistent.
- */
+    /**
+     * Executes a full player move on this game board, consisting of two sequential phases:
+     *
+     * <p>
+     * <strong>Phase 1:</strong> Places a single resource on the board at a position selected by the player.
+     * The resource type is selected using the hammer and must be specified in the move.
+     * </p>
+     *
+     * <p>
+     * <strong>Phase 2 (optional):</strong> If provided, places a building on the board at the specified position,
+     * consuming a set of matched resources. This phase is only executed if all required building data is present.
+     * </p>
+     *
+     * <p>
+     * The actual game logic and validation for placing resources and buildings is handled by
+     * {@link #placeResource(int, int, Resource)} and {@link #placeBuilding(int, int, Building, List)} respectively.
+     * </p>
+     *
+     * @param move the {@link Move} object representing the player's action, including:
+     *             <ul>
+     *               <li>Resource type selected by the hammer</li>
+     *               <li>Position for placing the resource</li>
+     *               <li>Optional: building type, position, and matched resources for placement</li>
+     *             </ul>
+     *
+     * @throws IllegalArgumentException if required fields for either phase are missing or malformed.
+     * @throws IllegalStateException if the move violates game rules or the board state is inconsistent.
+     */
     public void makeMove(Move move) {
 
         // ---------- Phase 1: Place resource ----------
@@ -245,21 +245,21 @@ public class GameBoard {
         return moves;
     }
 
-/**
- * Computes all valid placement options for a list of buildings on the current game board.
- *
- * <p>
- * For each building in the provided list, this method attempts to match the building's
- * blueprint pattern onto the game board using {@link PatternMatching#findPatterns}.
- * If valid anchor positions are found for a building, they are wrapped in {@link PlacementOption}
- * instances and associated with the building in the result map.
- * </p>
- *
- * @param buildings a list of {@link Building} objects to evaluate for possible placement.
- * @return a map where each key is a building from the input list, and the value is a list
- *         of {@link PlacementOption}s representing valid placement anchors for that building.
- *         Only buildings with at least one valid placement are included in the returned map.
- */
+    /**
+     * Computes all valid placement options for a list of buildings on the current game board.
+     *
+     * <p>
+     * For each building in the provided list, this method attempts to match the building's
+     * blueprint pattern onto the game board using {@link PatternMatching#findPatterns}.
+     * If valid anchor positions are found for a building, they are wrapped in {@link PlacementOption}
+     * instances and associated with the building in the result map.
+     * </p>
+     *
+     * @param buildings a list of {@link Building} objects to evaluate for possible placement.
+     * @return a map where each key is a building from the input list, and the value is a list
+     *         of {@link PlacementOption}s representing valid placement anchors for that building.
+     *         Only buildings with at least one valid placement are included in the returned map.
+     */
     public Map<Building, List<PlacementOption>> validMoves2(List<Building> buildings) {
         Map<Building, List<PlacementOption>> moves = new HashMap<>();
         
@@ -274,7 +274,7 @@ public class GameBoard {
                 moves.put(building, placements);
             }
         }
-	return moves;
+        return moves;
     }
 
 
@@ -295,22 +295,22 @@ public class GameBoard {
         }
     }
 	
-/**
- * Verifies whether a specific building placement is valid, and applies it if allowed.
- *
- * <p>
- * This method checks if the given {@link PlacementOption} for the specified {@link Building}
- * is among the valid placement options generated by {@link #validMoves2(List)} using the provided
- * list of candidate buildings. If the move is valid, the building is placed on the board using
- * {@link #placeBuilding(int, int, Building, List)}. If not, an exception is thrown.
- * </p>
- *
- * @param building the {@link Building} to be placed.
- * @param pos the {@link PlacementOption} specifying where the building is to be placed.
- * @param buildings the list of buildings to check against for valid placement options.
- *
- * @throws IllegalArgumentException if the placement option is not valid for the given building.
- */
+    /**
+     * Verifies whether a specific building placement is valid, and applies it if allowed.
+     *
+     * <p>
+     * This method checks if the given {@link PlacementOption} for the specified {@link Building}
+     * is among the valid placement options generated by {@link #validMoves2(List)} using the provided
+     * list of candidate buildings. If the move is valid, the building is placed on the board using
+     * {@link #placeBuilding(int, int, Building, List)}. If not, an exception is thrown.
+     * </p>
+     *
+     * @param building the {@link Building} to be placed.
+     * @param pos the {@link PlacementOption} specifying where the building is to be placed.
+     * @param buildings the list of buildings to check against for valid placement options.
+     *
+     * @throws IllegalArgumentException if the placement option is not valid for the given building.
+     */
     public void verifyMove2(Building building, PlacementOption pos, List<Building> buildings) {
         boolean isValid = validMoves2(buildings).values().stream()
             .anyMatch(list -> list.contains(pos));
@@ -327,21 +327,21 @@ public class GameBoard {
         }
     }
     
-/**
- * Retrieves the absolute positions of required resources for a given building placement.
- *
- * <p>
- * This method checks whether the specified {@link Building} can be placed with its anchor at the
- * given board {@link Position}. If a valid {@link PlacementOption} exists at that anchor, the method
- * calculates and returns the absolute positions of all required resources defined in the building's
- * {@link Blueprint}, relative to the anchor position.
- * </p>
- *
- * @param building the {@link Building} whose blueprint defines the required resource pattern.
- * @param pos the anchor {@link Position} on the board where the building is intended to be placed.
- * @return a list of {@link Position}s representing the absolute board coordinates of required resources,
- *         or {@code null} if the given position is not a valid anchor for the building.
- */
+    /**
+     * Retrieves the absolute positions of required resources for a given building placement.
+     *
+     * <p>
+     * This method checks whether the specified {@link Building} can be placed with its anchor at the
+     * given board {@link Position}. If a valid {@link PlacementOption} exists at that anchor, the method
+     * calculates and returns the absolute positions of all required resources defined in the building's
+     * {@link Blueprint}, relative to the anchor position.
+     * </p>
+     *
+     * @param building the {@link Building} whose blueprint defines the required resource pattern.
+     * @param pos the anchor {@link Position} on the board where the building is intended to be placed.
+     * @return a list of {@link Position}s representing the absolute board coordinates of required resources,
+     *         or {@code null} if the given position is not a valid anchor for the building.
+     */
     public List <Position> getPlacementOption(Building building, Position pos) {
         Blueprint blueprint = building.getBlueprint();
 
@@ -425,21 +425,21 @@ public class GameBoard {
 
         return score;
     }
-    
-/**
- * Returns a list of all non-null buildings located within a specific area
- * around the given (x, y) position, based on the provided {@link Area} type.
- *
- * The area defines the spatial region to consider relative to the position (x, y),
- * such as adjacent fields, entire row or column, the whole board, etc.
- *
- * Only valid and non-null buildings are included in the result.
- *
- * @param x the x-coordinate of the reference position on the board
- * @param y the y-coordinate of the reference position on the board
- * @param area the area type that determines which fields to include
- * @return a list of buildings found in the specified area; never null
- */
+
+    /**
+     * Returns a list of all non-null buildings located within a specific area
+     * around the given (x, y) position, based on the provided {@link Area} type.
+     *
+     * The area defines the spatial region to consider relative to the position (x, y),
+     * such as adjacent fields, entire row or column, the whole board, etc.
+     *
+     * Only valid and non-null buildings are included in the result.
+     *
+     * @param x the x-coordinate of the reference position on the board
+     * @param y the y-coordinate of the reference position on the board
+     * @param area the area type that determines which fields to include
+     * @return a list of buildings found in the specified area; never null
+     */
     public List<Building> getBuildingsInArea(int x, int y, Area area) {
         List<Building> buildings = new ArrayList<>();
 
@@ -503,16 +503,16 @@ public class GameBoard {
         return buildings;
     }
 
-/**
- * Adds the building at the specified board position (x, y) to the given list,
- * only if the position is within the board boundaries and contains a non-null building.
- *
- * This method prevents index out-of-bounds errors and avoids adding null entries.
- *
- * @param buildings the list to which the building should be added
- * @param x the x-coordinate of the field to check
- * @param y the y-coordinate of the field to check
- */
+    /**
+     * Adds the building at the specified board position (x, y) to the given list,
+     * only if the position is within the board boundaries and contains a non-null building.
+     *
+     * This method prevents index out-of-bounds errors and avoids adding null entries.
+     *
+     * @param buildings the list to which the building should be added
+     * @param x the x-coordinate of the field to check
+     * @param y the y-coordinate of the field to check
+     */
     private void addIfValidAndNotNull(List<Building> buildings, int x, int y) {
         if (x >= 0 && x < width && y >= 0 && y < height) {
             Building b = grid[x][y].getBuilding();
