@@ -1,5 +1,6 @@
 package klengstied.util;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -95,7 +96,7 @@ public class PatternMatching {
                     if (matches.containsKey(pos)) {
                         matches.get(pos).add(new PlacementOption(blueprint, pos, rotation));
                     } else {
-                        matches.put(pos, Arrays.asList(new PlacementOption(blueprint, pos, rotation)));
+                        matches.put(pos, new ArrayList<>(Arrays.asList(new PlacementOption(blueprint, pos, rotation))));
                     }
                 }
             }
