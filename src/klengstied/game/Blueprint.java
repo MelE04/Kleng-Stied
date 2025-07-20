@@ -170,7 +170,7 @@ public class Blueprint {
      */
     public void rotate(int times) {
         int newRotation = times % 4;
-        if ( newRotation % 4 == 0 ) {
+        if ( newRotation == 0 ) {
             return;
         }
 
