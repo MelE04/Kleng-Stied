@@ -25,6 +25,10 @@ public class Field {
      * @param resource The resource object
      */
     public void setResource(Resource resource) {
+        if ( resource != null && this.building != null ) {
+            throw new IllegalArgumentException("Field already has a building, it needs to be removed first");
+        }
+
         this.resource = resource;
     }
 
@@ -34,7 +38,10 @@ public class Field {
      * @param building The building object
      */
     public void setBuilding(Building building) {
-        this.resource = null;
+        if ( building != null && this.resource != null ) {
+            throw new IllegalArgumentException("Field already has a resource, it needs to be removed first");
+        }
+
         this.building = building;
     }
 
