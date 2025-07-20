@@ -1,8 +1,8 @@
 package test.klengstied;
 
 import kleinestaedte.preset.Logger;
-import kleinestaedte.preset.LogLevel;
 import test.klengstied.config.ConfigTest;
+import test.klengstied.util.PatternMatchingTest;
 
 public class MetaTestingSuite {
 
@@ -10,19 +10,27 @@ public class MetaTestingSuite {
      * The list of tests to run.
      */
     private static final TestCase[] tests = {
-        new ConfigTest()
+        new ConfigTest(),
+        new PatternMatchingTest()
     };
 
     /**
      * Runs all tests in the test suite.
      */
     public static void main(String[] args) {
-        Logger.setMaxLogLevel(LogLevel.INFO);
+        try {
+            // Redirect logger output to /dev/null (we don't want to see the logger output)
+            Logger.setPrintStreams(new java.io.PrintStream("/dev/null"),
+                               new java.io.PrintStream("/dev/null"),
+                               false);
+        } catch (java.io.FileNotFoundException e) {
+            // Fallback to system out/err if /dev/null is not available
+            Logger.setPrintStreams(System.out, System.err, false);
+        }
 
         for (TestCase test : tests) {
-            test.run();
-            if (!test.isPassed()) {
-                System.err.println("Test " + test.getName() + " failed with error: " + test.getErrorMessage());
+            if (!test.runTest()) {
+                break;
             }
         }
     }

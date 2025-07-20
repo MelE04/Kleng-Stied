@@ -44,7 +44,7 @@ public class ConfigTest extends TestCase {
      * This method is called by the TestCase framework when running the test.
      */
     @Override
-    public void run() {
+    public boolean run() {
         try {
             System.out.println("\n=======================================\n" +
                              "Running Config Test Suite\n" +
@@ -52,16 +52,11 @@ public class ConfigTest extends TestCase {
             testValidConfigurations();
             testErrorHandling();
             printTestSummary();
+            return true;
         } catch (Exception e) {
             System.err.println("\n=== Config Test Suite Failed ===\n");
             fail(e.getMessage());
-        }
-        if ( getPassedTests() == getTotalTests() ) {
-            pass();
-            System.out.println("\n=== All Config tests passed ===\n");
-        } else {
-            fail("Not all Config tests passed");
-            System.out.println("\n=== Not all Config tests passed ===\n");
+            return false;
         }
     }
 

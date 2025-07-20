@@ -63,7 +63,6 @@ public abstract class TestCase {
      */
     public TestCase(String name) {
         this.name = name;
-        this.passed = false;
         this.errorMessage = null;
         resetTestCounters();
     }
@@ -114,6 +113,17 @@ public abstract class TestCase {
     }
 
     /**
+     * Marks this test as failed with the provided error message.
+     * Should be called when the test encounters an error or fails validation.
+     *
+     * @param errorMessage The error message explaining why the test failed
+     */
+    protected void fail(String errorMessage) {
+        this.errorMessage = errorMessage;
+        this.passed = false;
+    }
+
+    /**
      * Prints a summary of all tests run.
      */
     protected void printTestSummary() {
@@ -124,31 +134,36 @@ public abstract class TestCase {
     }
 
     /**
+     * Runs the test case.
+     * This method should not be called directly by test cases.
+     * Instead, it is called by the TestCase framework.
+     *
+     * @return true if the test passed, false otherwise
+     */
+    public boolean runTest() {
+        boolean result = run();
+
+        if (result && getPassedTests() == getTotalTests()) {
+            this.passed = true;
+            System.out.println("\n=== " + getName() + " passed ===\n");
+        } else {
+            this.passed = false;
+            System.out.println("\n=== " + getName() + " failed ===\n");
+        }
+
+        return this.passed;
+    }
+
+    /**
      * Executes the test logic.
      * This method must be implemented by concrete test classes to perform their specific testing.
      * The implementation should call either {@link #pass()} if the test passes or
      * {@link #fail(String)} if the test fails.
+     *
+     * @return true if the test runs successfully, false otherwise (e.g. due to an exception).
+     *   This does not indicate whether the test passed or failed.
      */
-    public abstract void run();
-
-    /**
-     * Marks this test as passed.
-     * Should be called when the test completes successfully.
-     */
-    public void pass() {
-        this.passed = true;
-    }
-
-    /**
-     * Marks this test as failed with the provided error message.
-     * Should be called when the test encounters an error or fails validation.
-     * 
-     * @param errorMessage The error message explaining why the test failed
-     */
-    public void fail(String errorMessage) {
-        this.passed = false;
-        this.errorMessage = errorMessage;
-    }
+    public abstract boolean run();
 
     /**
      * Checks if this test has passed.
