@@ -8,7 +8,7 @@ import java.util.Map;
 import kleinestaedte.preset.ImmutableList;
 import kleinestaedte.preset.Move;
 import kleinestaedte.preset.Position;
-
+import kleinestaedte.preset.Logger;
 import kleinestaedte.preset.effects.*;
 import klengstied.util.PatternMatching;
 

@@ -158,46 +158,18 @@ public class Blueprint {
 
     /**
      * Rotates the blueprint by 90 degrees clockwise.
+     *
+     * The information on the rotation is directly stored in the blueprint.
      */
     public void rotate() {
-        rotate(1);
-    }
-
-    /**
-     * Rotates the blueprint by 90 degrees clockwise times times.
-     *
-     * @param times the number of times to rotate
-     */
-    public void rotate(int times) {
-        int newRotation = times % 4;
-        if ( newRotation == 0 ) {
-            return;
-        }
-
         List<ResourceAt> newResources = new ArrayList<>();
 
         for (ResourceAt resourceAt : requiredResources) {
             Position pos = resourceAt.getPosition();
-            int x = pos.getX();
-            int y = pos.getY();
-
-            Position newPos;
-            switch (newRotation) {
-                case 1:
-                    newPos = new Position(y, -x);
-                    break;
-                case 2:
-                    newPos = new Position(-x, -y);
-                    break;
-                case 3:
-                    newPos = new Position(-y, x);
-                    break;
-                default:
-                    throw new IllegalArgumentException("Invalid rotation");
-            }
-
+            Position newPos = new Position(-pos.getY(), pos.getX());
             newResources.add(new ResourceAt(resourceAt.getResource(), newPos));
         }
+
         requiredResources = newResources;
     }
 
@@ -213,13 +185,11 @@ public class Blueprint {
         Position anchor = null;
         for (ResourceAt resourceAt : requiredResources) {
             Position pos = resourceAt.getPosition();
-            int x = pos.getX();
-            int y = pos.getY();
-            int newX = x - min.getX();
-            int newY = y - min.getY();
+            int newX = pos.getX() - min.getX();
+            int newY = pos.getY() - min.getY();
             fields[newX][newY] = new Field();
             fields[newX][newY].setResource(resourceAt.getResource());
-            if ( x == 0 && y == 0 ) {
+            if ( pos.getX() == 0 && pos.getY() == 0 ) {
                 anchor = new Position(newX, newY);
             }
         }
