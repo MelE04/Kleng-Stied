@@ -201,7 +201,7 @@ public class GameBoard {
         // ---------- Phase 1: Place resource ----------
         Position resPos = move.getPhaseOneResourcePlacementPosition();
 
-        if (resPos == null) {
+        if (resPos == null || hammerResource == null) {
             throw new IllegalArgumentException("Phase 1 data is missing in the move.");
         }
         placeResource(resPos.getX(), resPos.getY(), hammerResource);
