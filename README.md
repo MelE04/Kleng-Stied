@@ -1,3 +1,7 @@
+<!--
+  @author Melina Eckert
+-->
+
 # KlengStied - Game Project
 
 ## Project Overview
@@ -35,6 +39,60 @@ java -jar export/klengstied.jar -c <config-file> -d 100 -g -pt RANDOM_AI RANDOM_
 
 * Replace `<config-file>` with the path to your game configuration file (e.g., `resources/gameconfigs/instant.xml`).
 * The flags specify delay, GUI mode, player types, colors, and names respectively.
+
+---
+
+Here’s a polished and well-formatted English version of your `README.md` section in typical GitHub style:
+
+---
+
+## How to Play
+
+To start the game, use the following command in your terminal:
+
+```bash
+java -jar export/klengstied.jar -c resources/gameconfigs/example.xml -d 100 -g -pt HUMAN RANDOM_AI RANDOM_AI RANDOM_AI -pc RED BLUE GREEN YELLOW -pn Rot Blau Gruen Gelb
+```
+
+> **Note:** This example uses the `example.xml` configuration from the preset files.
+
+---
+
+### Placing a Resource (with the Hammer)
+
+<!-- TODO: Insert image showing the initial board with player 0 holding the hammer -->
+
+If you see the **hammer icon** next to your board, you're the active player for this round and can choose the resource.
+
+1. Click the **resource** card you want to use.
+2. Click a **field** on your board to place it.
+3. If done correctly, a **"Continue"** button will appear next to your board.
+4. Click this button to proceed to the next turn.
+
+<!-- TODO: Insert image showing the "Continue" button -->
+
+---
+
+### Placing a Resource (without the Hammer)
+
+If the hammer is displayed next to another player's board, that player chooses the resource for the round. In this case:
+
+1. Simply select a **field** on your own board to place the already-selected resource.
+2. Then click the **"Continue"** button to proceed.
+
+---
+
+### Placing a Building
+
+<!-- TODO: Insert image showing resources ready to form a building -->
+
+After placing a resource, you may also place a **building**, once per round.
+
+1. Select a **building** type from the options available.
+2. Choose one of the resource tiles on your board that will serve as the **anchor** for the building.
+3. The building will be placed on that tile once **"Continue"** has been pressed.
+
+<!-- TODO: Insert image showing the building placed -->
 
 ---
 
