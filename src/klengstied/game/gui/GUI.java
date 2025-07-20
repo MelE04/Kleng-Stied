@@ -1,17 +1,23 @@
 package klengstied.game.gui;
 
-import kleinestaedte.preset.*;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Toolkit;
+import java.util.List;
+
 import klengstied.game.Building;
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
+
 import klengstied.game.player.*;
+
+import kleinestaedte.preset.*;
+
 import sag.*;
-import sag.elements.shapes.GRect;
+
 import sag.elements.*;
-import java.awt.Dimension;
-import java.awt.Toolkit;
-import java.awt.Color;
-import java.util.List;
+
+import sag.elements.shapes.GRect;
 
 /**
  * @author Julia Eisele
@@ -211,7 +217,6 @@ public class GUI implements PlayerGUIAccess {
         }
         return new Move(selectedResPos);
     }
-
 
     public void hamPlayRes(String hamRes){
         for(int i = 0; i < resources.length; i++){

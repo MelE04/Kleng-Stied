@@ -1,12 +1,14 @@
 package klengstied.game.gui;
 
-import kleinestaedte.preset.*;
-import klengstied.game.Field;
-import klengstied.game.GameBoard;
-import sag.elements.GGroup;
-
 import java.awt.Dimension;
 import java.awt.Toolkit;
+
+import klengstied.game.Field;
+import klengstied.game.GameBoard;
+
+import kleinestaedte.preset.*;
+
+import sag.elements.GGroup;
 
 /**
  * @author Julia Eisele

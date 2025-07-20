@@ -1,17 +1,19 @@
 package klengstied.game.player;
 
-import kleinestaedte.preset.*;
-import klengstied.game.GameBoard;
-import klengstied.game.Resource;
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
 import klengstied.game.Building;
+import klengstied.game.GameBoard;
 import klengstied.game.PlacementOption;
+import klengstied.game.Resource;
+
 import klengstied.game.gui.GUI;
 
-import java.io.Reader;
-import java.util.Random;
-import java.util.ArrayList;
-import java.util.Map;
-import java.util.List;
+import kleinestaedte.preset.*;
 
 /**
  * @author Julia Eisele

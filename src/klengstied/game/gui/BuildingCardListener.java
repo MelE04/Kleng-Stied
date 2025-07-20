@@ -1,11 +1,12 @@
 package klengstied.game.gui;
 
-import sag.events.MouseEventListener;
-import sag.elements.GElement;
-import sag.events.*;
-
 import java.awt.Dimension;
 import java.awt.Toolkit;
+
+import sag.elements.GElement;
+
+import sag.events.*;
+import sag.events.MouseEventListener;
 
 /**
  * @author Julia Eisele

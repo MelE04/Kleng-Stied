@@ -1,14 +1,16 @@
 package test.klengstied.config;
 
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
-import java.io.IOException;
-import java.io.BufferedWriter;
 import java.io.FileWriter;
+import java.io.IOException;
 
 import klengstied.config.Config;
-import klengstied.game.Resource;
+
 import klengstied.game.Building;
+import klengstied.game.Resource;
+
 import test.klengstied.TestCase;
 
 /**

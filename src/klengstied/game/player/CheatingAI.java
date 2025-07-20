@@ -1,10 +1,12 @@
 package klengstied.game.player;
 
-import kleinestaedte.preset.*;
+import java.io.Reader;
+
 import klengstied.game.GameBoard;
+
 import klengstied.game.gui.GUI;
 
-import java.io.Reader;
+import kleinestaedte.preset.*;
 
 /**
  * @author Julia Eisele

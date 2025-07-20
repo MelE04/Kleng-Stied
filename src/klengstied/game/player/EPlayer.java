@@ -1,12 +1,15 @@
 package klengstied.game.player;
 
-import kleinestaedte.preset.*;
-import klengstied.game.GameBoard;
-import klengstied.game.Resource;
-import klengstied.game.gui.GUI;
+import java.io.Reader;
+
 import klengstied.config.Config;
 
-import java.io.Reader;
+import klengstied.game.GameBoard;
+import klengstied.game.Resource;
+
+import klengstied.game.gui.GUI;
+
+import kleinestaedte.preset.*;
 
 /**
  * @author Julia Eisele
@@ -22,7 +25,6 @@ public abstract class EPlayer implements Player {
     public EPlayer[] players;
     protected int getHammerPlayer = 0;
     protected int getCurrentPlayer = 0;
-
 
     /**
      * constructor
