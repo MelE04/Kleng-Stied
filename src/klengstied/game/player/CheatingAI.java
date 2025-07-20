@@ -1,5 +1,6 @@
 package klengstied.game.player;
 
+import java.awt.Color;
 import java.io.Reader;
 
 import klengstied.game.GameBoard;
@@ -19,12 +20,13 @@ public class CheatingAI extends RandomAI {
      * @param gameConfigurationXML the game config
      * @param numplayers number of players
      * @param playerid ID of this player
+     * @param name player name
+     * @param color player color
      * @param allBoards start setup of each board sorted by playerIDs
-     * @param name Playername
      * @param gui the gui
      */
-    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, GameBoard[] allBoards, String name, GUI gui) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, allBoards, name, gui);
+    public CheatingAI(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui) throws Exception{
+        super(gameConfigurationXML, numplayers, playerid, name, color, allBoards, gui);
     }
 
     /**

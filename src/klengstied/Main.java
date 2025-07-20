@@ -111,8 +111,9 @@ public class Main {
 							new FileReader(settings.gameConfigurationFile),
 							playerCount,
 							i,
-							boards,
 							settings.playerNames.get(i),
+							settings.playerColors.get(i),
+							boards,
 							gui
 						);
 					} catch (Exception e) {
@@ -126,8 +127,9 @@ public class Main {
 							new FileReader(settings.gameConfigurationFile),
 							playerCount,
 							i,
-							boards,
 							settings.playerNames.get(i),
+							settings.playerColors.get(i),
+							boards,
 							gui
 						);
 					} catch (Exception e) {
@@ -141,8 +143,9 @@ public class Main {
 							new FileReader(settings.gameConfigurationFile),
 							playerCount,
 							i,
-							boards,
 							settings.playerNames.get(i),
+							settings.playerColors.get(i),
+							boards,
 							gui
 						);
 					} catch (Exception e) {
