@@ -6,7 +6,9 @@ import klengstied.game.GameBoard;
 
 import klengstied.game.gui.GUI;
 
-import kleinestaedte.preset.*;
+import kleinestaedte.preset.Logger;
+import kleinestaedte.preset.Move;
+import kleinestaedte.preset.Position;
 
 /**
  * @author Julia Eisele

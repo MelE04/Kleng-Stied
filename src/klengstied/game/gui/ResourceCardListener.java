@@ -2,8 +2,10 @@ package klengstied.game.gui;
 
 import sag.elements.GElement;
 
-import sag.events.*;
+import sag.events.MouseButtonEvent;
 import sag.events.MouseEventListener;
+import sag.events.MouseMotionEvent;
+import sag.events.MouseWheelEvent;
 
 /**
  * @author Julia Eisele

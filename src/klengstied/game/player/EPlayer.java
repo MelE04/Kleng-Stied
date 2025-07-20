@@ -9,7 +9,9 @@ import klengstied.game.Resource;
 
 import klengstied.game.gui.GUI;
 
-import kleinestaedte.preset.*;
+import kleinestaedte.preset.ImmutableList;
+import kleinestaedte.preset.Move;
+import kleinestaedte.preset.Player;
 
 /**
  * @author Julia Eisele

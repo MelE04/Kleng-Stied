@@ -6,7 +6,7 @@ import java.awt.Toolkit;
 import klengstied.game.Field;
 import klengstied.game.GameBoard;
 
-import kleinestaedte.preset.*;
+import kleinestaedte.preset.Position;
 
 import sag.elements.GGroup;
 

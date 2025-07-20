@@ -13,9 +13,13 @@ import klengstied.game.player.*;
 
 import kleinestaedte.preset.*;
 
-import sag.*;
+import sag.EmojiNotFoundException;
+import sag.SAGFrame;
+import sag.SAGPanel;
 
-import sag.elements.*;
+import sag.elements.GEmoji;
+import sag.elements.GGroup;
+import sag.elements.GText;
 
 import sag.elements.shapes.GRect;
 
