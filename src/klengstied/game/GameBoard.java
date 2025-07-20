@@ -1,7 +1,6 @@
 package klengstied.game;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -201,14 +200,7 @@ public class GameBoard {
 
         // ---------- Phase 1: Place resource ----------
         Position resPos = move.getPhaseOneResourcePlacementPosition();
-        Resource hammerRes = this.hammerResource;
-        
-        // Workaround, welches random Resource wählt
-        if (hammerResource == null) {
-            hammerResource = Resource.getResources().values().iterator().next();
-        }
-        String name = hammerResource.getName();
-        
+
         if (resPos == null) {
             throw new IllegalArgumentException("Phase 1 data is missing in the move.");
         }
