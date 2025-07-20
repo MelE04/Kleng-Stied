@@ -46,6 +46,7 @@ public class PatternMatching {
                 }
             });
 
+            clonedBlueprint = (Blueprint) clonedBlueprint.clone();
             clonedBlueprint.rotate();
         }
 
@@ -94,9 +95,9 @@ public class PatternMatching {
                 if (matchesAtPosition) {
                     Position pos = new Position(x + anchor.getX(), y + anchor.getY());
                     if (matches.containsKey(pos)) {
-                        matches.get(pos).add(new PlacementOption(blueprint, pos, rotation));
+                        matches.get(pos).add(new PlacementOption(blueprint, pos));
                     } else {
-                        matches.put(pos, new ArrayList<>(Arrays.asList(new PlacementOption(blueprint, pos, rotation))));
+                        matches.put(pos, new ArrayList<>(Arrays.asList(new PlacementOption(blueprint, pos))));
                     }
                 }
             }
