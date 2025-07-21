@@ -178,6 +178,7 @@ public class Main {
 		}
 
 		Set<Integer> finishedPlayers = new HashSet<>();
+		Set<Integer> playersCaughtCheating = new HashSet<>();
 		int currentPlayerWithHammer = 0;
 		int currentPlayer = 0;
 
@@ -250,7 +251,9 @@ public class Main {
 							Logger.debug("Updating player " + j + " with move: " + move);
 						} catch (Exception e) {
 							Logger.info("Player " + j + " caught player " + currentPlayer + " making an invalid move");
-							return;
+							playersCaughtCheating.add(currentPlayer);
+							finishedPlayers.add(currentPlayer);
+							break;
 						}
 					}
 				}
@@ -309,7 +312,7 @@ public class Main {
 		int winner = scoresImmutable.indexOf(maxScore);
 
 		if ( gui != null ) {
-			gui.gameEnded(winner, maxScore);
+			gui.gameEnded(winner, maxScore, playersCaughtCheating);
 		}
 
 		Logger.info("Player " + winner + " wins with " + maxScore + " points");
