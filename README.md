@@ -42,10 +42,6 @@ java -jar export/klengstied.jar -c <config-file> -d 100 -g -pt RANDOM_AI RANDOM_
 
 ---
 
-Here’s a polished and well-formatted English version of your `README.md` section in typical GitHub style:
-
----
-
 ## How to Play
 
 To start the game, use the following command in your terminal:
@@ -90,7 +86,7 @@ After placing a resource, you may also place a **building**, once per round.
 
 1. Select a **building** type from the options available.
 2. Choose one of the resource tiles on your board that will serve as the **anchor** for the building.
-3. The building will be placed **automatically** on your the anchor tile.
+3. The building will be placed **automatically** on the anchor tile.
 
 ![Finished building](images/built.png)
 
