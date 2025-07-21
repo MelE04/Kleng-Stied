@@ -260,8 +260,12 @@ public class Main {
 
 				// Update the GUI to reflect the move
 				if ( gui != null ) {
-					gui.updateGameBoard(currentPlayer, move);
-					Logger.debug("Updating GUI for player " + currentPlayer + " with move: " + move);
+					try {
+						gui.updateGameBoard(currentPlayer, move);
+						Logger.debug("Updating GUI for player " + currentPlayer + " with move: " + move);
+					} catch (Exception e) {
+						// ignore
+					}
 				}
 
 				// Add a small delay for AI players to make the game more watchable
@@ -329,7 +333,16 @@ public class Main {
 		if ( winners.size() == 1 ) {
 			Logger.info("Player " + winners.iterator().next() + " wins with " + maxScore + " points");
 		} else {
-			Logger.info("Players " + winners + " win with " + maxScore + " points");
+			String winnerNames = "";
+			for (int winner : winners) {
+				winnerNames += winner + ", ";
+			}
+			winnerNames = winnerNames.substring(0, winnerNames.length() - 2);
+			int lastComma = winnerNames.lastIndexOf(", ");
+			if (lastComma != -1) {
+				winnerNames = winnerNames.substring(0, lastComma) + " and " + winnerNames.substring(lastComma + 2);
+			}
+			Logger.info("Players " + winnerNames + " win with " + maxScore + " points");
 		}
 	}
 }
