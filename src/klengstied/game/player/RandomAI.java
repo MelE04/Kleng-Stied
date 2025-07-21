@@ -55,9 +55,6 @@ public class RandomAI extends EPlayer {
      * @return random legal move
      */
     public Move request() throws Exception{
-        if(requested) throw new Exception("requested called too often");
-        if(getCurrentPlayer!=playerid) throw new Exception("requested called illegally");
-        requested = true;
         //Resource
         List<Position> emptyFields = allBoards[playerid].validMoves1();
         if(emptyFields.isEmpty()) return null;

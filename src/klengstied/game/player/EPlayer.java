@@ -82,7 +82,7 @@ public abstract class EPlayer implements Player {
         this.getCurrentPlayer = idCurPlayer;
         this.updated = false;
         this.requested = false;
-    }
+       }
 
     /**
      * returns name throws Exception if no name
@@ -132,9 +132,9 @@ public abstract class EPlayer implements Player {
     public void update(Move opponentMove) throws Exception {
         if(getCurrentPlayer==playerid) throw new Exception("update was called illegally");
         if(updated == true) throw new Exception("update was called too often");
-        //checkt ob Move legal
+        //checkt, ob Move legal
         List<Building> buildingsList = new ArrayList<>(this.config.getBuildings().values());
-        if(!allBoards[getCurrentPlayer].checkMoveValid(opponentMove, buildingsList)) throw new Exception("Move is not valid");
+        if(!allBoards[getCurrentPlayer].checkMoveValid(opponentMove, buildingsList, getHammerPlayer, getCurrentPlayer)) throw new Exception("Move is not valid");
         //speichert Move auf Board zum Tracken der Züge des Spielers
         updateHammerResourceOnAllBoards(opponentMove.getHammerSelectedResource());
         allBoards[getCurrentPlayer].makeMove(opponentMove);

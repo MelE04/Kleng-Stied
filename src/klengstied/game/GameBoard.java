@@ -243,7 +243,8 @@ public class GameBoard {
      * @return ob der Zug legal ist
      */
     //author: Julia
-    public boolean checkMoveValid(Move move, List<Building> buildings){
+    public boolean checkMoveValid(Move move, List<Building> buildings, int hamPlay, int curPlay){
+        if(hamPlay != curPlay && move.getHammerSelectedResource() != null) return false;    //Spieler hat Hammerressource gesetzt obwohl er keinen Hammer hat
         Position resPos = move.getPhaseOneResourcePlacementPosition();
         if(!grid[resPos.getX()][resPos.getY()].isEmpty()) return false; //Feld nicht leer für Ressource
         if(move.getPhaseTwoBuilding()== null && move.getPhaseTwoBuildingPosition()== null) return true;     //Ressource richtig, kein Gebäude
@@ -251,13 +252,10 @@ public class GameBoard {
         if(grid[buiPos.getX()][buiPos.getY()].getResource()==null) return false; //Feld leer für Gebäudebau
         boolean inList = false;
         for(Building x : validMoves2(buildings).keySet()){
-            System.out.println(x.getName() + " " + move.getPhaseTwoBuilding());
             if(x.getName().equals(move.getPhaseTwoBuilding())) inList = true;
         }
-        System.out.println(inList);
         if(!inList)return false;   //Gebäude kann nirgends platziert werden
         Building b = Building.of(move.getPhaseTwoBuilding());
-        System.out.println(b.getName()); 
         List<Building> temp = new ArrayList<>();
         temp.add(b);
         List<PlacementOption> options = validMoves2(temp).get(b);

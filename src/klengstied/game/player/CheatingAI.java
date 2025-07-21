@@ -39,7 +39,7 @@ public class CheatingAI extends RandomAI {
      * @return the move made
      */
     public Move request() throws Exception{
-        if(requested) throw new Exception("requested called too often");
+        if(requested) throw new Exception("requested called too often cheatingAI");
         if(getCurrentPlayer!=playerid) throw new Exception("requested called illegally");
         requested = true;
         if(allBoards[playerid].validMoves1().isEmpty()) return null;
@@ -55,12 +55,21 @@ public class CheatingAI extends RandomAI {
             gui.hamPlayRes(res.get(randomRes).getName());
             super.hammerRes = res.get(randomRes);
         }
+        //manchmal auch ohne Hammer
+        boolean cheatedHammer = false;
+        r = rand.nextInt(5);
+        if(r<4) {
+            cheatedHammer = true;
+            int randomRes = rand.nextInt(res.size());
+            gui.hamPlayRes(res.get(randomRes).getName());
+            super.hammerRes = res.get(randomRes);
+        }
         //zufällige Position wird gewählt. Kann legal sein oder illegal
         int rx = rand.nextInt(allBoards[playerid].getGrid().length);
         int ry = rand.nextInt(allBoards[playerid].getGrid()[0].length);
         Position p = new Position(rx,ry);
         Move moveMade;
-        if(hamPlay){
+        if(hamPlay || cheatedHammer){
             moveMade = new Move(super.hammerRes.getName(), p);
         } else {
             moveMade = new Move(p);
