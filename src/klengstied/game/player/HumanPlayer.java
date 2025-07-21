@@ -33,15 +33,15 @@ public class HumanPlayer extends EPlayer {
     }
 
     /**
-     * requests the player to make a move
+     * requests the player to make a move, throws Exception if call invalid
      * @return the move made
      */
     public Move request() throws Exception{
         if(requested) throw new Exception("requested called too often");
         if(getCurrentPlayer!=playerid) throw new Exception("requested called illegally");
-        requested = true;
-        if(allBoards[playerid].validMoves1().isEmpty()) return null;
-        Move moveMade = gui.requestMoveFromCurrentHumanPlayer();
+        requested = true; //damit invalide bei Mehrfachaufruf
+        if(allBoards[playerid].validMoves1().isEmpty()) return null; //falls Spielbrett voll gibt null zurück
+        Move moveMade = gui.requestMoveFromCurrentHumanPlayer(); //ruft GUI für Zug auf
         updateHammerResourceOnAllBoards(moveMade.getHammerSelectedResource());
         allBoards[playerid].makeMove(moveMade);
         if(getCurrentPlayer == getHammerPlayer) gui.hamPlayRes(moveMade.getHammerSelectedResource());

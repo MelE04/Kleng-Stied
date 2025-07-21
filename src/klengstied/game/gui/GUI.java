@@ -83,6 +83,7 @@ public class GUI implements PlayerGUIAccess {
     public void setPlayers(EPlayer[] players){
         this.players = players;
 
+        //displays players names and scores 
         for(int i = 0; i< players.length; i++){
             String playername = "";
             int playerscore = -1;
@@ -109,6 +110,7 @@ public class GUI implements PlayerGUIAccess {
             group.addChild(playerinfo[i]);
             group.addChild(playerscores[i]);
         }
+        //sets positions
         switch(players.length) {
             case 1:
                 playerinfo[0].setPosition((float)(0.08*screen.width),(float)(screen.height*0.5-screen.height*0.28));
@@ -215,6 +217,7 @@ public class GUI implements PlayerGUIAccess {
      * @param boardNr the number of the board the field was clicked on
      */
     public synchronized void FieldClicked(Position pos, int boardNr){
+        //falls Spieler am Zug ist, Hammer hat, eine Ressource ausgewählt hat und dann ein leeres Feld klickt: next button und Position/Ressource werden gespeichert
         if(getHammerPlayer == getCurrentPlayer && pickedRes!=null && boardNr == getCurrentPlayer && boards[boardNr].getGrid()[pos.getX()][pos.getY()].isEmpty()){               
             selectedRes = pickedRes;
             selectedResPos = pos;
@@ -234,6 +237,7 @@ public class GUI implements PlayerGUIAccess {
                     next.setMouseEventListener(new NextListener(this));
                 }
             }
+        //analog wenn Spieler nicht Hammer hat und leeres Feld klickt
         } else if(getCurrentPlayer != getHammerPlayer && boardNr == getCurrentPlayer && boards[boardNr].getGrid()[pos.getX()][pos.getY()].isEmpty()){
             selectedResPos = pos;
             player = boardNr;
@@ -253,6 +257,7 @@ public class GUI implements PlayerGUIAccess {
                 }
             }
         }
+        //falls Spieler nicht Hammer hat, Ressource schon gesetzt ist, Gebäude ausgewählt hat: werte werden entsprechend gespeichert, sync benachrichtigt
         if(getCurrentPlayer != getHammerPlayer && selectedResPos != null && pickedBui!=null && boardNr == getCurrentPlayer){
             player = boardNr;
             selectedBui = pickedBui;
@@ -260,6 +265,7 @@ public class GUI implements PlayerGUIAccess {
             synchronized(sync){
                 sync.notify();
             }
+        //analog aber mit Hammer und Ressource schon ausgewählt
         } else if(getCurrentPlayer == getHammerPlayer && selectedRes != null && selectedResPos != null && pickedBui!=null && boardNr == getCurrentPlayer){
             player = boardNr;
             selectedBui = pickedBui;
@@ -275,6 +281,7 @@ public class GUI implements PlayerGUIAccess {
      * @return Move the player made
      */
     public Move requestMoveFromCurrentHumanPlayer() {
+        //wartet bis Spielzug gemacht
         synchronized(sync){
             try {
                 sync.wait();
@@ -282,6 +289,7 @@ public class GUI implements PlayerGUIAccess {
                 Logger.error(e);
             }
         }
+        //Move wird erstellt, zurückgegeben
         if(getCurrentPlayer == getHammerPlayer){        
             if(selectedBui != null) {
                 List<Position> positions = boards[getCurrentPlayer].getPlacementOption(selectedBui, selectedBuiPos);
@@ -297,7 +305,10 @@ public class GUI implements PlayerGUIAccess {
         }
         return new Move(selectedResPos);
     }
-
+    /**
+     * markiert, welche Ressource von Spieler mit Hammer ausgewählt wurde
+     * @param hamRes Name der ausgewählten Ressource
+     */
     public void hamPlayRes(String hamRes){
         for(int i = 0; i < resources.length; i++){
             if(resources[i].getName() == hamRes){
@@ -308,7 +319,7 @@ public class GUI implements PlayerGUIAccess {
         }
     }
     /**
-     * updates the grafics of a game board
+     * updates the grafics of a game board and the displayed score of the player
      * @param player the player that made the move
      * @param move the move that was made
      */
@@ -335,15 +346,17 @@ public class GUI implements PlayerGUIAccess {
     }
 
     /**
-     * updates the box showing the current player
+     * updates the box showing the current player, removes the next button
      * @param playerid the id of the current player
      */
     public void updateCurrentPlayer(int playerid){
+        //alles zurücksetzen
         this.getCurrentPlayer = playerid;
         pickedBui = null;
         selectedRes = null;
         pickedRes = null;
         selectedResPos = null;
+        //next-Button entfernen
         if(next != null){
             group.removeChild(next);
             next = null;
@@ -352,6 +365,7 @@ public class GUI implements PlayerGUIAccess {
             group.removeChild(nextText);
             nextText = null;
         }
+        //Box, die anzeigt wer aktuell am Zug ist, bewegen
         if(curPla==null){
             curPla = new GRect(0f, 0f, (float)(screen.height*0.03), (float)(screen.height*0.03), true);
             curPla.setFill(new Color(0,0,0));
@@ -417,6 +431,7 @@ public class GUI implements PlayerGUIAccess {
      * @param points points the winners have achieved at the end
      */
     public void gameEnded(Set<Integer> winners, int points, Set<Integer> playersCaughtCheating){
+        //packt Krone und score an Gewinner (evtl mehrere)
         for (int winner : winners) {
             GEmoji w = null;
             GText p = new GText("P: "+points);
@@ -447,6 +462,7 @@ public class GUI implements PlayerGUIAccess {
             group.addChild(w);
             group.addChild(p);
         }
+        //packt rote Ausrufezeichen an Spieler, die geschummelt haben (evtl mehrere)
         for (int cheater : playersCaughtCheating) {
             GEmoji c = null;
             try{

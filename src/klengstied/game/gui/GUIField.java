@@ -26,7 +26,7 @@ public class GUIField extends GGroup {
      */
     public GUIField(Resource res, Building bui, int sizeX, int sizeY){
         GRect rect = new GRect(0,0,sizeX,sizeY,true);
-        
+        //zeichnet Feld
         rect.setFill(new Color(219,255,172));
         rect.setStroke(new Color(132,255,38), (float)(Math.min(sizeX,sizeY)*0.2)); 
         this.addChild(rect);

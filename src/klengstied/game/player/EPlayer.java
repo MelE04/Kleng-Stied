@@ -85,7 +85,7 @@ public abstract class EPlayer implements Player {
     }
 
     /**
-     * returns name
+     * returns name throws Exception if no name
      * @return Player name
      */
     @Override
@@ -103,7 +103,7 @@ public abstract class EPlayer implements Player {
     }
 
     /**
-     * initialiser, throws Exception if invalid initialisation
+     * initialiser, throws Exception if invalid initialisation or call
      * @param gameConfigurationXML the game config
      * @param numplayers Number of players
      * @param playerid the player id
@@ -119,21 +119,23 @@ public abstract class EPlayer implements Player {
     }
 
     /**
-     * requests Move from player
+     * requests Move from player, individuall to each player type
      * @return Move made
      * @throws Exception
      */
     public abstract Move request() throws Exception;
 
     /**
-     * updates the move made by the current player on the board saved by this player
+     * updates the move made by the current player on the board saved by this player, throws Exception if call or move invalid
      * @param opponentMove move made by opponent
      */
     public void update(Move opponentMove) throws Exception {
         if(getCurrentPlayer==playerid) throw new Exception("update was called illegally");
         if(updated == true) throw new Exception("update was called too often");
+        //checkt ob Move legal
         List<Building> buildingsList = new ArrayList<>(this.config.getBuildings().values());
         if(!allBoards[getCurrentPlayer].checkMoveValid(opponentMove, buildingsList)) throw new Exception("Move is not valid");
+        //speichert Move auf Board zum Tracken der Züge des Spielers
         updateHammerResourceOnAllBoards(opponentMove.getHammerSelectedResource());
         allBoards[getCurrentPlayer].makeMove(opponentMove);
         updated = true;

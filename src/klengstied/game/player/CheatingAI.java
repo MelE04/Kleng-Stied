@@ -44,15 +44,18 @@ public class CheatingAI extends RandomAI {
         requested = true;
         if(allBoards[playerid].validMoves1().isEmpty()) return null;
 
+        //schummelt nur manchmal
         int r = rand.nextInt(5);
         if(r<4) return super.request();
         Logger.debug("CheatingAI: " + playerid + " is cheating (trying to place a resource potentially illegally)");
+        //falls Spieler Hammer hat, wird irgendeine Ressource ausgesucht
         boolean hamPlay = (super.getHammerPlayer == playerid);
         if(hamPlay){
             int randomRes = rand.nextInt(res.size());
             gui.hamPlayRes(res.get(randomRes).getName());
             super.hammerRes = res.get(randomRes);
         }
+        //zufällige Position wird gewählt. Kann legal sein oder illegal
         int rx = rand.nextInt(allBoards[playerid].getGrid().length);
         int ry = rand.nextInt(allBoards[playerid].getGrid()[0].length);
         Position p = new Position(rx,ry);

@@ -22,6 +22,7 @@ public class GUIResourceCard extends GGroup {
      * @param res Ressource, die auf der Karte dargestellt werden soll
      */
     public GUIResourceCard(Resource res){
+        //Karte selbst
         GRect rect = new GRect(0,0,100,150,true);
         rect.setStroke(new Color(0,0,0), 5); 
         rect.setFill(res.getColor());
