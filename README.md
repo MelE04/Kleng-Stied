@@ -56,7 +56,7 @@ java -jar export/klengstied.jar -c resources/gameconfigs/example.xml -d 100 -g -
 
 ### Placing a Resource (with the Hammer)
 
-![Initial setup](images/init.png)
+![Initial setup](resources/images/init.png)
 
 If you see the **hammer icon** next to your board, you're the active player for this round and can choose the resource.
 
@@ -65,13 +65,13 @@ If you see the **hammer icon** next to your board, you're the active player for 
 3. If done correctly, a **"next"** button will appear next to your board.
 4. Click this button to proceed to the next turn.
 
-![Next button](images/next.png)
+![Next button](resources/images/next.png)
 
 ---
 
 ### Placing a Resource (without the Hammer)
 
-![Resource shown through highlight](images/resource.png)
+![Resource shown through highlight](resources/images/resource.png)
 
 If the hammer is displayed next to another player's board, that player chooses the resource for the round. In this case:
 
@@ -82,7 +82,7 @@ If the hammer is displayed next to another player's board, that player chooses t
 
 ### Placing a Building
 
-![Setup for a building](images/ready.png)
+![Setup for a building](resources/images/ready.png)
 
 After placing a resource, you may also place a **building**, once per round.
 
@@ -90,7 +90,7 @@ After placing a resource, you may also place a **building**, once per round.
 2. Choose one of the resource tiles on your board that will serve as the **anchor** for the building.
 3. The building will be placed **automatically** on the anchor tile.
 
-![Finished building](images/built.png)
+![Finished building](resources/images/built.png)
 
 ---
 
@@ -100,7 +100,7 @@ As soon as all players (unless they have cheated) have completed their field, th
 All **cheaters** receive **red exclamation marks** next to their field.
 All **winners** receive a **golden crown** with their **score**.
 
-![Victory screen](images/final.png)
+![Victory screen](resources/images/final.png)
 
 ---
 
