@@ -37,6 +37,9 @@ public class CheatingAI extends RandomAI {
      * @return the move made
      */
     public Move request() throws Exception{
+        if(requested) throw new Exception("requested called too often");
+        if(getCurrentPlayer!=playerid) throw new Exception("requested called illegally");
+        requested = true;
         if(allBoards[playerid].validMoves1().isEmpty()) return null;
 
         int r = rand.nextInt(5);

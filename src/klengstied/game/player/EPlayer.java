@@ -32,6 +32,9 @@ public abstract class EPlayer implements Player {
     protected int getHammerPlayer = 0;
     protected int getCurrentPlayer = 0;
     protected Color color;
+    private boolean updated = false;
+    protected boolean requested = false;
+    private boolean initdone = false;
 
     /**
      * constructor
@@ -74,6 +77,8 @@ public abstract class EPlayer implements Player {
      */
     public void setCurrentPlayer(int idCurPlayer){
         this.getCurrentPlayer = idCurPlayer;
+        this.updated = false;
+        this.requested = false;
     }
 
     /**
@@ -102,6 +107,8 @@ public abstract class EPlayer implements Player {
      */
     @Override
     public void init(Reader gameConfigurationXML, int numplayers, int playerid) throws Exception {
+        if(initdone) throw new Exception("invalid call of init in Player");
+        initdone = true;
         if(numplayers < 1 || playerid > numplayers) throw new Exception("Invalid initialisation in EPlayer!, numpl: " + numplayers + ", playerid: " + playerid);
         this.numPlayers = numplayers;
         this.playerid = playerid;
@@ -120,8 +127,11 @@ public abstract class EPlayer implements Player {
      * @param opponentMove move made by opponent
      */
     public void update(Move opponentMove) throws Exception {
+        if(getCurrentPlayer==playerid) throw new Exception("update was called illegally");
+        if(updated == true) throw new Exception("update was called too often");
         updateHammerResourceOnAllBoards(opponentMove.getHammerSelectedResource());
         allBoards[getCurrentPlayer].makeMove(opponentMove);
+        updated = true;
     }
 
     /**
@@ -149,6 +159,7 @@ public abstract class EPlayer implements Player {
      * @param scores the scores to compare
      */
     public void verifyGame(ImmutableList<Integer> scores) throws Exception{
+
         for(int i = 0; i<allBoards.length; i++){
             int givenScore = scores.get(i);
             int trackedScore = allBoards[i].calculatePointsForPlayer();
