@@ -24,7 +24,9 @@ import kleinestaedte.preset.Position;
  * @author Alexander Vorwerk
  */
 public class PatternMatching {
-    // Cache for rotated blueprints to avoid repeated cloning and rotation
+    /**
+     * Cache for rotated blueprints to avoid repeated cloning and rotation
+     */
     private static final Map<Blueprint, Blueprint[]> rotatedBlueprintsCache = new WeakHashMap<>();
 
     /**
@@ -38,7 +40,9 @@ public class PatternMatching {
             Blueprint current = (Blueprint) blueprint.clone();
             for (int i = 0; i < 4; i++) {
                 rotations[i] = (Blueprint) current.clone();
-                current.rotate();
+                if (i < 3) {
+                    current.rotate();
+                }
             }
             return rotations;
         });
