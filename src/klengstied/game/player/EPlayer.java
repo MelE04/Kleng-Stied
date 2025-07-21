@@ -133,6 +133,8 @@ public abstract class EPlayer implements Player {
             for (int i = 0; i < numPlayers; i++) {
                 allBoards[i].setHammerResource(Resource.of(resName));
             }
+
+            gui.updateHammerResourceOnAllBoards(resName);
         }
     }
 

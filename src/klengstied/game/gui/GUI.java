@@ -325,6 +325,16 @@ public class GUI implements PlayerGUIAccess {
     }
 
     /**
+     * updates the hammer resource on all boards if it is not null
+     * @param resName the name of the resource to update
+     */
+    public void updateHammerResourceOnAllBoards(String resName){
+        for(int i = 0; i < boards.length; i++){
+            boards[i].setHammerResource(Resource.of(resName));
+        }
+    }
+
+    /**
      * updates the box showing the current player
      * @param playerid the id of the current player
      */

@@ -80,20 +80,20 @@ public class Main {
 		int playerCount = settings.playerTypes.size();
 		Logger.info("Starting game with " + playerCount + " players");
 
-		GameBoard[] boards = new GameBoard[playerCount];
+		GameBoard[] boards;
 		EPlayer[] players = new EPlayer[playerCount];
 		BoardSetup boardSetup = gameConfig.getBoardSetup();
-
-		// Initialize game boards for each player
-		// Each player gets their own board with the same initial setup
-		for (int i = 0 ; i < playerCount ; i++) {
-			boards[i] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
-			boards[i].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
-		}
 
 		// Initialize the GUI if needed (either explicitly enabled or if there are human players)
 		GUI gui = null;
 		if ( settings.showGUI || settings.playerTypes.contains(PlayerType.HUMAN) ) {
+			boards = new GameBoard[playerCount];
+
+			for (int i = 0 ; i < playerCount ; i++) {
+				boards[i] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
+				boards[i].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
+			}
+
 			gui = new GUI(
 				gameConfig.getResources().values().toArray(new Resource[0]),
 				gameConfig.getBuildings().values().toArray(new Building[0]),
@@ -104,6 +104,15 @@ public class Main {
 
 		// Initialize each player based on their specified type
 		for (int i = 0 ; i < playerCount ; i++) {
+			boards = new GameBoard[playerCount];
+
+			// Initialize game boards for each player
+			// Each player gets their own board with the same initial setup
+			for (int j = 0 ; j < playerCount ; j++) {
+				boards[j] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
+				boards[j].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
+			}
+
 			switch (settings.playerTypes.get(i)) {
 				case PlayerType.HUMAN:
 					try {

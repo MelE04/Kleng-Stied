@@ -125,7 +125,7 @@ public class GameBoard {
         if (isInside(x, y) && grid[x][y].isEmpty()) {
             grid[x][y].setResource(resource);
         } else {
-             throw new IllegalArgumentException("Invalid coordinates or cell already occupied at (" + x + ", " + y + ")");
+            throw new IllegalArgumentException("Invalid coordinates or cell already occupied at (" + x + ", " + y + ")");
         }
     }
 
