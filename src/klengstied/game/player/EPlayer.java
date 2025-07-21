@@ -82,7 +82,8 @@ public abstract class EPlayer implements Player {
      */
     @Override
     public String getName() throws Exception{
-        return name;
+        if(name != null) return name;
+        else throw new Exception("player " + playerid + " has no name");
     }
 
     /**
