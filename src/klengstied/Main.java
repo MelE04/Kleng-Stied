@@ -216,7 +216,7 @@ public class Main {
 				continue;
 			}
 
-			Logger.debug("Player " + currentPlayerWithHammer + " has the hammer");
+			Logger.debug("Player '" + playerNames[currentPlayerWithHammer] + "' has the hammer");
 
 			for (int i = 0 ; i < playerCount ; i++) {
 				players[i].setHammerPlayer(currentPlayerWithHammer);
@@ -255,7 +255,7 @@ public class Main {
 				// and no longer participate in the game
 				if ( move == null ) {
 					finishedPlayers.add(currentPlayer);
-					Logger.info("Player " + currentPlayer + " eliminated");
+					Logger.info("Player '" + playerNames[currentPlayer] + "' eliminated");
 
 					// Special handling if the player with the hammer is eliminated
 					// In this case, the next player gets the hammer
@@ -267,16 +267,16 @@ public class Main {
 					continue;
 				}
 
-				Logger.info("Player " + currentPlayer + " made move: " + move);
+				Logger.info("Player '" + playerNames[currentPlayer] + "' made move: " + move);
 
 				// Update all other players with the current player's move
 				for (int j = 0 ; j < playerCount ; j++) {
 					if ( j != currentPlayer ) {
 						try {
 							players[j].update(move);
-							Logger.debug("Updating player " + j + " with move: " + move);
+							Logger.debug("Updating player '" + playerNames[j] + "' with move: " + move);
 						} catch (Exception e) {
-							Logger.info("Player " + j + " caught player " + currentPlayer + " making an invalid move");
+							Logger.info("Player '" + playerNames[j] + "' caught player '" + playerNames[currentPlayer] + "' making an invalid move");
 							playersCaughtCheating.add(currentPlayer);
 							finishedPlayers.add(currentPlayer);
 							break;
@@ -288,7 +288,7 @@ public class Main {
 				if ( gui != null ) {
 					try {
 						gui.updateGameBoard(currentPlayer, move);
-						Logger.debug("Updating GUI for player " + currentPlayer + " with move: " + move);
+						Logger.debug("Updating GUI for player '" + playerNames[currentPlayer] + "' with move: " + move);
 					} catch (Exception e) {
 						// ignore
 					}
@@ -319,14 +319,14 @@ public class Main {
 				int score = players[i].getScore();
 
 				if ( playersCaughtCheating.contains(i) ) {
-					Logger.info("Player " + i + " would have score " + score + " but was caught cheating");
+					Logger.info("Player '" + playerNames[i] + "' would have score " + score + " but was caught cheating");
 				} else {
-					Logger.info("Player " + i + " has score " + score);
+					Logger.info("Player '" + playerNames[i] + "' has score " + score);
 				}
 
 				scores.add(score);
 			} catch (Exception e) {
-				Logger.error("Unable to calculate score for player " + i + ": " + e.getMessage());
+				Logger.error("Unable to calculate score for player '" + playerNames[i] + "': " + e.getMessage());
 				return;
 			}
 		}
@@ -339,7 +339,7 @@ public class Main {
 			try {
 				player.verifyGame(scoresImmutable);
 			} catch (Exception e) {
-				Logger.error("Player " + player.playerid + " is unable to verify scores: " + e.getMessage());
+				Logger.error("Player '" + playerNames[player.playerid] + "' is unable to verify scores: " + e.getMessage());
 				return;
 			}
 		}
@@ -357,18 +357,18 @@ public class Main {
 		}
 
 		if ( winners.size() == 1 ) {
-			Logger.info("Player " + winners.iterator().next() + " wins with " + maxScore + " points");
+			Logger.info("Player '" + playerNames[winners.iterator().next()] + "' wins with " + maxScore + " points");
 		} else {
 			String winnerNames = "";
 			for (int winner : winners) {
-				winnerNames += winner + ", ";
+				winnerNames += playerNames[winner] + ", ";
 			}
 			winnerNames = winnerNames.substring(0, winnerNames.length() - 2);
 			int lastComma = winnerNames.lastIndexOf(", ");
 			if (lastComma != -1) {
 				winnerNames = winnerNames.substring(0, lastComma) + " and " + winnerNames.substring(lastComma + 2);
 			}
-			Logger.info("Players " + winnerNames + " win with " + maxScore + " points");
+			Logger.info("Players '" + winnerNames + "' win with " + maxScore + " points");
 		}
 	}
 }
