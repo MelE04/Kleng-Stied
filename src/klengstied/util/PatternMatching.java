@@ -3,6 +3,8 @@ package klengstied.util;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import klengstied.game.Blueprint;
 import klengstied.game.Field;
@@ -22,6 +24,36 @@ import kleinestaedte.preset.Position;
  * @author Alexander Vorwerk
  */
 public class PatternMatching {
+    /**
+     * Cache for rotated blueprints to avoid repeated cloning and rotation
+     */
+    private static final Map<Blueprint, Blueprint[]> rotatedBlueprintsCache = new WeakHashMap<>();
+
+    /**
+     * Cache for pattern field arrays to avoid repeated computation
+     */
+    private static final Map<Blueprint, Pair<Field[][], Position>> fieldArrayCache = new WeakHashMap<>();
+
+    /**
+     * Gets all rotations of a blueprint, using cache if available.
+     * @param blueprint The blueprint to get rotations for
+     * @return Array of 4 rotated blueprints (0°, 90°, 180°, 270°)
+     */
+    private static Blueprint[] getRotatedBlueprints(Blueprint blueprint) {
+        return rotatedBlueprintsCache.computeIfAbsent(blueprint, b -> {
+            Blueprint[] rotations = new Blueprint[4];
+            Blueprint current = (Blueprint) blueprint.clone();
+            for (int i = 0; i < 4; i++) {
+                rotations[i] = (Blueprint) current.clone();
+                // Pre-cache the field array for this rotation
+                fieldArrayCache.putIfAbsent(rotations[i], rotations[i].toFieldArray());
+                if (i < 3) {
+                    current.rotate();
+                }
+            }
+            return rotations;
+        });
+    }
 
     /**
      * Finds all occurrences of the blueprint pattern on the game board.
@@ -33,19 +65,18 @@ public class PatternMatching {
      */
     public static HashMap<Position, List<PlacementOption>> findPatterns(GameBoard board, Blueprint blueprint) {
         HashMap<Position, List<PlacementOption>> matches = new HashMap<>();
-        Blueprint clonedBlueprint = (Blueprint) blueprint.clone();
+
+        // Get all rotations from cache or create them if not present
+        Blueprint[] rotatedBlueprints = getRotatedBlueprints(blueprint);
 
         for (int i = 0; i < 4; i++) {
-            HashMap<Position, List<PlacementOption>> foundMatches = findPatterns(board, clonedBlueprint, i);
+            HashMap<Position, List<PlacementOption>> foundMatches = findPatterns(board, rotatedBlueprints[i], i);
 
             // Merge the found matches with existing ones, combining lists for duplicate keys
             foundMatches.forEach((key, value) -> {
                 matches.putIfAbsent(key, new ArrayList<>());
                 matches.get(key).addAll(value);
             });
-
-            clonedBlueprint = (Blueprint) clonedBlueprint.clone();
-            clonedBlueprint.rotate();
         }
 
         return matches;
@@ -66,7 +97,9 @@ public class PatternMatching {
         int patternHeight = blueprint.getHeight();
         int boardWidth = board.getWidth();
         int boardHeight = board.getHeight();
-        Pair<Field[][], Position> blueprintPair = blueprint.toFieldArray();
+
+        // Get field array from cache or compute it
+        Pair<Field[][], Position> blueprintPair = fieldArrayCache.computeIfAbsent(blueprint, b -> b.toFieldArray());
         Field[][] blueprintArray = blueprintPair.getFirst();
         Position anchor = blueprintPair.getSecond();
 
