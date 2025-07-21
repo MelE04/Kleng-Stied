@@ -65,6 +65,7 @@ public class RandomAI extends EPlayer {
         if(hamPlay){
             int randomRes = rand.nextInt(res.size());
             hammerRes = res.get(randomRes);
+            gui.hamPlayRes(hammerRes.getName());
         }
         int randResPos = rand.nextInt(emptyFields.size());
         Position randomResPos = emptyFields.get(randResPos);
