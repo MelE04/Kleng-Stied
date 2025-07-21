@@ -122,7 +122,8 @@ public class GameBoard {
      * @param resource The resource to place
      */
     public void placeResource(int x, int y, Resource resource) {
-        if (isInside(x, y) && grid[x][y].isEmpty()) {
+        if (isInside(x, y)){           //&& grid[x][y].isEmpty()) {
+            grid[x][y].setBuilding(null);
             grid[x][y].setResource(resource);
         } else {
             throw new IllegalArgumentException("Invalid coordinates or cell already occupied at (" + x + ", " + y + ")");
@@ -237,6 +238,25 @@ public class GameBoard {
     }
 
     /**
+     * checks whether move is valid
+     */
+    //author: Julia
+    public boolean checkMoveValid(Move move){
+        Position resPos = move.getPhaseOneResourcePlacementPosition();
+        if(!grid[resPos.getX()][resPos.getY()].isEmpty) return false; //Feld nicht leer für Ressource
+        if(move.getPhaseTwoBuilding()== null && move.getPhaseTwoBuildingPosition()== null) return true;     //Ressource richtig, kein Gebäude
+        Position buiPos = move.getPhaseTwoBuildingPosition();
+        if(grid[buiPos.getX()][buiPos.getY()].getResource()==null) return false; //Feld leer für Gebäudebau
+        if(!validMoves2().containsKey(Building.of(move.getPhaseTwoBuilding()))) return false;   //Gebäude kann nirgends platziert werden
+        Building b = Building.of(move.getPhaseTwoBuilding());
+        List<PlacementOption> options = map.get(b);
+        for(PlacementOption option : options){                                  //Platzierung ist Option für das Gebäude
+            if(option.getAnchor().getX() == buiPos.getX() && option.getAnchor().getY() == buiPos.getY()) return true;
+        }
+        return false;
+    }
+
+    /**
      * Determines all possible placement moves for phase 1:
      * placing a new resource on an empty field.
      * 
@@ -253,6 +273,7 @@ public class GameBoard {
         }
         return moves;
     }
+
 
     /**
      * Computes all valid placement options for a list of buildings on the current game board.

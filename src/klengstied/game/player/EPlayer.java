@@ -129,6 +129,7 @@ public abstract class EPlayer implements Player {
     public void update(Move opponentMove) throws Exception {
         if(getCurrentPlayer==playerid) throw new Exception("update was called illegally");
         if(updated == true) throw new Exception("update was called too often");
+        if(!allBoards[getCurrentPlayer].checkMoveValid) throw new Exception("Move is not valid");
         updateHammerResourceOnAllBoards(opponentMove.getHammerSelectedResource());
         allBoards[getCurrentPlayer].makeMove(opponentMove);
         updated = true;
