@@ -44,8 +44,8 @@ public class RandomAI extends EPlayer {
      * @param allBoards start setup of each board sorted by playerIDs
      * @param gui the gui
      */
-    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui, List<Building> buildings) throws Exception{
-        super(gameConfigurationXML, numplayers, playerid, name, color, allBoards, gui, buildings);
+    public RandomAI(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui) throws Exception{
+        super(gameConfigurationXML, numplayers, playerid, name, color, allBoards, gui);
         this.res = new ArrayList<>(this.config.getResources().values());
         this.bui = new ArrayList<>(this.config.getBuildings().values());
     }
