@@ -179,8 +179,8 @@ public class PatternMatching {
 
                     // Add the placement option to the matches list for each resource position
                     for (Position resourcePos : resourcePositions) {
-                        matches.computeIfAbsent(resourcePos, k -> new ArrayList<>())
-                              .add(new PlacementOption(anchorPos, resourcePositions));
+                        matches.putIfAbsent(resourcePos, new ArrayList<>());
+                        matches.get(resourcePos).add(new PlacementOption(anchorPos, resourcePositions));
                     }
 
                     // Move to next potential match position
