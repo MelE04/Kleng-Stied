@@ -71,9 +71,11 @@ If you see the **hammer icon** next to your board, you're the active player for 
 
 ### Placing a Resource (without the Hammer)
 
+![Resource shown through highlight](images/resource.png)
+
 If the hammer is displayed next to another player's board, that player chooses the resource for the round. In this case:
 
-1. Simply select a **field** on your own board to place the already-selected resource.
+1. Simply select a **field** on your own board to place the already-selected resource. This resource should be highlighted as you can see in the picture above.
 2. Then click the **"next"** button to proceed.
 
 ---
