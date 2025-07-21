@@ -65,7 +65,7 @@ public class Main {
 		ArgumentParser settings = new ArgumentParser(
 			args,
 			"Kleng Stied",
-			"0.0.1",
+			"1.0.0",
 			Arrays.asList("Melina Eckert", "Julia Eisele", "Alexander Vorwerk"),
 			Arrays.asList()
 		);
