@@ -80,20 +80,20 @@ public class Main {
 		int playerCount = settings.playerTypes.size();
 		Logger.info("Starting game with " + playerCount + " players");
 
-		GameBoard[] boards = new GameBoard[playerCount];
+		GameBoard[] boards;
 		EPlayer[] players = new EPlayer[playerCount];
 		BoardSetup boardSetup = gameConfig.getBoardSetup();
-
-		// Initialize game boards for each player
-		// Each player gets their own board with the same initial setup
-		for (int i = 0 ; i < playerCount ; i++) {
-			boards[i] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
-			boards[i].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
-		}
 
 		// Initialize the GUI if needed (either explicitly enabled or if there are human players)
 		GUI gui = null;
 		if ( settings.showGUI || settings.playerTypes.contains(PlayerType.HUMAN) ) {
+			boards = new GameBoard[playerCount];
+
+			for (int i = 0 ; i < playerCount ; i++) {
+				boards[i] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
+				boards[i].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
+			}
+
 			gui = new GUI(
 				gameConfig.getResources().values().toArray(new Resource[0]),
 				gameConfig.getBuildings().values().toArray(new Building[0]),
@@ -104,6 +104,15 @@ public class Main {
 
 		// Initialize each player based on their specified type
 		for (int i = 0 ; i < playerCount ; i++) {
+			boards = new GameBoard[playerCount];
+
+			// Initialize game boards for each player
+			// Each player gets their own board with the same initial setup
+			for (int j = 0 ; j < playerCount ; j++) {
+				boards[j] = new GameBoard(boardSetup.getWidth(), boardSetup.getHeight());
+				boards[j].initBoard(boardSetup.getResources(), boardSetup.getBuildings());
+			}
+
 			switch (settings.playerTypes.get(i)) {
 				case PlayerType.HUMAN:
 					try {
@@ -178,6 +187,7 @@ public class Main {
 		}
 
 		Set<Integer> finishedPlayers = new HashSet<>();
+		Set<Integer> playersCaughtCheating = new HashSet<>();
 		int currentPlayerWithHammer = 0;
 		int currentPlayer = 0;
 
@@ -250,15 +260,21 @@ public class Main {
 							Logger.debug("Updating player " + j + " with move: " + move);
 						} catch (Exception e) {
 							Logger.info("Player " + j + " caught player " + currentPlayer + " making an invalid move");
-							return;
+							playersCaughtCheating.add(currentPlayer);
+							finishedPlayers.add(currentPlayer);
+							break;
 						}
 					}
 				}
 
 				// Update the GUI to reflect the move
 				if ( gui != null ) {
-					gui.updateGameBoard(currentPlayer, move);
-					Logger.debug("Updating GUI for player " + currentPlayer + " with move: " + move);
+					try {
+						gui.updateGameBoard(currentPlayer, move);
+						Logger.debug("Updating GUI for player " + currentPlayer + " with move: " + move);
+					} catch (Exception e) {
+						// ignore
+					}
 				}
 
 				// Add a small delay for AI players to make the game more watchable
@@ -284,7 +300,13 @@ public class Main {
 		for (int i = 0 ; i < playerCount ; i++) {
 			try {
 				int score = players[i].getScore();
-				Logger.info("Player " + i + " has score " + score);
+
+				if ( playersCaughtCheating.contains(i) ) {
+					Logger.info("Player " + i + " would have score " + score + " but was caught cheating");
+				} else {
+					Logger.info("Player " + i + " has score " + score);
+				}
+
 				scores.add(score);
 			} catch (Exception e) {
 				Logger.error("Unable to calculate score for player " + i + ": " + e.getMessage());
@@ -306,12 +328,30 @@ public class Main {
 		}
 
 		int maxScore = Collections.max(scoresImmutable);
-		int winner = scoresImmutable.indexOf(maxScore);
-
-		if ( gui != null ) {
-			gui.gameEnded(winner, maxScore);
+		Set<Integer> winners = new HashSet<>();
+		for (int i = 0 ; i < playerCount ; i++) {
+			if ( scoresImmutable.get(i) == maxScore ) {
+				winners.add(i);
+			}
 		}
 
-		Logger.info("Player " + winner + " wins with " + maxScore + " points");
+		if ( gui != null ) {
+			gui.gameEnded(winners, maxScore, playersCaughtCheating);
+		}
+
+		if ( winners.size() == 1 ) {
+			Logger.info("Player " + winners.iterator().next() + " wins with " + maxScore + " points");
+		} else {
+			String winnerNames = "";
+			for (int winner : winners) {
+				winnerNames += winner + ", ";
+			}
+			winnerNames = winnerNames.substring(0, winnerNames.length() - 2);
+			int lastComma = winnerNames.lastIndexOf(", ");
+			if (lastComma != -1) {
+				winnerNames = winnerNames.substring(0, lastComma) + " and " + winnerNames.substring(lastComma + 2);
+			}
+			Logger.info("Players " + winnerNames + " win with " + maxScore + " points");
+		}
 	}
 }

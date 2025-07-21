@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.util.List;
+import java.util.Set;
 
 import klengstied.game.Building;
 import klengstied.game.GameBoard;
@@ -324,6 +325,16 @@ public class GUI implements PlayerGUIAccess {
     }
 
     /**
+     * updates the hammer resource on all boards if it is not null
+     * @param resName the name of the resource to update
+     */
+    public void updateHammerResourceOnAllBoards(String resName){
+        for(int i = 0; i < boards.length; i++){
+            boards[i].setHammerResource(Resource.of(resName));
+        }
+    }
+
+    /**
      * updates the box showing the current player
      * @param playerid the id of the current player
      */
@@ -402,39 +413,39 @@ public class GUI implements PlayerGUIAccess {
 
     /**
      * shows winning player and points
-     * @param winner playerid of the winner
-     * @param points points the winner has achieved at the end
+     * @param winners playerids of the winners
+     * @param points points the winners have achieved at the end
      */
-    public void gameEnded(int winner, int points){
-        GEmoji w = null;
-        GText p = new GText("P: "+points);
-        try{
-            w = new GEmoji("crown");
-        } catch (EmojiNotFoundException e){
-            System.out.println("Emoji crown not found" + e.getMessage());
+    public void gameEnded(Set<Integer> winners, int points, Set<Integer> playersCaughtCheating){
+        for (int winner : winners) {
+            GEmoji w = null;
+            GText p = new GText("P: "+points);
+            try{
+                w = new GEmoji("crown");
+            } catch (EmojiNotFoundException e){
+                System.out.println("Emoji crown not found" + e.getMessage());
+            }
+            switch (winner){
+                case 0:
+                    w.setPosition((float)(0-0.15*screen.height),(float)(screen.height*0.5-screen.height*0.33));
+                    p.setPosition((float)(0-0.19*screen.height),(float)(screen.height*0.5-screen.height*0.31));
+                    break;
+                case 1:
+                    w.setPosition((float)(screen.height*0.5-screen.height*0.19),(float)(0-0.1*screen.height));
+                    p.setPosition((float)(screen.height*0.5-screen.height*0.23),(float)(0-0.08*screen.height));
+                    break;
+                case 2:
+                    w.setPosition((float)(0-0.15*screen.height),(float)(-screen.height*0.5+screen.height*0.2));
+                    p.setPosition((float)(0-0.19*screen.height),(float)(-screen.height*0.5+screen.height*0.22));
+                    break;
+                case 3:
+                    w.setPosition((float)(-screen.height*0.5+screen.height*0.16),(float)(0-0.1*screen.height));
+                    p.setPosition((float)(-screen.height*0.5+screen.height*0.12),(float)(0-0.08*screen.height));
+                    break;
+            }
+            w.setScale(4f);
+            group.addChild(w);
+            group.addChild(p);
         }
-        switch (winner){
-            case 0:
-                w.setPosition((float)(0-0.15*screen.height),(float)(screen.height*0.5-screen.height*0.33));
-                p.setPosition((float)(0-0.19*screen.height),(float)(screen.height*0.5-screen.height*0.31));
-                break;
-            case 1:
-                w.setPosition((float)(screen.height*0.5-screen.height*0.19),(float)(0-0.1*screen.height));
-                p.setPosition((float)(screen.height*0.5-screen.height*0.23),(float)(0-0.08*screen.height));
-                break;
-            case 2:
-                w.setPosition((float)(0-0.15*screen.height),(float)(-screen.height*0.5+screen.height*0.2));
-                p.setPosition((float)(0-0.19*screen.height),(float)(-screen.height*0.5+screen.height*0.22));
-                break;
-            case 3:
-                w.setPosition((float)(-screen.height*0.5+screen.height*0.16),(float)(0-0.1*screen.height));
-                p.setPosition((float)(-screen.height*0.5+screen.height*0.12),(float)(0-0.08*screen.height));
-                break;
-        }
-        w.setScale(4f);
-        group.addChild(w);
-        group.addChild(p);
-        
     }
-
 }
