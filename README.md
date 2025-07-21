@@ -94,6 +94,16 @@ After placing a resource, you may also place a **building**, once per round.
 
 ---
 
+### Victory Screen
+
+As soon as all players (unless they have cheated) have completed their field, the game ends.
+All **cheaters** receive **red exclamation marks** next to their field.
+All **winners** receive a **golden crown** with their **score**.
+
+![Victory screen](images/final.png)
+
+---
+
 ## Help and Available Options
 
 Running the program with the `--help` flag provides the following usage information:
