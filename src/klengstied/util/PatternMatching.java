@@ -64,22 +64,46 @@ public class PatternMatching {
      * @return HashMap of anchor points where the pattern matches
      */
     public static HashMap<Position, List<PlacementOption>> findPatterns(GameBoard board, Blueprint blueprint) {
-        HashMap<Position, List<PlacementOption>> matches = new HashMap<>();
-
-        // Get all rotations from cache or create them if not present
+        List<HashMap<Position, List<PlacementOption>>> results = new ArrayList<>();
         Blueprint[] rotatedBlueprints = getRotatedBlueprints(blueprint);
+        Thread[] threads = new Thread[4];
 
         for (int i = 0; i < 4; i++) {
-            HashMap<Position, List<PlacementOption>> foundMatches = findPatterns(board, rotatedBlueprints[i], i);
+            final int rotation = i;
+            Thread thread = new Thread(() -> {
+                HashMap<Position, List<PlacementOption>> foundMatches =
+                    findPatterns(board, rotatedBlueprints[rotation], rotation);
 
-            // Merge the found matches with existing ones, combining lists for duplicate keys
-            foundMatches.forEach((key, value) -> {
-                matches.putIfAbsent(key, new ArrayList<>());
-                matches.get(key).addAll(value);
+                // Store the result in a thread-safe manner
+                synchronized (results) {
+                    results.add(foundMatches);
+                }
             });
+
+            thread.start();
+            threads[rotation] = thread;
         }
 
-        return matches;
+        // Wait for all threads to complete
+        for (Thread thread : threads) {
+            try {
+                thread.join();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("Pattern matching was interrupted", e);
+            }
+        }
+
+        HashMap<Position, List<PlacementOption>> allMatches = new HashMap<>();
+
+        results.forEach(rotationMatches -> {
+            rotationMatches.forEach((position, placementOptions) -> {
+                allMatches.putIfAbsent(position, new ArrayList<>());
+                allMatches.get(position).addAll(placementOptions);
+            });
+        });
+
+        return allMatches;
     }
 
     /**
