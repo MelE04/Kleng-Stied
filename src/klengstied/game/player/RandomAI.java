@@ -13,14 +13,6 @@ import klengstied.game.PlacementOption;
 import klengstied.game.Resource;
 
 import klengstied.game.gui.GUI;
-import klengstied.game.Building;
-
-import java.io.Reader;
-import java.util.Random;
-import java.util.ArrayList;
-import java.util.Map;
-import java.util.List;
-import java.awt.Color;
 
 import kleinestaedte.preset.Move;
 import kleinestaedte.preset.Position;

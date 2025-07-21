@@ -185,7 +185,6 @@ public class GUI implements PlayerGUIAccess {
                 System.exit(1);
         }
 
-
         //Ressourcenkarten
         for(int i = 0; i < resources.length; i++){
             resCards[i] = new GUIResourceCard(resources[i]);

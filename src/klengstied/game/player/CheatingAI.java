@@ -2,15 +2,10 @@ package klengstied.game.player;
 
 import java.awt.Color;
 import java.io.Reader;
-import java.util.List;
 
 import klengstied.game.GameBoard;
 
 import klengstied.game.gui.GUI;
-import klengstied.game.Building;
-
-import java.io.Reader;
-import java.awt.Color;
 
 import kleinestaedte.preset.Logger;
 import kleinestaedte.preset.Move;

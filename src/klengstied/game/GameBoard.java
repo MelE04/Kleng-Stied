@@ -286,7 +286,6 @@ public class GameBoard {
         return moves;
     }
 
-
     /**
      * Computes all valid placement options for a list of buildings on the current game board.
      *
