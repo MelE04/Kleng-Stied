@@ -447,5 +447,29 @@ public class GUI implements PlayerGUIAccess {
             group.addChild(w);
             group.addChild(p);
         }
+        for (int cheater : playersCaughtCheating) {
+            GEmoji c = null;
+            try{
+                c = new GEmoji("double exclamation mark");
+            } catch (EmojiNotFoundException e){
+                System.out.println("Emoji double exclamation mark not found" + e.getMessage());
+            }
+            switch (cheater){
+                case 0:
+                    c.setPosition((float)(0-0.15*screen.height),(float)(screen.height*0.5-screen.height*0.33));
+                    break;
+                case 1:
+                    c.setPosition((float)(screen.height*0.5-screen.height*0.19),(float)(0-0.1*screen.height));
+                    break;
+                case 2:
+                    c.setPosition((float)(0-0.15*screen.height),(float)(-screen.height*0.5+screen.height*0.2));
+                    break;
+                case 3:
+                    c.setPosition((float)(-screen.height*0.5+screen.height*0.16),(float)(0-0.1*screen.height));
+                    break;
+            }
+            c.setScale(4f);
+            group.addChild(w);
+        }
     }
 }
