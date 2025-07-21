@@ -311,7 +311,6 @@ public class GUI implements PlayerGUIAccess {
      */
     public void hamPlayRes(String hamRes){
         for(int i = 0; i < resources.length; i++){
-            System.out.println(resources[i].getName() + " " + hamRes);
             if(resources[i].getName().equals(hamRes)){
                 resCards[i].setOpacity(1f);
             } else {

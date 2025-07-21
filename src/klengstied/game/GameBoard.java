@@ -249,11 +249,23 @@ public class GameBoard {
         if(move.getPhaseTwoBuilding()== null && move.getPhaseTwoBuildingPosition()== null) return true;     //Ressource richtig, kein Gebäude
         Position buiPos = move.getPhaseTwoBuildingPosition();
         if(grid[buiPos.getX()][buiPos.getY()].getResource()==null) return false; //Feld leer für Gebäudebau
-        if(!validMoves2(buildings).containsKey(Building.of(move.getPhaseTwoBuilding()))) return false;   //Gebäude kann nirgends platziert werden
+        boolean inList = false;
+        for(Building x : validMoves2(buildings).keySet()){
+            System.out.println(x.getName() + " " + move.getPhaseTwoBuilding());
+            if(x.getName().equals(move.getPhaseTwoBuilding())) inList = true;
+        }
+        System.out.println(inList);
+        if(!inList)return false;   //Gebäude kann nirgends platziert werden
         Building b = Building.of(move.getPhaseTwoBuilding());
-        List<PlacementOption> options = validMoves2(buildings).get(b);
+        System.out.println(b.getName()); 
+        List<Building> temp = new ArrayList<>();
+        temp.add(b);
+        List<PlacementOption> options = validMoves2(temp).get(b);
         for(PlacementOption option : options){                                  //Platzierung ist Option für das Gebäude
-            if(option.getAnchor().getX() == buiPos.getX() && option.getAnchor().getY() == buiPos.getY()) return true;
+            for(Position p : option.getRelativeResourcePositions()){
+                if(p.getX() == buiPos.getX() && p.getY() == buiPos.getY()) return true;
+            }
+            
         }
         return false;
     }
