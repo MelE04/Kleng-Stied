@@ -20,7 +20,7 @@ import kleinestaedte.preset.effects.*;
  */
 public class GameBoard {
 
-    private Field[][] grid;
+    protected Field[][] grid;
     private int width;
     private int height;
     private Resource hammerResource;
@@ -239,17 +239,19 @@ public class GameBoard {
 
     /**
      * checks whether move is valid
+     * @param move der gemachte Zug
+     * @return ob der Zug legal ist
      */
     //author: Julia
-    public boolean checkMoveValid(Move move){
+    public boolean checkMoveValid(Move move, List<Building> buildings){
         Position resPos = move.getPhaseOneResourcePlacementPosition();
-        if(!grid[resPos.getX()][resPos.getY()].isEmpty) return false; //Feld nicht leer für Ressource
+        if(!grid[resPos.getX()][resPos.getY()].isEmpty()) return false; //Feld nicht leer für Ressource
         if(move.getPhaseTwoBuilding()== null && move.getPhaseTwoBuildingPosition()== null) return true;     //Ressource richtig, kein Gebäude
         Position buiPos = move.getPhaseTwoBuildingPosition();
         if(grid[buiPos.getX()][buiPos.getY()].getResource()==null) return false; //Feld leer für Gebäudebau
-        if(!validMoves2().containsKey(Building.of(move.getPhaseTwoBuilding()))) return false;   //Gebäude kann nirgends platziert werden
+        if(!validMoves2(buildings).containsKey(Building.of(move.getPhaseTwoBuilding()))) return false;   //Gebäude kann nirgends platziert werden
         Building b = Building.of(move.getPhaseTwoBuilding());
-        List<PlacementOption> options = map.get(b);
+        List<PlacementOption> options = validMoves2(buildings).get(b);
         for(PlacementOption option : options){                                  //Platzierung ist Option für das Gebäude
             if(option.getAnchor().getX() == buiPos.getX() && option.getAnchor().getY() == buiPos.getY()) return true;
         }

@@ -469,7 +469,7 @@ public class GUI implements PlayerGUIAccess {
                     break;
             }
             c.setScale(4f);
-            group.addChild(w);
+            group.addChild(c);
         }
     }
 }

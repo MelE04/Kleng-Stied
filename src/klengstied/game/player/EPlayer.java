@@ -7,9 +7,11 @@ import klengstied.config.Config;
 
 import java.io.Reader;
 import java.awt.Color;
+import java.util.List;
 
 import klengstied.game.GameBoard;
 import klengstied.game.Resource;
+import klengstied.game.Building;
 
 import klengstied.game.gui.GUI;
 
@@ -35,6 +37,7 @@ public abstract class EPlayer implements Player {
     private boolean updated = false;
     protected boolean requested = false;
     private boolean initdone = false;
+    private List<Building> buildings;
 
     /**
      * constructor
@@ -46,12 +49,13 @@ public abstract class EPlayer implements Player {
      * @param allBoards the start setup each board has
      * @param gui the gui
      */
-    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui) throws Exception{
+    public EPlayer(Reader gameConfigurationXML, int numplayers, int playerid, String name, Color color, GameBoard[] allBoards, GUI gui, List<Building> buildings) throws Exception{
         this.allBoards = allBoards;
         this.name = name;
         this.color = color;
         this.gui = gui;
         this.color = color;
+        this.buildings = buildings;
         init(gameConfigurationXML, numplayers, playerid);
     }
 
@@ -129,7 +133,7 @@ public abstract class EPlayer implements Player {
     public void update(Move opponentMove) throws Exception {
         if(getCurrentPlayer==playerid) throw new Exception("update was called illegally");
         if(updated == true) throw new Exception("update was called too often");
-        if(!allBoards[getCurrentPlayer].checkMoveValid) throw new Exception("Move is not valid");
+        if(!allBoards[getCurrentPlayer].checkMoveValid(opponentMove, buildings)) throw new Exception("Move is not valid");
         updateHammerResourceOnAllBoards(opponentMove.getHammerSelectedResource());
         allBoards[getCurrentPlayer].makeMove(opponentMove);
         updated = true;
