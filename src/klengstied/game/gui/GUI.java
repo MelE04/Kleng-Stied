@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.util.List;
+import java.util.Set;
 
 import klengstied.game.Building;
 import klengstied.game.GameBoard;
@@ -405,7 +406,7 @@ public class GUI implements PlayerGUIAccess {
      * @param winner playerid of the winner
      * @param points points the winner has achieved at the end
      */
-    public void gameEnded(int winner, int points){
+    public void gameEnded(int winner, int points, Set<Integer> playersCaughtCheating){
         GEmoji w = null;
         GText p = new GText("P: "+points);
         try{
