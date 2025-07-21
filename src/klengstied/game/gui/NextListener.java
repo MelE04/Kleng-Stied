@@ -27,9 +27,11 @@ public class NextListener implements MouseEventListener{
      * @param self 
      */
     public void mouseClicked(MouseButtonEvent event, GElement self) {
-        synchronized(mainGui.sync){
+        if(mainGui.selectedResPos!= null){
+            synchronized(mainGui.sync){
                 mainGui.sync.notify();
             }
+        }
     }
 
     public void mousePressed(MouseButtonEvent event, GElement self) {}

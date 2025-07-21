@@ -218,37 +218,48 @@ public class GUI implements PlayerGUIAccess {
             selectedRes = pickedRes;
             selectedResPos = pos;
             player = boardNr;
-            next = new GRect(0,0,150,100,true);
-            next.setFill(new Color(20,25,47));
-            next.setOpacity(0.7f);
-            next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
-            group.addChild(next);
-            nextText = new GText("next");
-            nextText.setPosition((float)(0.29*screen.height),(float)(screen.height*0.5-screen.height*0.2));
-            nextText.setStroke(new Color(255,255,255));
-            nextText.setFill(new Color(255,255,255));
-            group.addChild(nextText);
-            synchronized(sync){
-                next.setMouseEventListener(new NextListener(this));
+            if(next == null){
+                next = new GRect(0,0,150,100,true);
+                next.setFill(new Color(20,25,47));
+                next.setOpacity(0.7f);
+                next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
+                group.addChild(next);
+                nextText = new GText("next");
+                nextText.setPosition((float)(0.29*screen.height),(float)(screen.height*0.5-screen.height*0.2));
+                nextText.setStroke(new Color(255,255,255));
+                nextText.setFill(new Color(255,255,255));
+                group.addChild(nextText);
+                synchronized(sync){
+                    next.setMouseEventListener(new NextListener(this));
+                }
             }
         } else if(getCurrentPlayer != getHammerPlayer && boardNr == getCurrentPlayer && boards[boardNr].getGrid()[pos.getX()][pos.getY()].isEmpty()){
             selectedResPos = pos;
             player = boardNr;
-            next = new GRect(0,0,150,100,true);
-            next.setFill(new Color(20,25,47));
-            next.setOpacity(0.7f);
-            next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
-            group.addChild(next);
-            nextText = new GText("next");
-            nextText.setPosition((float)(0.29*screen.height),(float)(screen.height*0.5-screen.height*0.2));
-            nextText.setStroke(new Color(255,255,255));
-            nextText.setFill(new Color(255,255,255));
-            group.addChild(nextText);
-            synchronized(sync){
-                next.setMouseEventListener(new NextListener(this));
+            if(next == null){
+                next = new GRect(0,0,150,100,true);
+                next.setFill(new Color(20,25,47));
+                next.setOpacity(0.7f);
+                next.setPosition((float)(0.3*screen.height),(float)(screen.height*0.5-screen.height*0.2));
+                group.addChild(next);
+                nextText = new GText("next");
+                nextText.setPosition((float)(0.29*screen.height),(float)(screen.height*0.5-screen.height*0.2));
+                nextText.setStroke(new Color(255,255,255));
+                nextText.setFill(new Color(255,255,255));
+                group.addChild(nextText);
+                synchronized(sync){
+                    next.setMouseEventListener(new NextListener(this));
+                }
             }
         }
-        if(selectedResPos != null && pickedBui!=null && boardNr == getCurrentPlayer){
+        if(getCurrentPlayer != getHammerPlayer && selectedResPos != null && pickedBui!=null && boardNr == getCurrentPlayer){
+            player = boardNr;
+            selectedBui = pickedBui;
+            selectedBuiPos = pos;
+            synchronized(sync){
+                sync.notify();
+            }
+        } else if(getCurrentPlayer == getHammerPlayer && selectedRes != null && selectedResPos != null && pickedBui!=null && boardNr == getCurrentPlayer){
             player = boardNr;
             selectedBui = pickedBui;
             selectedBuiPos = pos;
@@ -321,11 +332,14 @@ public class GUI implements PlayerGUIAccess {
         pickedBui = null;
         selectedRes = null;
         pickedRes = null;
+        selectedResPos = null;
         if(next != null){
             group.removeChild(next);
+            next = null;
         }
         if(nextText!= null){
             group.removeChild(nextText);
+            nextText = null;
         }
         if(curPla==null){
             curPla = new GRect(0f, 0f, (float)(screen.height*0.03), (float)(screen.height*0.03), true);
