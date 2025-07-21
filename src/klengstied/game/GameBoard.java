@@ -124,6 +124,8 @@ public class GameBoard {
     public void placeResource(int x, int y, Resource resource) {
         if (isInside(x, y) && grid[x][y].isEmpty()) {
             grid[x][y].setResource(resource);
+        } else {
+             throw new IllegalArgumentException("Invalid coordinates or cell already occupied at (" + x + ", " + y + ")");
         }
     }
 
@@ -139,8 +141,18 @@ public class GameBoard {
      */
     public void placeBuilding(int x, int y, Building building, List<Position> resources) {
         // Remove resources
+        boolean match = false;
+        int rx, ry;
         for (Position pos : resources) {
-            grid[pos.getX()][pos.getY()].setResource(null);
+            rx = pos.getX();
+            ry = pos.getY();
+            if (rx == x && ry == y) {
+                match = true;
+            }
+            grid[rx][ry].setResource(null);
+        }
+        if (!match) {
+            throw new IllegalArgumentException("Building anchor outside of the blueprint");
         }
 
         // Place building
