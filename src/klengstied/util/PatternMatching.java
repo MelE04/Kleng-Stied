@@ -83,16 +83,37 @@ public class PatternMatching {
     }
 
     /**
-     * Finds all occurrences of the blueprint pattern on the game board.
-     * Rotations of the pattern are not checked.
+     * Preprocesses the pattern to create a bad character shift table for Boyer-Moore algorithm.
      *
-     * @param board The game board to search on
-     * @param blueprint The pattern to search for
-     * @param rotation The rotation of the pattern
-     * @return HashMap of anchor points where the pattern matches
+     * @param pattern The pattern to preprocess
+     * @return A map containing the rightmost occurrence of each field in the pattern
+     */
+    private static Map<Field, Integer> buildBadCharTable(Field[][] pattern) {
+        Map<Field, Integer> badChar = new HashMap<>();
+        // Process pattern from right to left, keeping only the rightmost positions
+        for (int i = 0; i < pattern.length; i++) {
+            for (int j = 0; j < pattern[0].length; j++) {
+                if (pattern[i][j] != null) {
+                    // Store the rightmost occurrence of each field
+                    badChar.put(pattern[i][j], j);
+                }
+            }
+        }
+        return badChar;
+    }
+
+    /**
+     * Finds all occurrences of the blueprint pattern in the game board using Boyer-Moore algorithm.
+     *
+     * @param board The game board to search in
+     * @param blueprint The blueprint pattern to search for
+     * @param rotation The rotation of the pattern (unused in this implementation)
+     * @return A map of positions to lists of placement options
      */
     private static HashMap<Position, List<PlacementOption>> findPatterns(GameBoard board, Blueprint blueprint, int rotation) {
         HashMap<Position, List<PlacementOption>> matches = new HashMap<>();
+
+        // Get pattern dimensions
         int patternWidth = blueprint.getWidth();
         int patternHeight = blueprint.getHeight();
         int boardWidth = board.getWidth();
@@ -100,43 +121,70 @@ public class PatternMatching {
 
         // Get field array from cache or compute it
         Pair<Field[][], Position> blueprintPair = fieldArrayCache.computeIfAbsent(blueprint, b -> b.toFieldArray());
-        Field[][] blueprintArray = blueprintPair.getFirst();
+        Field[][] pattern = blueprintPair.getFirst();
         Position anchor = blueprintPair.getSecond();
 
-        // Iterate through all possible starting positions on the board
-        for (int x = 0; x <= boardWidth - patternWidth; x++) {
-            for (int y = 0; y <= boardHeight - patternHeight; y++) {
-                // Check if the pattern matches at this position
-                boolean matchesAtPosition = true;
-                for (int px = 0; px < patternWidth; px++) {
-                    for (int py = 0; py < patternHeight; py++) {
-                        Field patternField = blueprintArray[px][py];
-                        Field boardField = board.getGrid()[x + px][y + py];
+        // Preprocess the pattern for bad character rule
+        Map<Field, Integer> badChar = buildBadCharTable(pattern);
 
-                        // If pattern field is not null and doesn't match board field
-                        if (patternField != null && !patternField.equals(boardField)) {
-                            matchesAtPosition = false;
-                            break;
+        // Iterate through each row of the board
+        for (int y = 0; y <= boardHeight - patternHeight; y++) {
+            int x = 0;
+
+            // Process each potential starting position in the row
+            while (x <= boardWidth - patternWidth) {
+                int j;
+
+                // Check the pattern from right to left
+                for (j = patternWidth - 1; j >= 0; j--) {
+                    // For each column in the pattern, check all rows
+                    boolean columnMatch = true;
+                    for (int py = 0; py < patternHeight; py++) {
+                        Field patternField = pattern[j][py];
+                        if (patternField != null) {
+                            Field boardField = board.getGrid()[x + j][y + py];
+                            if (!patternField.equals(boardField)) {
+                                columnMatch = false;
+                                break;
+                            }
                         }
                     }
-                    if (!matchesAtPosition) break;
+
+                    if (!columnMatch) {
+                        // Mismatch found, calculate shift
+                        int shift = 1;
+                        if (j < patternWidth - 1) {
+                            // Check the character in the board that caused the mismatch
+                            Field mismatchChar = board.getGrid()[x + patternWidth - 1][y];
+                            shift = Math.max(1, j - badChar.getOrDefault(mismatchChar, -1));
+                        }
+                        x += shift;
+                        break;
+                    }
                 }
 
-                // If pattern matches, add the position to the matches list
-                if (matchesAtPosition) {
+                // If we checked all columns and found a match
+                if (j < 0) {
+                    // Match found at position (x, y)
                     Position anchorPos = new Position(x + anchor.getX(), y + anchor.getY());
 
                     // Calculate the absolute positions of the resources in the pattern
                     List<Position> resourcePositions = new ArrayList<>();
                     for (ResourceAt resourceAt : blueprint.getRequiredResources()) {
-                        resourcePositions.add(new Position(anchorPos.getX() + resourceAt.getPosition().getX(), anchorPos.getY() + resourceAt.getPosition().getY()));
+                        resourcePositions.add(new Position(
+                            anchorPos.getX() + resourceAt.getPosition().getX(),
+                            anchorPos.getY() + resourceAt.getPosition().getY()
+                        ));
                     }
 
                     // Add the placement option to the matches list for each resource position
                     for (Position resourcePos : resourcePositions) {
-                        matches.putIfAbsent(resourcePos, new ArrayList<>());
-                        matches.get(resourcePos).add(new PlacementOption(anchorPos, resourcePositions));
+                        matches.computeIfAbsent(resourcePos, k -> new ArrayList<>())
+                              .add(new PlacementOption(anchorPos, resourcePositions));
                     }
+
+                    // Move to next potential match position
+                    x++;
                 }
             }
         }
