@@ -1,5 +1,6 @@
 package klengstied;
 
+import java.awt.Color;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -95,11 +96,27 @@ public class Main {
 			}
 
 			gui = new GUI(
-				gameConfig.getResources().values().toArray(new Resource[0]),
-				gameConfig.getBuildings().values().toArray(new Building[0]),
+				gameConfig.getResources().values().toArray(Resource[]::new),
+				gameConfig.getBuildings().values().toArray(Building[]::new),
 				boards,
 				playerCount
 			);
+		}
+
+		String[] playerNames = new String[playerCount];
+		for (int i = 0 ; i < settings.playerNames.size() && i < playerCount ; i++) {
+			playerNames[i] = settings.playerNames.get(i);
+		}
+		for (int i = settings.playerNames.size() ; i < playerCount ; i++) {
+			playerNames[i] = "Player " + (i + 1);
+		}
+
+		Color[] playerColors = new Color[playerCount];
+		for (int i = 0 ; i < settings.playerColors.size() && i < playerCount ; i++) {
+			playerColors[i] = settings.playerColors.get(i);
+		}
+		for (int i = settings.playerColors.size() ; i < playerCount ; i++) {
+			playerColors[i] = Color.getHSBColor((float) i / playerCount, 1, 1);
 		}
 
 		// Initialize each player based on their specified type
@@ -120,8 +137,8 @@ public class Main {
 							new FileReader(settings.gameConfigurationFile),
 							playerCount,
 							i,
-							settings.playerNames.get(i),
-							settings.playerColors.get(i),
+							playerNames[i],
+							playerColors[i],
 							boards,
 							gui
 						);
@@ -136,8 +153,8 @@ public class Main {
 							new FileReader(settings.gameConfigurationFile),
 							playerCount,
 							i,
-							settings.playerNames.get(i),
-							settings.playerColors.get(i),
+							playerNames[i],
+							playerColors[i],
 							boards,
 							gui
 						);
@@ -152,8 +169,8 @@ public class Main {
 							new FileReader(settings.gameConfigurationFile),
 							playerCount,
 							i,
-							settings.playerNames.get(i),
-							settings.playerColors.get(i),
+							playerNames[i],
+							playerColors[i],
 							boards,
 							gui
 						);
