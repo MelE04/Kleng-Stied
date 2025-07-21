@@ -5,12 +5,7 @@ import java.io.Reader;
 
 import klengstied.game.GameBoard;
 
-import java.io.Reader;
-import java.awt.Color;
-import java.util.List;
-
 import klengstied.game.gui.GUI;
-import klengstied.game.Building;
 
 import kleinestaedte.preset.Move;
 
