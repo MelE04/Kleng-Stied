@@ -30,6 +30,11 @@ public class PatternMatching {
     private static final Map<Blueprint, Blueprint[]> rotatedBlueprintsCache = new WeakHashMap<>();
 
     /**
+     * Cache for pattern field arrays to avoid repeated computation
+     */
+    private static final Map<Blueprint, Pair<Field[][], Position>> fieldArrayCache = new WeakHashMap<>();
+
+    /**
      * Gets all rotations of a blueprint, using cache if available.
      * @param blueprint The blueprint to get rotations for
      * @return Array of 4 rotated blueprints (0°, 90°, 180°, 270°)
@@ -40,6 +45,8 @@ public class PatternMatching {
             Blueprint current = (Blueprint) blueprint.clone();
             for (int i = 0; i < 4; i++) {
                 rotations[i] = (Blueprint) current.clone();
+                // Pre-cache the field array for this rotation
+                fieldArrayCache.putIfAbsent(rotations[i], rotations[i].toFieldArray());
                 if (i < 3) {
                     current.rotate();
                 }
@@ -90,7 +97,9 @@ public class PatternMatching {
         int patternHeight = blueprint.getHeight();
         int boardWidth = board.getWidth();
         int boardHeight = board.getHeight();
-        Pair<Field[][], Position> blueprintPair = blueprint.toFieldArray();
+
+        // Get field array from cache or compute it
+        Pair<Field[][], Position> blueprintPair = fieldArrayCache.computeIfAbsent(blueprint, b -> b.toFieldArray());
         Field[][] blueprintArray = blueprintPair.getFirst();
         Position anchor = blueprintPair.getSecond();
 
