@@ -313,10 +313,8 @@ public class GUI implements PlayerGUIAccess {
         for(int i = 0; i < resources.length; i++){
             System.out.println(resources[i].getName() + " " + hamRes);
             if(resources[i].getName().equals(hamRes)){
-                System.out.println("got in here");
                 resCards[i].setOpacity(1f);
             } else {
-                System.out.println("the other");
                 resCards[i].setOpacity(0.2f);
             }
         }
