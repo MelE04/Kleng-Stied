@@ -287,7 +287,13 @@ public class Main {
 		for (int i = 0 ; i < playerCount ; i++) {
 			try {
 				int score = players[i].getScore();
-				Logger.info("Player " + i + " has score " + score);
+
+				if ( playersCaughtCheating.contains(i) ) {
+					Logger.info("Player " + i + " would have score " + score + " but was caught cheating");
+				} else {
+					Logger.info("Player " + i + " has score " + score);
+				}
+
 				scores.add(score);
 			} catch (Exception e) {
 				Logger.error("Unable to calculate score for player " + i + ": " + e.getMessage());
@@ -309,12 +315,21 @@ public class Main {
 		}
 
 		int maxScore = Collections.max(scoresImmutable);
-		int winner = scoresImmutable.indexOf(maxScore);
-
-		if ( gui != null ) {
-			gui.gameEnded(winner, maxScore, playersCaughtCheating);
+		Set<Integer> winners = new HashSet<>();
+		for (int i = 0 ; i < playerCount ; i++) {
+			if ( scoresImmutable.get(i) == maxScore ) {
+				winners.add(i);
+			}
 		}
 
-		Logger.info("Player " + winner + " wins with " + maxScore + " points");
+		if ( gui != null ) {
+			gui.gameEnded(winners, maxScore, playersCaughtCheating);
+		}
+
+		if ( winners.size() == 1 ) {
+			Logger.info("Player " + winners.iterator().next() + " wins with " + maxScore + " points");
+		} else {
+			Logger.info("Players " + winners + " win with " + maxScore + " points");
+		}
 	}
 }
